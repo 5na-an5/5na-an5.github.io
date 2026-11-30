@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lienature - Section Concept Design</title>
+    <!-- Google Fonts: 英語(セリフ体) & 日本語(明朝体) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            base: '#1A2421',      /* 深みのあるダークネイビー/フォレストグリーン */
+                            card: '#222E2B',      /* カード背景色 */
+                            accent: '#8A9A86',    /* セージグリーン */
+                            gold: '#C5A059',      /* 上品なアンティークゴールド */
+                            text: '#F9F6F0',      /* オフホワイト */
+                            muted: '#A3B19B',     /* 柔らかいセージテキスト */
+                        }
+                    },
+                    fontFamily: {
+                        en: ['"Cormorant Garamond"', 'serif'],
+                        ja: ['"Shippori Mincho"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #1A2421;
+            color: #F9F6F0;
+            font-family: 'Shippori Mincho', serif;
+            overflow-x: hidden;
+        }
+
+        /* 縦書きキャッチフレーズのスタイル */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* 和紙テクスチャを透過オーバーレイ */
+        .washi-overlay {
+            background-image: radial-gradient(rgba(249, 246, 240, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* 柔らかなアニメーション効果 */
+        .fade-in-up {
+            animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-base text-brand-text min-h-screen flex flex-col justify-center py-16 px-4 sm:px-8 relative washi-overlay">
+
+    <!-- バックグラウンド装飾用グラデーション -->
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-brand-accent/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-10 w-80 h-80 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- コンセプトセクション Main Wrap -->
+    <section id="concept" class="max-w-6xl mx-auto w-full relative z-10 fade-in-up">
+        
+        <!-- セクションヘッダー（サブタイトル・見出し） -->
+        <div class="text-center mb-12 md:mb-20">
+            <span class="font-en text-brand-gold italic text-xl md:text-2xl tracking-widest block mb-2">
+                Concept & Message
+            </span>
+            <h2 class="font-ja text-2xl md:text-3xl font-medium tracking-widest text-brand-text">
+                ブランドの想い
+            </h2>
+            <div class="w-12 h-[1px] bg-brand-gold/50 mx-auto mt-4"></div>
+        </div>
+
+        <!-- コンテンツレイアウト (左右2カラム) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            
+            <!-- ビジュアルエリア (左側: 7カラム) -->
+            <div class="lg:col-span-7 relative">
+                <!-- 画像フレームと装飾線 -->
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+                    <img 
+                        src="https://images.unsplash.com/photo-1512290900676-26c2a5a095ad?q=80&w=1200&auto=format&fit=crop" 
+                        alt="リラックスする女性の横顔" 
+                        class="w-full h-[400px] sm:h-[500px] object-cover object-center transform transition-transform duration-1000 group-hover:scale-105"
+                        onerror="this.src='https://placehold.co/1200x800/1A2421/F9F6F0?text=Lienature+Concept'"
+                    >
+                    <!-- 画像上のグラデーションオーバーレイ -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-base/80 via-transparent to-brand-base/20"></div>
+
+                    <!-- 画像内の浮遊バッジ（コンセプトのキーワード） -->
+                    <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-brand-base/60 backdrop-blur-md border border-white/10 flex justify-between items-center text-xs tracking-wider">
+                        <span class="text-brand-muted font-en tracking-widest">ETHICAL & WELLNESS</span>
+                        <span class="text-brand-gold font-ja">＃自己犠牲のないサステナビリティ</span>
+                    </div>
+                </div>
+
+                <!-- 金色の繊細な枠線あしらい -->
+                <div class="hidden sm:block absolute -top-4 -left-4 w-24 h-24 border-t border-l border-brand-gold/40 rounded-tl-2xl pointer-events-none"></div>
+                <div class="hidden sm:block absolute -bottom-4 -right-4 w-24 h-24 border-b border-r border-brand-gold/40 rounded-br-2xl pointer-events-none"></div>
+            </div>
+
+            <!-- メッセージエリア (右側: 5カラム) -->
+            <div class="lg:col-span-5 flex flex-col justify-center space-y-6 lg:pl-4">
+                
+                <!-- 英語メインキャッチコピー -->
+                <div class="border-l-2 border-brand-gold pl-4 py-1">
+                    <p class="font-en text-2xl sm:text-3xl font-semibold text-brand-text tracking-wide italic">
+                        "Care for yourself,<br>care for the planet."
+                    </p>
+                </div>
+
+                <!-- メッセージ本文 -->
+                <div class="space-y-4 text-brand-text/90 text-sm sm:text-base leading-relaxed tracking-wider font-normal">
+                    <p class="text-brand-accent font-medium text-lg mb-2">
+                        自己犠牲のないサステナビリティ。
+                    </p>
+                    <p>
+                        環境や社会のために何かを我慢するのではなく、あなたが心からリラックスし、肌や体を慈しむアイテムを選ぶこと。
+                    </p>
+                    <p class="pt-2 text-brand-text/80 text-xs sm:text-sm leading-loose">
+                        その心地よい選択が、自然と生産者の労働環境改善や地球環境の保護へと繋がっていきます。
+                    </p>
+                </div>
+
+                <!-- 信頼・ストーリーへのリンクボタン -->
+                <div class="pt-4">
+                    <a href="#journal" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full border border-brand-accent/50 text-brand-text text-sm font-ja tracking-widest hover:bg-brand-accent hover:border-brand-accent transition-all duration-300 group">
+                        <span>循環のストーリーを読む</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/>
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ブランドの3つの価値（循環カード表示） -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 pt-12 border-t border-white/10">
+            <div class="bg-brand-card/50 p-6 rounded-2xl border border-white/5 hover:border-brand-accent/30 transition-colors">
+                <span class="font-en text-brand-gold text-sm block mb-1">01. Comfort</span>
+                <h3 class="font-ja text-base font-medium text-brand-text mb-2">心地よい選択</h3>
+                <p class="text-xs text-brand-text/70 leading-relaxed">まずはあなた自身が満たされ、肌と心が喜ぶ上質なひとときを届けること。</p>
+            </div>
+
+            <div class="bg-brand-card/50 p-6 rounded-2xl border border-white/5 hover:border-brand-accent/30 transition-colors">
+                <span class="font-en text-brand-gold text-sm block mb-1">02. Fairness</span>
+                <h3 class="font-ja text-base font-medium text-brand-text mb-2">生産者との繋がり</h3>
+                <p class="text-xs text-brand-text/70 leading-relaxed">フェアトレードを通じ、世界の生産者に正当な対価と豊かな労働環境を保障します。</p>
+            </div>
+
+            <div class="bg-brand-card/50 p-6 rounded-2xl border border-white/5 hover:border-brand-accent/30 transition-colors">
+                <span class="font-en text-brand-gold text-sm block mb-1">03. Regeneration</span>
+                <h3 class="font-ja text-base font-medium text-brand-text mb-2">地球環境の還元</h3>
+                <p class="text-xs text-brand-text/70 leading-relaxed">生分解性素材やオーガニック素材の選択が、未来の自然環境を守る循環へと巡ります。</p>
+            </div>
+        </div>
+
+    </section>
+
+</body>
+</html>

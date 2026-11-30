@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felica Donut&Salad |トップページ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&family=Cookie&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jquery.bxslider.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="css/lightbox.css">
+    <link rel="stylesheet" href="css/hamburgers.css">
+    <link rel="shortcut icon" href="favicon.jpg" >
+    <link rel="apple-touch-icon" href="touch-icon.png" sizes="192x192">
+</head>
+
+<body>
+    <header>
+        <h1><a href="#">Felica<span>Donut&Salad</span></a></h1>
+        <nav class="pc_nav">
+            <ul>
+                <li><a href="#news">News</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#item">Item</a></li>
+                <li><a href="#access">Access</a></li>
+                <li><a href="#"><img src="img/facebook-brands-solid-full.svg" alt=""></a></li>
+                <li><a href="#"><img src="img/instagram-brands-solid-full.svg" alt=""></a></li>
+            </ul>
+        </nav>
+
+        <button class="hamburger hamburger--collapse" id="ham-btn">
+            <span class="hamburger-box">
+                <span class="hamburger-inner"></span>
+            </span>
+        </button>
+    </header>
+
+            <nav id="sp_nav">
+            <ul>
+                <li><a href="#news">News</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#item">Item</a></li>
+                <li><a href="#access">Access</a></li>
+                <li><a href="#"><img src="img/facebook-brands-solid-full.svg" alt=""></a></li>
+                <li><a href="#"><img src="img/instagram-brands-solid-full.svg" alt=""></a></li>
+            </ul>
+        </nav>
+
+    <!-- メインには不要だったりCSSアニメーションやデザインをかける必要がない時、メインの外に書くこともOK -->
+    <div class="main_visual">
+        <ul class="bxslider">
+            <li><img src="img/main-01.webp" alt=""></li>
+            <li><img src="img/main-02.webp" alt=""></li>
+            <li><img src="img/main-03.webp" alt=""></li>
+            <li><img src="img/main-04.webp" alt=""></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="page_section" id="news"> <!-- cssで使う為のclassと、ページ内リンクを作成するためのid -->
+            <h2 data-ja="お知らせ">NEWS</h2>
+            <dl id="news_list">
+            </dl>
+        </section>
+
+        <section class="page_section" id="about">
+            <h2 data-ja="私たちについて">ABOUT</h2>
+            <h3 data-aos="fade-up">自然の恵みを味わう
+                <span>おいしいご褒美</span>
+            </h3>
+            <p class="lead" data-aos="fade-up" data-aos-delay="200">厳選されたオーガニック素材で作る<br class="sp_on">フレッシュなサラダと、<br>職人の手仕事で焼き上げたドーナツ。<br>
+                口にした瞬間、自然の甘みが広がります。<br class="sp_on">毎日の暮らしに、ちょっとした幸せを。</p>
+        </section>
+
+        <section class="page_section" id="item">
+            <h2 data-ja="商品情報">ITEM</h2>
+            <div class="item_wrapper">
+                <!-- lightbox等画像をクリックして大きく表示させるアニメーションを使うときは必ず『aタグの中にimgタグを入れる』 -->
+                <a href="img/item-01.webp" data-lightbox="item" data-title="donuts"><img src="img/item-01.webp"
+                        alt="ドーナツ"></a>
+                <a href="img/item-02.webp" data-lightbox="item" data-title="Salad"><img src="img/item-02.webp"
+                        alt="サラダ"></a>
+                <a href="img/item-03.webp" data-lightbox="item" data-title="donuts"><img src="img/item-03.webp"
+                        alt="ドーナツ"></a>
+
+            </div>
+        </section>
+
+        <div class="parallax"></div>
+
+        <section class="page_section" id="access">
+            <h2 data-ja="店舗情報">ACCESS</h2>
+            <div class="access_wrapper">
+                <div class="g_map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1068.4590474151476!2d139.71351352678073!3d35.72715774982464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f10.1!3m3!1m2!1s0x60188d68f6cfe057%3A0xddd17dcd7ecaf745!2z6LGK5bO25Yy656uL5Y2X5rGg6KKL5YWs5ZyS!5e0!3m2!1sja!2sjp!4v1789090886340!5m2!1sja!2sjp"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                    <!-- 『f13.1』が大きさをあらわしている為、数字で大きさを変更できる（数字を小さくすると拡大・大きくすると縮小する） -->
+                </div>
+                <div class="access_list">
+                    <dl>
+                        <dt>Access</dt>
+                        <dd>東京都豊島区南池袋1-1-1</dd>
+                        <dt>Tel</dt>
+                        <dd><a href="tel:03-1234-5678" class="tel">03-1234-5678</a></dd>
+                        <dt>Mail</dt>
+                        <dd><a href="mailto:example@email.com">example@email.com</a></dd>
+                    </dl>
+                    <dl>
+                        <dt>Open</dt>
+                        <dd>10:00 - 19:00</dd>
+                        <dt>定休日</dt>
+                        <dd>水曜日・年末年始</dd>
+                        <dt>駐車場</dt>
+                        <dd>あり(2台)</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <ul class="shop_list">
+        <li><a href="#">Alexander</a></li>
+        <li><a href="#">Amber Hour</a></li>
+        <li><a href="#">アウクセシア</a></li>
+        <li><a href="#">Canvas&Cork</a></li>
+        <li><a href="#">Grain&Green</a></li>
+        <li><a href="#">Boulangerie Patisserie</a></li>
+    </ul>
+
+    <a href="form/" class="to_form">お問い合わせはこちら</a>
+
+    <footer>
+        <p class="footer_title">Felica Donut&Salad</p>
+        <p class="copy"><small>&copy; <span id="this_year"> </span></small></p>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="js/jquery.bxslider.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/lightbox.js"></script>
+    <script>
+        $(function () {
+            //▼bxslider
+            $('.bxslider').bxSlider({
+                mode: 'fade',
+                auto: true,//trueは有効するという意味
+                controls: false,//falseは無効という意味
+                pager: false,//ページ数分下に出てくる黒丸を無効に
+                speed: 2000,//画像が変わる時間・2000ミリ秒＝2秒
+                pause: 2000,//画像が静止している時間
+                touchEnabled: false,//スマホ時に（タッチで）スライドのスクロールを（しないように）無効
+            });
+            //----------------------
+
+            //▼お知らせ用ファイルを呼び出す（簡易版ajax）
+            $('#news_list').load('news.txt');//load:読み込む・$(呼び出したい場所).load('呼び出したいファイル')
+            //---------------------
+
+            //▼AOS関数を呼びだす・AOSをつけたいもの全て同じ命令が良い場合は下の（）内に｛｝を入れその中に書く！
+            AOS.init({
+                once: true, //1回目のみ動く命令
+            });
+
+            //西暦を取得
+            const fullYear = new Date().getFullYear();
+            console.log(fullYear);
+            if (fullYear >= 2027) {
+                document.getElementById('this_year').textContent = `2026 - ${fullYear}`;
+            } else {
+                document.getElementById('this_year').textContent = fullYear;
+            }
+
+            //ハンバーガーボタン
+            //#ham-btnをon.clickしたら・・・
+            $('#ham-btn').on('click',function(){
+                //thisに.is-activeをtoggleClassさせる
+                $(this).toggleClass('is-active');
+                $('#sp_nav').slideToggle(300);
+            });
+
+            //#sp_nav aをクリックしたら・・・
+            $('#sp_nav a').on('click', function(){
+                $('#sp_nav').slideUp(300);
+                $('#ham-btn').removeClass('is-active');
+            });
+
+        });
+    </script>
+</body>
+
+</html>

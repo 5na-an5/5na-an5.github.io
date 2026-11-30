@@ -1,0 +1,681 @@
+//---------------------------
+//カスタムプロパティ
+//---------------------------
+@use "reset";
+@use "config";
+// ＠use：読み込むという意味・_reset.scssをstyle.scssへ読み込む→style.scssに記入することによって、cssにコンパイルしたことになる。
+//★読み込む際ファイル名のアンダースコアと、.scssは省略してOK 
+//as *を入れたらconfigを省略できる
+
+
+// * {
+//     border: 1px solid red;
+// }
+
+body {
+    background-color: config.$color_main_bg;
+    font-family: "IBM Plex Sans JP", sans-serif;
+}
+
+//---------------------------
+//共有設定
+//---------------------------
+// 
+
+//.bg>sectionはdivで囲んでいるsectionの為、5つsectionがある内の1つではなく、1階層下の1番目にいるsectionとして読み込まれてしまっている。その関係で『:not(:first-of-type)』を命令したことにより、.bg>sectionも命令を除外する対象として読みこまれる為『.bg>section,section:not(:first-of-type) 』としっかり呼び出す必要がある！
+//▼:not(:first-of-type):最初の子は命令から除外してという命令・:notが特定のものは除外するという意味
+.bg>section,
+section:not(:first-of-type) {
+    // max-width: config.$width_main;
+    // width: 90%;
+    width: min(90%, config.$width_main);
+    margin: 0 auto config.$margin_bottom;
+
+    h2 {
+        font-size: 28px;
+        text-align: center;
+        color: config.$color_heading_text;
+        margin-bottom: 50px;
+
+        &::before {
+            //&(アンバサンド):親要素の代名詞・h2::beforeという意味
+            display: block;
+            font-size: 0.6em; //親要素に対して6割（0.6em）の大きさにするという意味(先生は7割)
+            margin-bottom: 10px;
+            font-family: "Zen Antique", serif;
+        }
+    }
+}
+
+h3 {
+    font-family: "Zen Antique", serif;
+    font-weight: 100;
+}
+
+p {
+    line-height: 1.7; //行の高さ
+    letter-spacing: 0.07em; //文字間
+}
+
+
+//---------------------------
+//ヘッダー
+//(ネスト表記:入れ子の書き方・子供になるほど長くなるセレクターを短縮できる・深くなりすぎるとみずらくなる為、４．５階層くらいまで行ったら別にした方が良い）
+//---------------------------
+header {
+    width: 100%;
+    padding: 20px 0;
+    background-color: config.$color_green;
+
+    .header_wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: config.$width_main; //モニターの幅により可変する
+        margin: 0 auto;
+
+        @include config.bp940() {
+            flex-direction: column;
+            gap: 30px 0;
+        }
+
+        a h1 {
+            color: #fff;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+
+            &::before {
+                content: "";
+                background-image: url(../img/icon_logo.svg);
+                background-repeat: no-repeat;
+                background-size: contain;
+                // display: inline-block; 親にdispley flexを掛けると子である::beforeはdispley flexbox要素となり縦横幅を獲得できるようになる為、インラインボックスは消してＯＫ
+                width: 40px;
+                aspect-ratio: 1/1;
+                margin-right: 8px;
+            }
+
+        }
+
+        nav ul {
+            display: flex;
+            gap: 0 30px;
+
+            li a {
+                transition: all 0.3s ease;
+                color: #fff;
+
+                &:hover {
+                    text-decoration: underline;
+                    text-underline-offset: 8px;
+                    /* 下線との隙間 */
+                }
+            }
+            @include config.fz15(){
+                font-size: 15px;
+            }
+        }
+    }
+}
+
+//-----------------------
+//ヒーロービジュアル
+//-----------------------
+.hero_visual {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+    margin-bottom: config.$margin_bottom;
+
+    h2 {
+        position: absolute;
+        top: 0;
+        bottom: 0; //この時点で上と下に引っ張られて縦に伸びている状態
+        margin: auto; //マージンをかけても目一杯縦長になっている状態ではautoは効かない
+        height: fit-content; //その為高さを文字の高さにフィットさせてあげる。すると下に余白ができ、margin-autoが効くようになり上下中央に自動的に来るようになる。
+        left: 20%;
+        font-size: clamp(2.813rem, 2.031rem + 3.13vw, 4.375rem);
+        color: #fff;
+        text-shadow: 0 0 30px #000;
+        z-index: 10;
+        font-family: "Zen Antique", serif;
+        font-weight: 100;
+    }
+
+    img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        transition: opacity .8s ease;
+
+        &.is_fadeOut {
+            opacity: 0;
+        }
+    }
+}
+
+
+//---------------------------------
+//セクション『about_dog』｜タブ切り替え
+//---------------------------------
+.about_dog {
+    h2 {
+        &::before {
+            content: "about dogs";
+        }
+    }
+
+    >p {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .tab_wrapper {
+        display: flex;
+        // gap: 30px;
+        margin-bottom: 10px;
+        position: relative;
+        max-width: 700px;
+
+        .tab {
+            width: 50%;
+            padding: 18px 0;
+            background-color: #fff;
+            text-align: center;
+            border-radius: 10px 10px 0 0; //左上・右上・右下・左下の順
+            color: config.$color_heading_text;
+            //▼疑似要素は親要素の子供にすることができる為、疑似要素が1つしかいない場合は親要素にdfをかけて、真ん中に持ってくるのが一番適切！
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+
+            //tab共通設定（bgiで画像を表示）・通常時
+            &::before {
+                content: "";
+                display: inline-block;
+                background-repeat: no-repeat;
+                background-size: contain;
+                width: 30px;
+                aspect-ratio: 1/1;
+                margin-right: 8px;
+            }
+
+            //tab個別設定（どの画像を表示するのか）・通常時
+            &:nth-of-type(1)::before {
+                background-image: url(../img/icon_about_house_dogs.svg);
+            }
+
+            &:nth-of-type(2)::before {
+                background-image: url(../img/icon_about_working_dogs.svg);
+            }
+
+
+            //tab共通設定（bgiで画像を表示）・選択時（.currentがついたとき）
+            &.current {
+                background-color: config.$color_green;
+                color: #fff;
+                //▼もう1つの方法(.currentの中に下の個別設定をまとめることも可能）
+                //&:nth-of-type(1)::before{background-image: url(../img/icon_about_house_dogs_current.svg);}
+                //&:nth-of-type(2)::before{background-image: url(../img/icon_about_working_dogs_current.svg);}
+            }
+
+            //tab個別設定（どの画像を表示するのか）・選択時（.currentがついたとき）
+            &.current:nth-of-type(1)::before {
+                background-image: url(../img/icon_about_house_dogs_current.svg);
+            }
+
+            &.current:nth-of-type(2)::before {
+                background-image: url(../img/icon_about_working_dogs_current.svg);
+            }
+        }
+
+        .tab_line {
+            width: 50%;
+            height: 10px;
+            background-color: #FFB63F;
+            position: absolute;
+            left: 0;
+            bottom: -10px; //bottomから晒10px下（tab_wrapperのmb10px分にちょうどハマる）
+            transition: transform 0.3s ease;
+        }
+    }
+
+    .tab_content {
+        width: 100%;
+        height: 340px;
+        display: flex;
+        background-color: #fff;
+        display: none;
+
+        @include config.bp700() {
+            flex-direction: column;
+            height: auto;
+            /* 子要素に合わせる */
+        }
+
+        .tab_content_inner,
+        img {
+            width: 50%;
+            height: 100%;
+            object-fit: cover;
+
+            @include config.bp700() {
+                width: 100%;
+            }
+        }
+
+        .tab_content_inner {
+            padding: 40px;
+
+
+            h3 {
+                font-size: 26px;
+                margin-bottom: 16px;
+                color: config.$color_heading_text;
+            }
+        }
+
+        &.show {
+            display: flex;
+        }
+    }
+}
+
+//---------------------------------
+//セクション『犬と学ぶ大切なこと』｜フェードアップ
+//---------------------------------
+.about_important {
+    opacity: 0;
+    visibility: hidden; //クリック動作を無効化
+    transform: translateY(100px);
+    transition: all 0.6s ease;
+
+    h2 {
+        &::before {
+            content: "Lessons from dogs";
+        }
+    }
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        //メディアクエリを用いらなくても自動的に可変してくれるrepeat関数(列数,列幅)；・auto-fit: 画面幅に応じて、入る限りの列数を自動で並べる・
+        //（例）minmax(200px, 1fr): 各列の最小幅を 200px、最大幅を均等配分の 1fr に指定
+        gap: 60px 40px;
+
+        li {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 32px 16px;
+            opacity: 0;
+            visibility: hidden; //クリック動作を無効化
+            transform: translateY(100px);
+            transition: all 0.6s ease;
+
+
+            h3 {
+                color: config.$color_green;
+                text-align: center;
+                margin-bottom: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                //▼疑似要素の共通設定
+                &::before {
+                    content: "";
+                    display: inline-block;
+                    // background-image: url(../img/icon_about_important_01.svg);
+                    background-repeat: no-repeat;
+                    background-size: contain;
+                    width: 50px;
+                    aspect-ratio: 1/1;
+                    margin-right: 10px;
+                }
+            }
+
+            &:nth-of-type(1) h3::before {
+                background-image: url(../img/icon_about_important_01.svg);
+            }
+
+            &:nth-of-type(2) h3::before {
+                background-image: url(../img/icon_about_important_02.svg);
+            }
+
+            &:nth-of-type(3) h3::before {
+                background-image: url(../img/icon_about_important_03.svg);
+            }
+
+            img {
+                width: 100%; //heightを掛けたことにより横幅が歪む可能性がある為、ダメ押しで設定しておく。
+                height: 200px;
+                object-fit: cover;
+                margin-bottom: 12px;
+            }
+
+            p {
+                padding: 0 16px;
+            }
+        }
+    }
+
+    &.fadeUp {
+        opacity: 1;
+        visibility: visible; //クリック動作有効
+        transform: translateY(0);
+
+        ul {
+
+            li {
+                /* 親要素であるclassaboutimportantからずれて登場してほしいから、子要素であるliにももう一度同じ命令をかける */
+                opacity: 1;
+                visibility: visible; //クリック動作有効
+                transform: translateY(0);
+
+                &:nth-of-type(1) {
+                    transition-delay: 0.6s;
+                }
+
+                &:nth-of-type(2) {
+                    transition-delay: 0.7s;
+                }
+
+                &:nth-of-type(3) {
+                    transition-delay: 0.8s;
+                }
+            }
+        }
+    }
+}
+
+//---------------------------------
+//セクション『さまざまな場所で活躍する犬たち』｜ギャラリー
+//---------------------------------
+section.gallery {
+    //タイプ、クラスセレクターを同時に呼ぶことで詳細度が高まる
+    // max-width: 800px; //どれだけ大きくなっても800px以上にはならない
+    // width: 90%; 
+    width: min(90%, 800px); //上の２行をまとめて書く方法・左が最小値、右が最大値
+
+    h2 {
+        &::before {
+            content: "Gallery";
+        }
+    }
+
+    p {
+        margin-bottom: 24px;
+    }
+
+    .gallery_main_image {
+        width: 100%;
+        height: 440px;
+        position: relative;
+
+        .pre_btn,
+        .next_btn {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            /* top: 0; bottom: 0; margin: auto; は、CSSの絶対配置（position: absolute や position: fixed）と組み合わせて、要素を親要素の上下（垂直方向）中央に配置するという意味 */
+            width: 60px;
+            height: 60px;
+            background-color: config.$color_green;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+
+            &:active {
+                transform: scale(0.7);
+            }
+
+            .arrow {
+                display: inline-block;
+                width: 20%;
+                height: 20%;
+                border-top: 3px solid #fff;
+                border-right: 3px solid #fff;
+                // 
+                position: absolute;
+                inset: 0;
+                margin: auto;
+            }
+        }
+
+        .pre_btn {
+            left: -30px;
+
+            .arrow {
+                transform: rotate(-135deg);
+                left: 5px;
+            }
+        }
+
+        .next_btn {
+            right: -30px;
+
+            .arrow {
+                transform: rotate(45deg);
+                right: 5px;
+                /* 矢印の性質状少し右にずれている為 */
+            }
+        }
+
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .gallery_thumbs {
+        display: flex;
+
+        li {
+            width: calc(100% / 5);
+            aspect-ratio: 1/1;
+
+            &.current {
+                opacity: 0.6;
+            }
+
+            img {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+                transition: opacity 0.3s ease;
+
+                &:hover {
+                    opacity: 0.8; //薄くする
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+}
+
+//---------------------------------
+//セクション『よくある質門』｜アコーディオンメニュー
+//---------------------------------
+section.faq {
+    margin-bottom: 250px;
+
+    h2 {
+        &::before {
+            content: "FAQ";
+        }
+    }
+
+    ul {
+
+        li {
+            margin-bottom: 30px;
+
+            .ques_text {
+                display: flex;
+                align-items: center;
+                background-color: #fff;
+                border-radius: 10px;
+                padding: 16px;
+                cursor: pointer;
+
+                @include config.bp560() {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+
+                dt {
+                    width: 2rem; // ２文字分
+                    color: config.$color_heading_text;
+                }
+
+                dd {
+                    flex: 1; // dtの幅が２文字分の為、余ったスペースを全て割り当てる
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+
+                    @include config.bp560() {
+                        width: 100%;
+                    }
+
+                    p {
+                        padding-left: 5px;
+                    }
+
+                    span {
+                        display: inline-block;
+                        width: 15px;
+                        height: 15px;
+                        position: relative;
+
+                        // border: 1px solid #000;
+                        &::before,
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            inset: 0; //幅と高さを指定しないと効かない・均等割り
+                            margin: auto;
+                            width: 100%;
+                            height: 4px;
+                            background-color: config.$color_heading_text;
+                        }
+
+                        &::after {
+                            transform: rotate(90deg);
+                            transition: transform 0.3s ease;
+                        }
+
+                        &.spin::after {
+                            transform: rotate(0);
+                        }
+                    }
+                }
+            }
+
+            .ans_text {
+                display: flex;
+                padding-left: 65px;
+                padding-right: 40px;
+                // padding: 15px 40px 15px 65px;
+                height: 0;
+                overflow: hidden;
+                transition: all 0.4s ease;
+
+                dt {
+                    width: 2rem;
+                }
+
+                dd {
+                    flex: 1;
+
+                    p {
+                        //▼最後の行以外は均等割り・最後の行だけは左寄せ
+                        text-align: justify;
+                        text-align-last: left;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//-----------------------
+//フッター|デコレーション
+//-----------------------
+.footer_deco {
+    width: 100%;
+    transform: translateY(2px); //フッターとフッターデコの間に白線が入ってしまう可能性がある為、フッターデコの場所を少しだけ下げる
+
+    >img {
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .footer_deco_wrapper {
+        max-width: config.$width_main;
+        width: 90%;
+        margin: 0 auto;
+        position: relative;
+
+        .deco_left {
+            position: absolute;
+            top: -145px;
+            left: 0;
+
+        }
+
+        .deco_right {
+            position: absolute;
+            top: -260px;
+            right: -140px;
+
+            img {
+                transform: scale(0.8); //scale:オリジナルサイズ（１）から（0.8）の場合は20％縮小したサイズという意味
+            }
+        }
+    }
+}
+
+//------------
+//フッター
+//------------
+footer {
+    background-color: config.$color_footer_bg;
+    width: 100%;
+    padding: 40px 0 30px;
+
+    nav {
+        margin-bottom: 16px;
+
+        ul {
+            display: flex;
+            justify-content: center;
+
+            li {
+                border-right: 1px solid #fff;
+                padding: 0 24px;
+
+                &:last-of-type {
+                    border-right: none;
+                }
+
+                a {
+                    color: #fff;
+
+                    &:hover {
+                        text-decoration: underline 2px;
+                        text-underline-offset: 8px;
+                    }
+                }
+            }
+        }
+    }
+
+    >p {
+        color: #fff;
+        text-align: center;
+    }
+}

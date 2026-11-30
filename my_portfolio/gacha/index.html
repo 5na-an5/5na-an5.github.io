@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3連ガチャチャレンジ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1><span>JavaScript</span>チャレンジ</h1>
+    </header>
+    <main>
+        <div class="container">
+            <p>残り回数 <span id="showCount"></span> 回</p>
+            <p>スコア合計 <span id="showScore"></span>点</p>
+            <ul>
+                <li class="reel_window">
+                    <div class="reel_strip">
+                        <img src="img/gacha.webp" alt="ガチャ画像">
+                    </div>
+                </li>
+                <li class="reel_window">
+                    <div class="reel_strip">
+                        <img src="img/gacha.webp" alt="ガチャ画像">
+                    </div>
+                </li>
+                <li class="reel_window">
+                    <div class="reel_strip">
+                        <img src="img/gacha.webp" alt="ガチャ画像">
+                    </div>
+                </li>
+            </ul>
+            <button class="button" id="button">ガチャを引く</button>
+        </div>
+    </main>
+    <footer>
+        <p><small>&copy; <span id="thisYear"></span> Gocha Challenge</small></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

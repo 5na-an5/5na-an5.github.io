@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lienature | エシカル・ライフスタイルショップ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Shippori+Mincho&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header_inner">
+            <h1 class="logo"><a href="#">Lienature</a></h1>
+            <nav class="g_nav">
+                <ul>
+                    <li><a href="#concept">Concept</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#story">Story</a></li>
+                    <li><a href="form/form.html">Contact</a></li>
+                </ul>
+                <div class="cart_icon" id="headerCart" aria-label="ショッピングバッグを開く">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart_count" id="cartCount">0</span>
+                </div>
+
+                <!-- SP用ハンバーガーボタン -->
+                <button type="button" class="hamburger_btn" id="hamburgerBtn" aria-label="メニューを開く">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SPナビゲーション -->
+    <div class="sp_menu_overlay" id="spMenuOverlay"></div>
+    <div class="sp_menu" id="spMenu" aria-hidden="true">
+        <button type="button" class="sp_menu_close" id="spMenuClose" aria-label="メニューを閉じる">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <ul>
+            <li><a href="#">Top</a></li>
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#story">Story</a></li>
+            <li><a href="form/form.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <section class="first_view">
+            <div class="fv_bg">
+                <img src="img/fv_main.png" alt="スキンケアボトル">
+            </div>
+
+            <div class="fv_content">
+                <div class="brand_message">
+                    <h2>あなたを癒やす選択が、<br>明日の地球を豊かにする。</h2>
+                    <div class="hero_actions">
+                        <a href="#products" class="button">商品を見る</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- スクロール案内 -->
+            <div class="scroll_invitation">
+                <p>SCROLL</p>
+            </div>
+        </section>
+
+        <section class="concept" id="concept">
+            <div class="concept_wrapper">
+                <div class="photo"><img src="img/concept.png" alt="女性の横顔"></div>
+
+                <div class="concept_inner">
+                    <h2 data-en="BRAND CONCEPT">自己犠牲のない<br>
+                        サステナビリティ。</h2>
+                    <p>環境のために何かを我慢するのではなく、あなたが心からリラックスし肌や体を慈しむこと。<br>
+                        その心地よい選択が、自然と生産者の支援や地球環境の保護へと繋がっていきます。</p>
+                    <span></span><!--line -->
+                    <div class="concept_tag">
+                        <ul>
+                            <li data-sub="有機栽培原材料">100%Organic</li>
+                            <li data-sub="生産者正当還元">Fair Trade</li>
+                            <li data-sub="環境循環型容器">Eco Cycle</li>
+                        </ul>
+                    </div><!-- /.concept_tag -->
+                </div><!-- /.concept_inner -->
+            </div><!-- /.consept_wrapper -->
+        </section><!-- /.concept -->
+
+        <section class="products" id="products">
+            <h2 data-en="PRODUCTS">商品一覧</h2>
+            <div class="btn_wrapper">
+                <button type="button" class="product_btn is-active" data-filter="all">ALL</button>
+                <button type="button" class="product_btn" data-filter="skincare">SKINCARE</button>
+                <button type="button" class="product_btn" data-filter="relaxation">RELAXATION</button>
+                <button type="button" class="product_btn" data-filter="fabric">FABRIC</button>
+                <button type="button" class="product_btn" data-filter="food">FOOD</button>
+            </div><!-- /.btn_wrapper -->
+
+            <div class="product_wrapper">
+                <!--ボタニカルセラム-->
+                <article class="product_card" data-category="skincare" data-id="1">
+                    <div class="card_img">
+                        <img src="img/botanical.png" alt="ボタニカル セラム">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">SKINCARE</span>
+                        <h3 class="card_title">ボタニカル セラム</h3>
+                        <p class="card_desc">100%植物エキス配合のオーガニック美容液</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥6,800</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- お香 -->
+                <article class="product_card" data-category="relaxation" data-id="2">
+                    <div class="card_img">
+                        <img src="img/wood_incense.png" alt="間伐材ブレンド 天然お香">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">RELAXATION</span>
+                        <h3 class="card_title">間伐材ブレンド 天然お香</h3>
+                        <p class="card_desc">国産間伐材とエコ陶器トレイの安らぎセット</p><!-- 陶器は少し欠けていたり、形がいびつで廃材になってしまうもの -->
+                        <div class="card_footer">
+                            <span class="card_price">¥3,200</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ピローケース -->
+                <article class="product_card" data-category="fabric" data-id="3">
+                    <div class="card_img">
+                        <img src="img/cotton_cover.png" alt="ピローケース">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">FABRIC</span>
+                        <h3 class="card_title">エコ｜ピローケース</h3>
+                        <p class="card_desc">落ち着いた色味のオーガニックコットン枕カバー</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥5,500</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- チョコレート -->
+                <article class="product_card" data-category="food" data-id="4">
+                    <div class="card_img">
+                        <img src="img/chocolate.png" alt="ローチョコレート">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">FOOD</span>
+                        <h3 class="card_title">ローチョコレート</h3>
+                        <p class="card_desc">フェアトレード商品｜カカオ75％の板チョコレートボックス</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥2,900</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- コーヒー -->
+                <article class="product_card" data-category="food" data-id="5">
+                    <div class="card_img">
+                        <img src="img/coffee.png" alt="無農薬コーヒー">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">FOOD</span>
+                        <h3 class="card_title">無農薬スペシャリティコーヒー</h3>
+                        <p class="card_desc">フェアトレード商品｜無農薬コーヒー（3サイズ展開）</p>
+                        <div class="size_selector">
+                            <span class="size_label">Size:</span>
+                            <div class="size_buttons">
+                                <button type="button" class="size_btn is-selected" data-price="¥1,800"
+                                    data-size="100g">100g</button>
+                                <button type="button" class="size_btn" data-price="¥4,200"
+                                    data-size="250g">250g</button>
+                                <button type="button" class="size_btn" data-price="¥7,800"
+                                    data-size="500g">500g</button>
+                            </div>
+                        </div>
+                        <div class="card_footer">
+                            <span class="card_price">¥1,800</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- オイル -->
+                <article class="product_card" data-category="relaxation" data-id="6">
+                    <div class="card_img">
+                        <img src="img/oil.png" alt="エッセンシャルオイル">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">RELAXATION</span>
+                        <h3 class="card_title">エッセンシャルオイル「Silent Forest」</h3>
+                        <p class="card_desc">天然精油100％｜自然由来の香り高いアロマ</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥4,100</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- タオル -->
+                <article class="product_card" data-category="fabric" data-id="7">
+                    <div class="card_img">
+                        <img src="img/cotton_towel.png" alt="ルームタオル">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">FABRIC</span>
+                        <h3 class="card_title">オーガニックタオル</h3>
+                        <p class="card_desc">敏感肌にも優しい摩擦レスなオーガニックタオル</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥3,600</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ローション -->
+                <article class="product_card" data-category="skincare" data-id="8">
+                    <div class="card_img">
+                        <img src="img/lotion.png" alt="ボタニカルローション">
+                    </div>
+                    <div class="card_body">
+                        <span class="card_cat">SKINCARE</span>
+                        <h3 class="card_title">ボタニカルディープローション</h3>
+                        <p class="card_desc">植物エキス100%配合の高保湿ナチュラルローション</p>
+                        <div class="card_footer">
+                            <span class="card_price">¥5,400</span>
+                            <a href="" class="cart_btn">カートに追加</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- モーダルウィンドウ｜商品詳細ページ -->
+                <div id="productModal" class="modal_overlay" aria-hidden="true">
+                    <div class="modal_window">
+                        <button type="button" class="modal_close" id="modalClose" aria-label="閉じる">✕</button>
+                        <div class="modal_inner">
+                            <div class="modal_img">
+                                <img id="modalImg" src="" alt="">
+                            </div>
+                            <div class="modal_info">
+                                <span id="modalCat" class="modal_cat"></span>
+                                <h3 id="modalTitle" class="modal_title"></h3>
+                                <p id="modalPrice" class="modal_price"></p>
+                                <p id="modalDetail" class="modal_detail"></p>
+                                <a id="modalCartBtn" href="#" class="modal_cart_btn">カートに追加する</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- /.products -->
+
+        <section class="story" id="story">
+            <h2 data-en="STORY">生産と素材の物語</h2>
+
+            <div class="story_wrapper" id="storyList">
+
+                <article class="story_card" data-story-id="1">
+                    <div class="story_img">
+                        <img src="img/story1.png" alt="Organic Cotton Field Story">
+                    </div>
+                    <div class="story_body">
+                        <time class="story_date" datetime="2026-10-15">2026.10.15</time>
+                        <h3 class="story_title">【肌にも地球にも優しく】摩擦レスなオーガニックコットンができるまで</h3>
+                        <button type="button" class="story_modal_btn js-story-open">
+                            READ STORY <span class="arrow">→</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="story_card" data-story-id="2">
+                    <div class="story_img">
+                        <img src="img/story2.png" alt="Incense Craft Story">
+                    </div>
+                    <div class="story_body">
+                        <time class="story_date" datetime="2026-09-28">2026.09.28</time>
+                        <h3 class="story_title">極上の睡眠環境を整える、間伐材を活用したお香とエコ陶器の秘密</h3>
+                        <button type="button" class="story_modal_btn js-story-open">
+                            READ STORY <span class="arrow">→</span>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="story_card" data-story-id="3">
+                    <div class="story_img">
+                        <img src="img/story3.png" alt="Sustainable Glass Serum Story">
+                    </div>
+                    <div class="story_body">
+                        <time class="story_date" datetime="2026-09-10">2026.09.10</time>
+                        <h3 class="story_title">資源を美しい循環へ。ガラスとウッドキャップが生むシンプルパッケージ</h3>
+                        <button type="button" class="story_modal_btn js-story-open">
+                            READ STORY <span class="arrow">→</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ストーリー詳細モーダル（全記事共通で中身を動的に差し替え） -->
+        <div class="story_mask" id="storyMask"></div>
+        <div class="story_modal" id="storyModal" role="dialog" aria-modal="true" aria-hidden="true">
+            <div class="story_modal_content">
+                <button type="button" class="story_close_btn js-story-close" aria-label="閉じる">✕</button>
+                <div class="story_modal_inner">
+                    <div class="story_modal_img">
+                        <img src="" alt="" id="storyModalImg">
+                    </div>
+                    <div class="story_modal_text">
+                        <time class="story_modal_date" id="storyModalDate"></time>
+                        <h3 class="story_modal_title" id="storyModalTitle"></h3>
+                        <div class="story_modal_body" id="storyModalBody"></div>
+                        <button type="button" class="story_close_bottom js-story-close">CLOSE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <section class="faq" id="faq">
+            <h2 data-en="FAQ">よくあるご質問</h2>
+            <ul>
+                <li>
+                    <dl class="ques_text">
+                        <dt>Q</dt>
+                        <dd>
+                            <p>商品は敏感肌や赤ちゃんでも安心して使えますか？</p>
+                            <span></span> <!-- +-記号を入れる -->
+                        </dd>
+                    </dl>
+                    <dl class="ans_text">
+                        <dt>A:</dt>
+                        <dd>
+                            <p>はい。Lienatureのスキンケア製品は100%オーガニック栽培の植物エキスを使用し、合成着色料・合成香料・パラベン等を一切排除しています。<br>また、ピローケースやルームタオルも無農薬・無化学肥料のオーガニックコットンを使用しているため、敏感肌の方や小さなお子様にも安心してお使いいただけます。<br>（※ご心配な場合はパッチテストをおすすめいたします）
+                            </p>
+                        </dd>
+                    </dl>
+                </li>
+                <li>
+                    <dl class="ques_text">
+                        <dt>Q</dt>
+                        <dd>
+                            <p>ギフトラッピングや手提げ袋の対応は可能ですか？</p>
+                            <span></span> <!-- +-記号を入れる -->
+                        </dd>
+                    </dl>
+                    <dl class="ans_text">
+                        <dt>A:</dt>
+                        <dd>
+                            <p>
+                                可能です。<br>無漂白のクラフト紙とリサイクルコットンリボンを使用した「エシカルギフトラッピング（有料）」を承っております。ご注文時にお支払い画面にてお選びいただけます。
+                            </p>
+                        </dd>
+                    </dl>
+                </li>
+                <li>
+                    <dl class="ques_text">
+                        <dt>Q</dt>
+                        <dd>
+                            <p>配送までの日数と送料はどのようになっていますか？</p>
+                            <span></span> <!-- +-記号を入れる -->
+                        </dd>
+                    </dl>
+                    <dl class="ans_text">
+                        <dt>A:</dt>
+                        <dd>
+                            <p>通常、ご注文完了から2〜3営業日以内に発送いたします。<br>一回のご注文金額が8,800円（税込）以上の場合は全国送料無料、それ未満の場合は一律660円（沖縄・離島は1,200円）でお届けしております。
+                            </p>
+                        </dd>
+                    </dl>
+                </li>
+                <li>
+                    <dl class="ques_text">
+                        <dt>Q</dt>
+                        <dd>
+                            <p>フェアトレードや環境保護への具体的な取り組みを教えてください。</p>
+                            <span></span> <!-- +-記号を入れる -->
+                        </dd>
+                    </dl>
+                    <dl class="ans_text">
+                        <dt>A:</dt>
+                        <dd>
+                            <p>生産パートナーには地域の平均賃金を上回る正当な対価を支払うことで持続可能な労働環境を支援しています。<br>また、商品パッケージにはリサイクルガラスや生分解性の紙素材を採用し、プラスチック使用量を最小限に抑制しています。
+                            </p>
+                        </dd>
+                    </dl>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- カートアイコン｜ショッピングバッグ -->
+    <div class="drawer_overlay" id="cartOverlay"></div>
+
+    <aside class="cart_drawer" id="cartDrawer" aria-hidden="true">
+        <div class="drawer_header">
+            <div>
+                <span class="drawer_en">YOUR CART</span>
+                <h2 class="drawer_title">ショッピングバッグ</h2>
+            </div>
+            <button type="button" class="drawer_close" id="drawerClose" aria-label="閉じる">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer_body" id="drawerBody"></div>
+        <div class="drawer_footer" id="drawerFooter">
+            <div class="drawer_subtotal">
+                <span>小計</span>
+                <strong id="drawerSubtotalPrice">¥0</strong>
+            </div>
+            <a href="purchase/checkout.html" class="drawer_checkout_btn">
+                <span>ご購入手続きへ</span>
+                <span class="arrow">→</span>
+            </a>
+            <p class="drawer_note">税込・配送料は決済時に表示されます</p>
+        </div>
+    </aside>
+
+    <a href="form/form.html" class="to_form" aria-label="お問い合わせフォームへ">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+    </a>
+
+    <footer>
+        <div class="footer_wrapper">
+            <div class="footer_logo">
+                <h3><a href="#">Lienature <span>エシカル・ライフスタイルショップ</span></a></h3>
+                <div class="footer_inner">
+                    <a href="#" aria-label="Instagram"><img src="img/icon_inst50x50.png" alt="instagram"></a>
+                    <a href="#" aria-label="Facebook"><img src="img/icon_fb50x50.png" alt="facebook"></a>
+                </div><!-- /.footer_inner -->
+            </div><!-- /.footer_logo -->
+
+            <nav class="l_nav" aria-label="フッターナビゲーション">
+                <ul>
+                    <li><a href="#concept">Concept</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#story">Story</a></li>
+                    <li><a href="form/form.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div><!-- /.footer_wrapper -->
+
+        <span></span>
+        <p>&copy; <span id="thisYear"></span> Lienature / Portfolio concept</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

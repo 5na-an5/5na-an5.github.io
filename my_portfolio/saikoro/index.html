@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>サイコロアプリ</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+
+
+<body>
+	<header>
+		<h1>Let’s roll the dice!</h1>
+	</header>
+	<main>
+		<div class="container">
+			<div class="dice_box" id="diceBox">
+				<span id="diceNum">?</span> <!-- JSで命令を与える為、idをつける -->
+			</div>
+			<button id="button">サイコロを振る</button>
+		</div>
+	</main>
+
+	<footer>
+		<p>&copy; <span id="thisYear"></span> Roll the dice app.</p>
+	</footer>
+
+	<script>
+		//-----------------------
+		//ランダムにサイコロを出す
+		//-----------------------
+		//要素を取得する
+		const diceBox = document.querySelector('#diceBox');
+		const btn = document.querySelector('#button');
+		const diceNum = document.querySelector('#diceNum');
+
+		//セットインターバルとセットタイムアウト両方に同じ命令をする為、関数化させる
+		function getDiceNum() {
+			//1~6までの乱数を取得する・Math:オブジェクト、random:メソッド、小数点以下切り捨て＝Math.floor()
+			let randomNum = Math.floor(Math.random() * 6 + 1);
+			//取得した乱数を表示する
+			diceNum.textContent = randomNum;
+		};
+
+		//クリックイベントを追加する
+		btn.addEventListener('click', () => {
+			//buttonが押された時に一時無効化(disabled)する＝trueにする事でdisabledを肯定する
+			btn.disabled = true;
+
+			//class=rollingを与える
+			diceBox.classList.add('rolling');
+
+			//★セットインターバル★（一定間隔で処理を実行）
+			const timerId = setInterval(() => {
+				//関数を実行
+				getDiceNum();
+			}, 50); //0.05秒
+
+
+			//★セットタイムアウト★（遅延して処理を実行）
+			setTimeout(() => {
+				clearInterval(timerId);
+
+				//buttonを押した1秒後に元の大きさに戻せるようにclass=rollingを削除する
+				diceBox.classList.remove('rolling');
+
+				//関数を実行
+				getDiceNum();
+
+				//disabledを否定する＝無効化しないという意味
+				btn.disabled = false;
+			}, 1000); //1000:1秒
+
+		});
+
+		//---------------------
+		//最新の西暦年を表示する
+		//---------------------
+
+		//要素を取得する
+		const thisYear = document.querySelector('#thisYear');
+
+		//パソコンから日時情報を取得する
+		const date = new Date();		
+
+		//日時情報から西暦年を取り出す
+		const now = date.getFullYear();
+
+		//thisYearに西暦年を表示する
+		thisYear.textContent = now;
+
+	
+
+	</script>
+</body>
+
+</html>

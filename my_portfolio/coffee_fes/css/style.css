@@ -1,0 +1,856 @@
+@charset "UTF-8";
+
+html {
+    box-sizing: border-box;
+    -webkit-text-size-adjust: 100%
+}
+
+*,
+:after,
+:before {
+    background-repeat: no-repeat;
+    box-sizing: inherit
+}
+
+:after,
+:before {
+    text-decoration: inherit;
+    vertical-align: inherit
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+audio:not([controls]) {
+    display: none;
+    height: 0
+}
+
+hr {
+    overflow: visible
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+main,
+menu,
+nav,
+section,
+summary {
+    display: block
+}
+
+summary {
+    display: list-item
+}
+
+small {
+    font-size: 80%
+}
+
+[hidden],
+template {
+    display: none
+}
+
+abbr[title] {
+    border-bottom: 1px dotted;
+    text-decoration: none
+}
+
+a {
+    background-color: transparent;
+    -webkit-text-decoration-skip: objects
+}
+
+a:active,
+a:hover {
+    outline-width: 0
+}
+
+code,
+kbd,
+pre,
+samp {
+    font-family: monospace, monospace
+}
+
+b,
+strong {
+    font-weight: bolder
+}
+
+dfn {
+    font-style: italic
+}
+
+mark {
+    background-color: #ff0;
+    color: #000
+}
+
+sub,
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline
+}
+
+sub {
+    bottom: -.25em
+}
+
+sup {
+    top: -.5em
+}
+
+input {
+    border-radius: 0
+}
+
+[role=button],
+[type=button],
+[type=reset],
+[type=submit],
+button {
+    cursor: pointer
+}
+
+[disabled] {
+    cursor: default
+}
+
+[type=number] {
+    width: auto
+}
+
+[type=search][type=search]::-webkit-search-cancel-button,
+[type=search]::-webkit-search-decoration {
+    -webkit-appearance: none
+}
+
+textarea {
+    overflow: auto;
+    resize: vertical
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font: inherit
+}
+
+optgroup {
+    font-weight: 700
+}
+
+button {
+    overflow: visible
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button::-moz-focus-inner {
+    border-style: 0;
+    padding: 0
+}
+
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner,
+button:-moz-focusring {
+    outline: 1px dotted
+}
+
+[type=reset],
+[type=submit],
+button,
+html [type=button]button,
+select {
+    text-transform: none
+}
+
+button,
+input,
+select,
+textarea {
+    background-color: transparent;
+    border-style: none;
+    color: inherit
+}
+
+select::-ms-expand {
+    display: none
+}
+
+select::-ms-value {
+    color: currentColor
+}
+
+legend {
+    border: 0;
+    color: inherit;
+    display: table;
+    max-width: 100%;
+    white-space: normal
+}
+
+::-webkit-file-upload-button {
+    -webkit-appearance: button;
+    font: inherit
+}
+
+[type=search]img {
+    border-style: none;
+    vertical-align: bottom
+}
+
+progress {
+    vertical-align: baseline
+}
+
+svg:not(:root) {
+    overflow: hidden
+}
+
+audio,
+canvas,
+progress,
+video {
+    display: inline-block
+}
+
+@media screen {
+    [hidden~=screen] {
+        display: inherit
+    }
+
+    [hidden~=screen]:not(:active):not(:focus):not(:target) {
+        position: absolute !important;
+        clip: rect(0 0 0 0) !important
+    }
+}
+
+[aria-busy=true] {
+    cursor: progress
+}
+
+[aria-controls] {
+    cursor: pointer
+}
+
+[aria-disabled] {
+    cursor: default
+}
+
+::-moz-selection {
+    background-color: #b3d4fc;
+    color: #000;
+    text-shadow: none
+}
+
+::selection {
+    background-color: #b3d4fc;
+    color: #000;
+    text-shadow: none
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+/* 変数の登録 */
+:root {
+    --base_color: #E8E3D8;
+    --base_color2: #d6d1c4;
+    --main_color: #257C4D;
+    --sab_color: #5B341C;
+    --text-color: #333333;
+    --coffee: #972121;
+    --music: #e4b528;
+    --font_en: "Limelight", sans-serif;
+    --font_ja: "M PLUS Rounded 1c", sans-serif;
+    --radius: 8px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--base_color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: row-reverse;
+
+    a {
+        color: var(--text-color);
+    }
+
+    @media (width <=960px) {
+        justify-content: center;
+    }
+}
+
+/* ヘッダー */
+header {
+    width: 48%;
+    background-color: var(--base_color);
+    position: fixed;
+    top: 70px;
+    left: 2%;
+    border: 1px solid var(--text-color);
+    padding: 20px;
+    border-radius: var(--radius);
+
+    >h1 {
+        font-size: 35px;
+        font-family: var(--font_en);
+
+        >a {
+            color: var(--main_color);
+        }
+    }
+
+    .tag_line {
+        font-family: var(--font_ja);
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    @media(width <=960px) {
+        display: none;
+    }
+}
+
+
+
+/* PC用ナビゲーション */
+.pc_nav {
+    margin-top: 15px;
+
+    ul {
+        display: flex;
+        justify-content: center;
+        gap: 0 20px;
+
+        a {
+            display: block;
+            padding: 5px 10px;
+            font-family: var(--font_en);
+            color: var(--main_color);
+            font-weight: 600;
+            transition: all 0.5s ease;
+
+            &:hover {
+                background-color: var(--main_color);
+                color: #fff;
+                /* text-decoration: underline 2px #7c4b25;
+                text-underline-offset: 2px; */
+            }
+        }
+    }
+}
+
+
+/* コンテンツ部分 */
+.container {
+    width: 40%;
+    margin-right: 2%;
+    background-color: var(--base_color2);
+    box-shadow: 3px 0 3px #aaa, -3px 0 3px #aaa;
+    /* 右・左 */
+    position: relative;
+    /* メインコピーの基準点にする */
+
+    @media (width <=960px) {
+        margin-right: 0;
+        width: 100%;
+        max-width: 600px;
+    }
+}
+
+/* ティッカーアニメーション */
+.ticker {
+    background-color: var(--main_color);
+    color: #fff;
+    overflow: hidden;
+
+    >p {
+        width: fit-content;
+        white-space: nowrap;
+        padding: 4px 0;
+        font-family: var(--font_ja);
+        font-size: 16px;
+        text-indent: 4em;
+        animation: ticker 10s infinite linear;
+
+        >span {
+            margin-left: 4em;
+        }
+    }
+}
+
+@keyframes ticker {
+    0% {
+        translate: 0 0;
+    }
+
+    100% {
+        translate: -50% 0;
+    }
+}
+
+/* メインコピー */
+.main_copy {
+    padding: 50px 20px;
+
+    >h2 {
+        writing-mode: vertical-rl;
+        position: absolute;
+        left: 40px;
+        top: 280px;
+        background-color: #ffffffb5;
+        backdrop-filter: blur(6px);
+        /* グラスモーフィズム */
+        padding: 10px;
+        font-family: var(--font_ja);
+        font-size: clamp(0.938rem, 0.656rem + 1.13vw, 1.5rem);
+
+        >span {
+            display: block;
+            text-indent: 3em;
+        }
+
+        @media(width <=1200px) {
+            top: 180px;
+        }
+
+        @media(width <=500px) {
+            top: 200px;
+        }
+    }
+
+    .lead {
+        text-align: center;
+        line-height: 1.8;
+    }
+}
+
+/* 共通部分 */
+.page_section {
+    /* min-height: 100vh; */
+    padding: 100px 20px 50px;
+
+    >h2 {
+        text-align: center;
+        font-family: var(--font_ja);
+        font-size: 26px;
+        margin-bottom: 50px;
+
+        &::before {
+            display: block;
+            content: attr(data-en);
+            font-family: var(--font_en);
+            color: var(--main_color);
+            font-size: 0.7em;
+            line-height: 1.8;
+        }
+    }
+}
+
+/* お知らせ */
+.news_list {
+    padding: 25px;
+    background-color: var(--base_color);
+    border-radius: var(--radius);
+    font-family: var(--font_ja);
+
+    dt {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 8px;
+
+    }
+
+    dd {
+        font-size: 15px;
+
+        &:not(:nth-of-type(3)) {
+            margin-bottom: 40px;
+        }
+
+        &:hover {
+            text-decoration: underline var(--main_color);
+            text-underline-offset: 6px;
+        }
+    }
+}
+
+/* 店舗の紹介 */
+.shop_wrapper {
+    display: flex;
+    overflow: auto;
+    gap: 0 40px;
+    scroll-snap-type: x mandatory;
+
+    .shop_box {
+        flex: 0 0 80%;
+        /* 80%は幅 */
+        background-color: var(--base_color);
+        padding: 14px;
+        margin-bottom: 30px;
+        border-radius: var(--radius);
+        scroll-snap-align: start;
+        /* 頭で止まる */
+        scroll-snap-stop: always;
+        /* 1つ1つ止める */
+
+        >h3 {
+            font-size: 24px;
+            color: var(--sab_color);
+            margin-bottom: 10px;
+            font-family: var(--font_en);
+        }
+
+        .shop_photo {
+            aspect-ratio: 4/2.4;
+
+            >img {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .shop_text {
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+    }
+}
+
+
+
+/* アクセス部分 */
+.access-wrapper {
+    margin-bottom: 100px;
+
+    >h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+
+        >span {
+            font-size: 18px;
+            display: block;
+            font-weight: normal;
+        }
+    }
+}
+
+.access-inner {
+    width: 100%;
+    aspect-ratio: 2/1.2;
+
+    >iframe {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+
+/* 参加者の声 */
+.voice-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.voice-box {
+    background-color: var(--base_color);
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 50%);
+    gap: 10px;
+
+    >img {
+        grid-column: 1/2;
+        grid-row: 1/3;
+    }
+
+    .voice-date {
+        grid-column: 2/3;
+        grid-row: 1/2;
+        text-align: center;
+        align-self: center;
+    }
+
+    .voice-name {
+        grid-column: 2/3;
+        grid-row: 2/3;
+        text-align: center;
+    }
+
+    >h3 {
+        grid-column: 1/3;
+        grid-row: 3/4;
+    }
+
+    .voice-text {
+        grid-column: 1/3;
+        grid-row: 4/5;
+    }
+}
+
+/* イベントの様子 */
+.photo_wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 20px;
+
+    /* ボタンのスタイル */
+    >input[type="radio"] {
+        display: none;
+    }
+
+    >label {
+        display: inline-block;
+        background-color: var(--sab_color);
+        color: #fff;
+        margin-bottom: 50px;
+        width: 25%;
+        text-align: center;
+        padding: 10px 0;
+        border-radius: var(--radius);
+        cursor: pointer;
+    }
+}
+
+/* checkedの指定 */
+#all:checked+label {
+    background-color: var(--main_color);
+    color: #fff;
+}
+
+#coffee:checked+label {
+    background-color: var(--coffee);
+    color: #fff;
+}
+
+#music:checked+label {
+    background-color: var(--music);
+    color: #fff;
+}
+
+.photo_container {
+    columns: 2;
+}
+
+.photo_box {
+    break-inside: avoid;
+    /* 要素内で改行するのを禁止する */
+    background-color: var(--base_color);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+
+    >h3 {
+        text-align: center;
+        margin-bottom: 6px;
+        font-family: var(--font_ja);
+    }
+
+    .photo_data {
+        text-align: right;
+        margin: 6px 0;
+    }
+}
+
+/* タグの色 */
+.photo_tag>span {
+    display: inline-block;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    margin-right: 6px;
+    background-color: var(--coffee);
+
+    &:nth-of-type(2) {
+        background-color: var(--music);
+    }
+}
+
+/* カテゴリータグの色*/
+[data-category="music"]>.photo_tag>span {
+    background-color: var(--music);
+}
+
+/* フィルタリング */
+/* .photo_boxの中でdata-categoryがcoffee以外を非表示する */
+#coffee:checked~.photo_container>.photo_box:not([data-category*="coffee"]) {
+    display: none;
+}
+
+/* .photo_boxの中でdata-categoryがmusic以外を非表示する */
+#music:checked~.photo_container>.photo_box.photo_box:not([data-category*="music"]) {
+    display: none;
+}
+
+
+/* sp用パーツ */
+#bento-btn,
+#sp-nav,
+.sp-header {
+    display: none;
+}
+
+
+@media (width <=960px) {
+    #bento-btn {
+        display: block;
+        width: 44px;
+        height: 44px;
+        position: fixed;
+        right: 20px;
+        top: 20px;
+        transition: .3s;
+        z-index: 1000;
+        background-color: var(--base_color);
+
+        @media (width <=640px) {
+            background-color: var(--base_color2);
+        }
+
+        &::after {
+            position: absolute;
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #333;
+            display: block;
+            left: calc(50% - 4px);
+            top: calc(50% - 4px);
+            box-shadow: -12px 0 0 #333, 12px 0 0 #333, -12px -12px 0 #333, 0 -12px 0 #333, 12px -12px 0 #333, -12px 12px 0 #333, 0 12px 0 #333, 12px 12px 0 #333;
+
+        }
+
+        &::before {
+            position: absolute;
+            content: '';
+            height: 20px;
+            width: 3px;
+            left: 21px;
+            top: 12px;
+            background: #ffffff;
+            opacity: 0;
+        }
+
+        &.is-active {
+            background: #333;
+            border-radius: 22px;
+            transform: rotate(45deg);
+
+            &::before {
+                opacity: 1;
+            }
+
+            &::after {
+                box-shadow: none;
+                width: 20px;
+                height: 3px;
+                left: 13px;
+                top: 21px;
+                background: #fff;
+            }
+        }
+    }
+
+    .sp-header {
+        display: block;
+
+        >h1 {
+            text-align: center;
+            font-size: 24px;
+            color: var(--main_color);
+            font-family: var(--font_en);
+            margin-bottom: 10px;
+        }
+
+        .tag-line {
+            font-family: var(--font_ja);
+            margin-bottom: 20px;
+        }
+    }
+
+    /* spnav */
+    #sp-nav {
+        /* display: block; */
+        width: 100%;
+        height: 100vh;
+        background-color: var(--main_color);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 900;
+        padding: 15px;
+        opacity: 0;
+        transition: all 0.5s ease-in-out, display 0.5s allow-discrete;
+        /* 開始時の状態 */
+        &.is-active {
+            display: block;
+            opacity: 1;
+            @starting-style {
+                opacity: 0;
+            }
+        }
+
+
+        li {
+            /* border: 1px solid #000; */
+            text-align: center;
+            margin: 50px 0;
+
+            a {
+                display: block;
+                padding: 5px;
+                color: var(--base_color);
+                font-family: var(--font_en);
+                font-size: 25px;
+                font-weight: bold;
+            }
+        }
+    }
+}
+
+
+footer {
+    font-size: 13px;
+    text-align: center;
+    background-color: var(--sab_color);
+    color: var(--base_color);
+    padding: 25px;
+}

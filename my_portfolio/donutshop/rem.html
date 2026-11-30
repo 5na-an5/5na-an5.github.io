@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>font-sizeにremを使ってみる</title>
+    <style>
+/* 普段から見えないだけでhtml=16pxがかかっている */
+/* ★よく使われるやり方：htmlを10pxにし、その他フォントを10を基準にして計算しやすくするために、htmlのfont-size:を『62.5%』＝10pxにしている。 */
+/* ★ただ大元（html）の大きさを変えるのはリスキーなため、ジェネレーターを使う方が良い */
+
+        /* html{
+            font-size: 16px;
+        } */
+
+        h1{
+            font-size: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
+        }/* 普段はhtmlに対してh1は2rem＝32px */
+    </style>
+</head>
+<body>
+    <h1>Lorem, ipsum dolor.</h1>
+    <p>Lorem ipsum dolor sit amet.</p>
+</body>
+</html>

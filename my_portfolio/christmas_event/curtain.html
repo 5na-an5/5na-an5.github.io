@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カーテン演出（delay 0.5秒）</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- カーテン演出用オーバーレイ -->
+  <div class="curtain" id="js-curtain">
+    <div class="curtain__wrapper">
+      <input type="checkbox" id="js-curtain-toggle" checked>
+      <div class="curtain__panel curtain__panel--left"></div>
+      <div class="curtain__panel curtain__panel--right"></div>
+    </div>
+  </div>
+
+  <!-- 実際のWebサイト本体 -->
+  <main class="main-content">
+    <h1>Welcome to My Website</h1>
+    <p>0.5秒後に布がたわみながら開き、完了後にカーテン要素が非表示になります。</p>
+    <button onclick="alert('背後のボタンも操作できます！')">動作確認ボタン</button>
+  </main>
+
+  <script>
+    window.addEventListener('load', () => {
+      const curtain = document.getElementById('js-curtain');
+      const toggle = document.getElementById('js-curtain-toggle');
+      const leftPanel = document.querySelector('.curtain__panel--left');
+
+      if (!curtain || !toggle || !leftPanel) return;
+
+      // 1. ページ読み込み完了後、0.4秒（400ms）待ってからカーテンを開く
+      setTimeout(() => {
+        toggle.checked = false;
+      }, 400);
+
+      // 2. @keyframes アニメーション完了時（animationend）に完全に display: none にする
+      leftPanel.addEventListener('animationend', () => {
+        curtain.style.display = 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>

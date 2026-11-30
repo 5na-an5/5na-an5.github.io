@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Lienature（リアナチュレ）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Shippori+Mincho&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="purchase">
+    <header>
+        <div class="header_inner">
+            <h1 class="logo"><a href="../">Lienature</a></h1>
+            <nav class="g_nav">
+                <ul>
+                    <li><a href="../#concept">Concept</a></li>
+                    <li><a href="../#products">Products</a></li>
+                    <li><a href="../#story">Story</a></li>
+                    <li><a href="../form/form.html">Contact</a></li>
+                </ul>
+                <div class="cart_icon" id="headerCart" aria-label="ショッピングバッグを開く">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart_count" id="cartCount">0</span>
+                </div>
+
+                <!-- SP用ハンバーガーボタン -->
+                <button type="button" class="hamburger_btn" id="hamburgerBtn" aria-label="メニューを開く">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SP用全画面ナビゲーション（×ボタン付き） -->
+    <div class="sp_menu_overlay" id="spMenuOverlay"></div>
+    <div class="sp_menu" id="spMenu" aria-hidden="true">
+        <button type="button" class="sp_menu_close" id="spMenuClose" aria-label="メニューを閉じる">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <a href="../">Top</a>
+        <a href="../#concept">Concept</a>
+        <a href="../#products">Products</a>
+        <a href="../#story">Story</a>
+        <a href="../form/form.html">Contact</a>
+    </div>
+
+    <main>
+        <div class="page_title" id="pageHeader">
+            <h2 data-en="CHECKOUT">ご注文手続き</h2>
+        </div>
+
+        <div class="checkout_grid" id="checkoutFormArea">
+
+            <aside class="card_box">
+                <h3 class="box_heading">ご注文内容</h3>
+                <div id="orderSummaryList"></div>
+
+                <div class="summary_actions">
+                    <button type="button" class="btn_back_cart" id="backToCartBtn">← カートへ戻る（数量・商品の変更）</button>
+                    <a href="../#products" class="link_back_top">トップページで他の商品を見る</a>
+                </div>
+            </aside>
+
+            <form class="card_box" id="orderForm">
+                <p class="demo_notice">
+                    ※こちらはポートフォリオ用のデモ画面です。<br>実際の決済・商品発送は行われませんので、架空の情報をご入力ください。
+                </p>
+
+                <h3 class="box_heading">お届け先情報</h3>
+
+                <div class="form_group">
+                    <label for="customerName">お名前 <span class="badge_req">必須</span></label>
+                    <input type="text" id="customerName" placeholder="例：山田 花子" required>
+                </div>
+
+                <div class="form_group">
+                    <label for="customerEmail">メールアドレス <span class="badge_req">必須</span></label>
+                    <input type="email" id="customerEmail" placeholder="例：hanako@example.com" required>
+                </div>
+
+                <div class="form_group">
+                    <label for="customerAddress">お届け先ご住所 <span class="badge_req">必須</span></label>
+                    <input type="text" id="customerAddress" placeholder="例：東京都渋谷区神宮前 1-2-3" required>
+                </div>
+
+                <h3 class="box_heading" style="margin-top: 32px;">お支払い方法（デモ選択）</h3>
+                <div class="payment_options">
+                    <label class="radio_label">
+                        <input type="radio" name="payment" value="credit" checked>
+                        クレジットカード決済（デモ）
+                    </label>
+                    <label class="radio_label">
+                        <input type="radio" name="payment" value="applepay">
+                        Apple Pay / Google Pay（デモ）
+                    </label>
+                    <label class="radio_label">
+                        <input type="radio" name="payment" value="convenience">
+                        コンビニ後払い（デモ）
+                    </label>
+                </div>
+
+                <button type="submit" class="btn_submit">注文を確定する（デモ決済）</button>
+            </form>
+
+        </div>
+
+        <!-- 3. デモ決済完了画面 -->
+        <section class="complete_box" id="completeArea">
+            <h2 data-en="THANK YOU FOR YOUR CHOICE">ご注文ありがとうございます（デモ完了）</h2>
+            <div class="brand_message_box">
+                <p>
+                    あなた自身を慈しむその心地よい選択が、<br>
+                    遠く離れた生産者の笑顔と、明日の豊かな森へと繋がっていきます。<br>
+                    商品のお届けまで、静かで穏やかなひとときをお過ごしください。
+                </p>
+            </div>
+            <a href="../" class="btn_home">トップページへ戻る</a>
+        </section>
+    </main>
+
+    <!-- 4. ショッピングバッグドロワー（決済画面で「カートへ戻る」を押した時に開く） -->
+    <div class="drawer_overlay" id="cartOverlay"></div>
+    <aside class="cart_drawer" id="cartDrawer" aria-hidden="true">
+        <div class="drawer_header">
+            <div>
+                <span class="drawer_en">YOUR CART</span>
+                <h2 class="drawer_title">ショッピングバッグ</h2>
+            </div>
+            <button type="button" class="drawer_close" id="drawerClose" aria-label="閉じる">✕</button>
+        </div>
+        <div class="drawer_body" id="drawerBody"></div>
+        <div class="drawer_footer" id="drawerFooter">
+            <div class="drawer_subtotal">
+                <span>小計</span>
+                <strong id="drawerSubtotalPrice">¥0</strong>
+            </div>
+            <button type="button" class="drawer_checkout_btn" id="drawerResumeBtn">内容を確認して手続きへ戻る</button>
+        </div>
+    </aside>
+
+    <footer>
+        <p>&copy; <span id="thisYear"></span> Lienature / Portfolio concept</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

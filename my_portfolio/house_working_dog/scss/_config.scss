@@ -1,0 +1,44 @@
+//--------------------
+//カスタムプロパティ
+//--------------------
+$color_main_bg:#F4EDE1; //$変数名：カラーコード；
+$color_green:#8B9870;
+$color_second_bg:#EAE8D3;
+$color_heading_text:#5D3D22;
+$color_footer_bg:#91A858;
+
+$width_main:1080px;
+$margin_bottom:80px;
+
+$fz_15:15px;
+
+//ブレイクポイント
+$bp_width_940:940px;
+$bp_width_700:700px;
+$bp_width_560:560px;
+
+
+//関数・下記を書いておけばメディアクエリを記入しなくても関数名を呼び出すだけでメディアクエリと同様の役割を行ってくれる
+@mixin bp940(){
+    @media(width < $bp_width_940){
+        @content;
+    }
+}
+
+@mixin bp700(){
+    @media(width < $bp_width_700){
+        @content;
+    }
+}
+
+@mixin bp560(){
+    @media(width < $bp_width_560){
+        @content;
+    }
+}
+
+@mixin fz15(){
+    @media(width < 400px){
+        @content;
+    }
+}
