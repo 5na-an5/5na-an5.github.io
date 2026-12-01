@@ -17,7 +17,7 @@ const worksData = [
     role: "Planning / UI Design / Graphic / Coding",
     period: "5 days",
     tools: "Figma / VS Code / GitHub Copilot / Illustrator / HTML / CSS / JavaScript",
-    url: "../",
+    // url は HTML 側の .arrow-link[href] で管理
     specUrl: "",
     target: "採用担当者に経歴・強み・制作姿勢を短時間で把握してもらうこと。テンプレート感の強いAI生成サイトではなく、「私自身の個性」と「実務レベルの保守性・安全性」を両立させた構成を課題としました。",
     design: "まずFigma AIで「ネイビー×ゴールド×和紙」の世界観を探るカンプを作成し、構造・余白・設計ルールを指示書として整理した上でGitHub Copilotによるバイブコーディングで構築しました。さらに、ファーストビューの象徴となる書道「想」は自ら筆で書いた文字をIllustratorでベクター化・パス分割し、筆順通りに描画されるSVGアニメーションとして実装することで、AIの効率性と手仕事の温かみを融合させています。",
@@ -428,11 +428,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // 1. 右下「↗」リンクの自動設定（URLが空ならDOMから削除）
       if (link) {
-        const url = item.url?.trim() || "";
+        const htmlUrl = link.getAttribute("href")?.trim() || "";
+        const dataUrl = item.url?.trim() || "";
+        const url = htmlUrl && htmlUrl !== "#" ? htmlUrl : dataUrl;
         if (!url) {
           link.remove();
         } else {
           link.href = url;
+          item.url = url;
           link.addEventListener("click", (event) => event.stopPropagation());
         }
       }
