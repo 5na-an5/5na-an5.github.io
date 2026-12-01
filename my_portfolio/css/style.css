@@ -203,7 +203,7 @@ section {
 .skill-heading h2 {
   margin: 0;
   font-family: var(--font-en);
-  font-size: clamp(3rem, 5vw, 5.2rem);
+  font-size: clamp(3rem, 5vw, 4.0rem);
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
@@ -486,7 +486,7 @@ section {
 }
 
 .about-copy h2 {
-  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-size: clamp(3rem, 5vw, 3.8rem);
 }
 
 .profile-summary {
@@ -738,7 +738,7 @@ section {
   background: var(--paper-light);
   color: var(--text-color);
   font-family: var(--font-en);
-  font-size: 0.78rem;
+  font-size: 18px;
   letter-spacing: 0.06em;
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
   cursor: help;
