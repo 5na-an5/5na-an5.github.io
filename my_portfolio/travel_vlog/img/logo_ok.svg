@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 160" width="100%" height="100%">
+  <defs>
+    <!-- アンティークゴールドのグラデーション -->
+    <linearGradient id="goldGradient" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#C5A059"/>
+      <stop offset="25%" stop-color="#F2E3C6"/>
+      <stop offset="50%" stop-color="#AA7C11"/>
+      <stop offset="75%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8B6508"/>
+    </linearGradient>
+
+    <!-- 針の影 -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- 背景（必ず白色） -->
+  <rect width="100%" height="100%" fill="#FFFFFF" />
+
+  <g transform="translate(10, 0)">
+    <!-- ========================================== -->
+    <!-- コンパスベース（外枠） -->
+    <!-- ========================================== -->
+    <!-- 外側の太いリング -->
+    <circle cx="80" cy="80" r="70" fill="none" stroke="url(#goldGradient)" stroke-width="2.5"/>
+    <!-- 内側の細いリング -->
+    <circle cx="80" cy="80" r="65" fill="none" stroke="url(#goldGradient)" stroke-width="1"/>
+    <!-- 目盛り（ダッシュ） -->
+    <circle cx="80" cy="80" r="67.5" fill="none" stroke="#C5A059" stroke-width="3" stroke-dasharray="1 10.6" opacity="0.5"/>
+
+    <!-- コンパスの羅針盤（スターバースト） -->
+    <g stroke="#D4C8B2" stroke-width="0.5">
+      <!-- ナナメの短いポイント -->
+      <path d="M 80,80 L 100,60 L 85,75 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 100,60 L 75,85 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 100,100 L 85,85 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 100,100 L 75,75 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 60,100 L 75,85 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 60,100 L 85,75 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 60,60 L 75,75 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 60,60 L 85,85 Z" fill="#F4EFE6"/>
+      <!-- 上下左右の長いポイント -->
+      <path d="M 80,80 L 80,48 L 86,74 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 80,48 L 74,74 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 112,80 L 86,86 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 112,80 L 86,74 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 80,112 L 74,86 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 80,112 L 86,86 Z" fill="#EAE0D1"/>
+      <path d="M 80,80 L 48,80 L 74,74 Z" fill="#F4EFE6"/>
+      <path d="M 80,80 L 48,80 L 74,86 Z" fill="#EAE0D1"/>
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 四季のアイコン（N・E・S・Wの代わり） -->
+    <!-- 内側に寄せ、背景円を少し縮小(r=12)して余白を確保 -->
+    <!-- ========================================== -->
+    <!-- 北 (N) - 冬 (ホワイト・ネイビー / 雪) -->
+    <g transform="translate(80, 30)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M 0,-8 v16 M -8,0 h16 M -5.5,-5.5 l11,11 M -5.5,5.5 l11,-11" stroke="#1A237E" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="2.5" fill="#FFFFFF" stroke="#1A237E" stroke-width="1.2"/>
+    </g>
+
+    <!-- 東 (E) - 春 (ピンクゴールド / 桜) -->
+    <g transform="translate(130, 80)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M 0,-7.5 C 3,-10.5 6,-6 2.5,-2.5 C 6,-3.5 10,-0.5 6,3 C 7,7 2,8 0,4.5 C -2,8 -7,7 -6,3 C -10,-0.5 -6,-3.5 -2.5,-2.5 C -6,-6 -3,-10.5 0,-7.5 Z" fill="#E6A8A1" stroke="#D18A82" stroke-width="0.5"/>
+    </g>
+
+    <!-- 南 (S) - 夏 (ターコイズブルー / 太陽) -->
+    <g transform="translate(80, 130)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="0" cy="0" r="3.5" fill="#40E0D0"/>
+      <path d="M 0,-7 v-2 M 0,7 v2 M -7,0 h-2 M 7,0 h2 M -5,-5 l-1.5,-1.5 M 5,5 l1.5,1.5 M -5,5 l-1.5,1.5 M 5,-5 l1.5,-1.5" stroke="#40E0D0" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 西 (W) - 秋 (テラコッタ / もみじ) -->
+    <g transform="translate(30, 80)">
+      <circle cx="0" cy="0" r="12" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M 0,-8 L 1.5,-3 L 6,-4 L 3,1 L 5.5,6 L 1,4 L 0,9 L -1,4 L -5.5,6 L -3,1 L -6,-4 L -1.5,-3 Z" fill="#E2725B"/>
+    </g>
+
+    <!-- ========================================== -->
+    <!-- 四季の針（現在：秋を指している） -->
+    <!-- アイコンと被らないよう、針の先端も少し短く調整 -->
+    <!-- ========================================== -->
+    <g filter="url(#dropShadow)">
+      <!-- 針の右側（シルバー・グレー系） - 冬や未来を示すテール部分 -->
+      <path d="M 108,80 L 80,75 L 80,80 Z" fill="#B0B0B0"/>
+      <path d="M 108,80 L 80,85 L 80,80 Z" fill="#D0D0D0"/>
+      
+      <!-- 針の左側（テラコッタ） - 現在の季節である「秋（西）」を指す -->
+      <path d="M 44,80 L 80,75 L 80,80 Z" fill="#E2725B"/>
+      <path d="M 44,80 L 80,85 L 80,80 Z" fill="#C1533B"/>
+      
+      <!-- センターピン -->
+      <circle cx="80" cy="80" r="6" fill="#FFFFFF" stroke="url(#goldGradient)" stroke-width="2"/>
+      <circle cx="80" cy="80" r="2.5" fill="url(#goldGradient)"/>
+    </g>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- タイトル文字領域 -->
+  <!-- ========================================== -->
+  <g transform="translate(180, 0)">
+    <!-- メインタイトル -->
+    <text x="0" y="90" font-family="'Klee One', 'Yuji Syuku', 'Kiwi Maru', 'Zen Old Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', serif" font-size="44" fill="#3B2F2F" font-weight="600" letter-spacing="2">旅の四季織</text>
+    
+    <!-- タイトル下の装飾ライン（アンティークゴールド） -->
+    <line x1="2" y1="104" x2="220" y2="104" stroke="url(#goldGradient)" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="2" cy="104" r="2" fill="#C5A059" opacity="0.7"/>
+    <circle cx="220" cy="104" r="2" fill="#C5A059" opacity="0.7"/>
+
+    <!-- サブタイトル（横書き・カタカナ） -->
+    <text x="10" y="128" font-family="'Klee One', 'Yuji Syuku', 'Kiwi Maru', 'Noto Serif JP', serif" font-size="15" fill="#8C7A6B" font-weight="400" letter-spacing="4">タビノシオリ</text>
+    
+    <!-- 小さな英語のあしらい（クラシック感を高める要素） -->
+    <text x="125" y="128" font-family="'Cinzel', 'Times New Roman', serif" font-size="11" fill="#B3A28B" font-weight="400" letter-spacing="1">- SEASONS OF TRAVEL -</text>
+  </g>
+</svg>

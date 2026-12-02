@@ -1,0 +1,401 @@
+@charset "UTF-8";
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --text: #2f2a24;
+  --muted: #665e55;
+  --accent: #b88b4a;
+  --line: rgba(47, 42, 36, 0.14);
+  --header-h: 84px;
+}
+
+/* 四季ごとのテーマ色（bodyのdata-seasonで自動切替） */
+body[data-season="spring"] { --accent: #c97b84; }
+body[data-season="summer"] { --accent: #2c8c99; }
+body[data-season="autumn"] { --accent: #b55d3d; }
+body[data-season="winter"] { --accent: #4a6fa5; }
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Serif JP", "Libre Baskerville", serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.85;
+  overflow-x: hidden;
+
+  /* Google翻訳のバーを消す */
+body{
+margin-top: 0	!important;
+}
+}
+iframe#gt-nvframe{
+display: none;
+}
+[lang="en"] #lang-en{
+background-color: #444;
+color: #FFF;
+}
+[lang="ja"] #lang-ja{
+background-color: #444;
+color: #FFF;
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img, iframe { display: block; max-width: 100%; }
+
+/* 3言語切替（JSはbodyのdata-langを変えるだけ） */
+[lang="en"], [lang="es"] { display: none; }
+body[data-lang="en"] [lang="ja"],
+body[data-lang="en"] [lang="es"] { display: none; }
+body[data-lang="en"] [lang="en"] { display: revert; }
+body[data-lang="es"] [lang="ja"],
+body[data-lang="es"] [lang="en"] { display: none; }
+body[data-lang="es"] [lang="es"] { display: revert; }
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  padding-inline: 20px;
+  margin-inline: auto;
+}
+
+/* ヘッダー */
+body > header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+body > header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--header-h);
+}
+
+body > header h1,
+body > header .logo {
+  width: clamp(170px, 24vw, 240px);
+  flex-shrink: 0;
+}
+
+nav ul {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+nav a {
+  display: block;
+  padding: 8px 14px;
+  font-family: "Libre Baskerville", serif;
+  font-size: 0.92rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* 言語切替 */
+.lang-switch {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lang-switch a {
+  display: inline-block;
+  padding: 5px 9px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.lang-switch a.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* モバイルメニューボタン */
+.burger {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  z-index: 100;
+}
+
+.burger span {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 2px;
+  background: var(--text);
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.burger span:nth-child(1) { top: 13px; }
+.burger span:nth-child(2) { top: 21px; }
+.burger span:nth-child(3) { top: 29px; }
+.burger.is-active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.is-active span:nth-child(2) { opacity: 0; }
+.burger.is-active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* メイン・ヒーロー */
+main { padding-top: var(--header-h); }
+
+.hero {
+  max-width: 1200px;
+  padding: 16px 20px 0;
+  margin-inline: auto;
+}
+
+.hero figure {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+body[data-season] .hero figure {
+  aspect-ratio: 16 / 5;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* イントロ（タイトル・タグライン・リード文） */
+.intro {
+  text-align: center;
+  max-width: 740px;
+  padding: 52px 20px 60px;
+  margin-inline: auto;
+}
+
+.intro .tagline {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.intro h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 22px;
+}
+
+.intro p:last-child {
+  font-size: 0.96rem;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+/* トップ用：四季しおりリンク一覧 */
+.season-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  margin-bottom: 72px;
+}
+
+.season-index a {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 20px;
+  transition: transform 0.25s;
+}
+
+.season-index a:hover { transform: translateY(-4px); }
+.season-index a[data-card="spring"] { --accent: #c97b84; }
+.season-index a[data-card="summer"] { --accent: #2c8c99; }
+.season-index a[data-card="autumn"] { --accent: #b55d3d; }
+.season-index a[data-card="winter"] { --accent: #4a6fa5; }
+
+.season-index small {
+  display: block;
+  font-family: "Libre Baskerville", serif;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.season-index strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+/* 旅レポ記事（複数追加しても崩れない構造） */
+article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(24px, 5vw, 52px);
+  margin-bottom: 72px;
+}
+
+article > header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  margin-bottom: 32px;
+}
+
+article > header h3 {
+  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+article dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px 24px;
+  font-size: 0.9rem;
+}
+
+article dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+article > section + section { margin-top: 38px; }
+
+article h4 {
+  font-size: 1.08rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+/* 見どころリスト */
+article section ul:not(.gallery) {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+/* 複数枚画像（枚数が増えても均等に並ぶ） */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.gallery li {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 長文レポ */
+.prose p + p { margin-top: 1.2em; }
+.prose p { line-height: 2; }
+
+/* 地図エリア */
+.map {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.map img,
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* フッター */
+footer {
+  background: #2b2622;
+  color: #fff;
+  padding: 26px 0;
+}
+
+footer p {
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+/* スマホ対応 */
+@media (max-width: 768px) {
+  .burger { display: block; }
+
+  nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    width: min(80vw, 300px);
+    height: calc(100svh - var(--header-h));
+    background: #2b2622;
+    padding: 24px 20px;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+  }
+
+  nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  nav a {
+    color: #fff;
+    padding: 14px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .hero { padding: 12px 12px 0; }
+
+  .hero figure,
+  body[data-season] .hero figure {
+    aspect-ratio: 4 / 3;
+  }
+
+  footer p { text-align: center; }
+}
