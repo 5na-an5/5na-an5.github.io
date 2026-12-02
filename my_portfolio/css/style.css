@@ -1199,6 +1199,18 @@ section {
   color: var(--text-muted);
 }
 
+.modal-bullet-list {
+  margin: 0;
+  padding-left: 1.15em;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.85;
+}
+
+.modal-bullet-list li + li {
+  margin-top: 6px;
+}
+
 .modal-specs .modal-reference {
   /* margin: auto 0 0; */
   margin: auto;
