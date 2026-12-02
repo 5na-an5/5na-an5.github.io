@@ -1298,14 +1298,20 @@ section {
   background: var(--bg-color);
 }
 
-.modal-comp-frame img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
 .modal-comp-item {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modal-comp-frame img {
+  width: auto;
+  max-width: min(100%, 640px);
+  max-height: 460px;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .modal-comp-item figcaption {

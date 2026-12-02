@@ -79,6 +79,7 @@ const worksData = [
     period: "1 week",
     tools: "Photoshop / Illustrator / Adobe Firefly",
     url: "img/lienature_banner.webp",
+    linkType: "banner",
     target: "エシカルブランド『Lienature』のブランドオープンにあたり、SNSフィード上でターゲット層の目を引き、キャンペーン応募やブランドサイト遷移へつなげるSNS用告知バナーを制作しました。",
     design: "ボタニカル系ブランドのSNSキャンペーンバナー（光と影を活かした商品配置・視線誘導・キャンペーン情報の帯構成）を参考に、Lienatureの世界観に合わせて再構築しました。Photoshopでは、Adobe Fireflyで生成した商品・森のビジュアルに自然光の描写やトーンカーブによる色調補正を加え、「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」のフォルダ単位で非破壊編集しやすいレイヤー構造を設計しています。",
     reference: {
@@ -162,7 +163,7 @@ const galleryData = [
     role: "Graphic : Photoshop",
     period: "School work",
     tools: "Photoshop",
-    url: "",
+    url: "img/bbq.webp",
     specUrl: "",
     target: "SNSやWeb広告を通じて季節のBBQキャンペーン情報を瞬時に認知し、詳細確認へ進みたいファミリー・若年層を想定しました。",
     design: "屋外イベントらしい開放感とシズル感を伝えるため、食材写真の明度・彩度補正を行い、キャッチコピーと特典情報がひと目で飛び込むジャンプ率を設定しました。",
@@ -174,7 +175,7 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/bakery.webp",
     specUrl: "",
     target: "パン好きの来場者に向けて、人気ベーカリーが集まるフェスタの開催情報とワクワク感を伝える告知ビジュアルとして制作しました。",
     design: "焼き立てパンの香ばしさが伝わる写真補正をPhotoshopで行い、Illustratorで作成した装飾パーツや見出しタイポグラフィを組み合わせて華やかに構成しました。",
@@ -186,7 +187,7 @@ const galleryData = [
     role: "Graphic : Illustrator",
     period: "School work",
     tools: "Illustrator",
-    url: "",
+    url: "img/christmas.jpg",
     specUrl: "",
     target: "冬のホリデーシーズンに向けたプロモーションとして、季節の特別感と祝福ムードを印象づけたいターゲットを想定しました。",
     design: "パスとグラデーションを活用したベクターイラストと繊細なセリフ体を組み合わせ、余白を活かしながら冬の高級感と温かみを表現しました。",
@@ -198,7 +199,7 @@ const galleryData = [
     role: "Graphic : Photoshop",
     period: "School work",
     tools: "Photoshop",
-    url: "",
+    url: "img/lowson.webp",
     specUrl: "",
     target: "コンビニエンスストアの期間限定商品・キャンペーンを店頭やSNSで即座に認知させ、購買行動へつなげるプロモーションを想定しました。",
     design: "ブランドカラーの視認性を保ちつつ、商品の魅力が直感的に伝わるよう背景処理と光彩エフェクトを調整し、限られた面積でも情報が整理されたレイアウトに仕上げました。",
@@ -210,7 +211,7 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/fukuoka.webp",
     specUrl: "",
     target: "自分らしい旅を楽しみたい大人世代に向けて、福岡の洗練された観光魅力と非日常感を伝えるキャンペーンビジュアルとして制作しました。",
     design: "「自由美」のコンセプトに合わせ、写真のトリミングと大胆な余白設計、縦組み・横組みを織り交ぜたタイポグラフィで雑誌の1ページのような空気感を演出しました。",
@@ -222,7 +223,7 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/travel.jpg",
     specUrl: "",
     target: "複数のツアー候補や特典条件を比較しながら、安心して旅行プランを選びたい検討層をターゲットとしました。",
     design: "航空会社の信頼感を表すブルーを基調に、ツアー名・価格・特典・日程といった情報量の多い要素をグループ化し、迷わず比較できる階層構造へ整理しました。",
@@ -436,6 +437,21 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           link.href = url;
           item.url = url;
+
+          const isBanner =
+            item.linkType === "banner" ||
+            /バナー|banner/i.test(item.title || "");
+
+          const labelText =
+            item.linkLabel?.trim() || (isBanner ? "BANNER" : "SITE");
+          const ariaText =
+            item.linkAriaLabel?.trim() ||
+            (isBanner ? "別タブで実際のバナーを開く" : "別タブで実際のサイトを開く");
+
+          const labelSpan = link.querySelector("span:not(.arrow)");
+          if (labelSpan) labelSpan.textContent = labelText;
+          link.setAttribute("aria-label", ariaText);
+
           link.addEventListener("click", (event) => event.stopPropagation());
         }
       }
