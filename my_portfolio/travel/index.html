@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>夏の四万温泉リフレッシュ旅</title>
+    <style>
+        :root {
+            --primary: #29A2C6;
+            /* 四万ブルーをイメージした色 */
+            --primary-light: #E0F2F9;
+            --bg-color: #F7FAFC;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --card-bg: #FFFFFF;
+            --accent: #E5C3A6;
+            /* 温かみのあるベージュ */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #E9ECEF;
+            /* デスクトップで見たときの背景 */
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* スマートフォンサイズに最適化するコンテナ */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            padding-bottom: 40px;
+        }
+
+        /* ヒーローセクション（トップ） */
+        .hero {
+            background: linear-gradient(135deg, #74C6DF 0%, #29A2C6 100%);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(41, 162, 198, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .hero .dates {
+            font-size: 1.1rem;
+            font-weight: bold;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero .message {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* セクション共通 */
+        .section {
+            padding: 30px 20px 0;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        /* タイムライン（スケジュール） */
+        .timeline {
+            border-left: 2px solid var(--primary-light);
+            padding-left: 20px;
+            margin-left: 10px;
+        }
+
+        .timeline-day {
+            font-weight: bold;
+            color: var(--text-main);
+            background-color: var(--primary-light);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 10px 0 20px -30px;
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            border: 2px solid var(--bg-color);
+        }
+
+        .timeline-item .event-card a {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .time {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .event-card {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .event-card h3 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+        }
+
+        .event-card p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 持ち物リスト（チェックボックス） */
+        .packing-list {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 10px 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .check-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--primary);
+        }
+
+        .check-label {
+            font-size: 0.95rem;
+        }
+
+        .packing-note {
+            background-color: #FFF9F0;
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            border-radius: 0 8px 8px 0;
+            color: #8C6A4F;
+        }
+
+        /* フッター */
+        footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- トップ画面 -->
+        <header class="hero">
+            <h1>夏の四万温泉<br>リフレッシュ旅</h1>
+            <div class="dates">2026.08.21 (Fri) - 08.22 (Sat)</div>
+            <div class="message">
+                透き通る四万ブルーと温泉に癒やされる2日間。<br>
+                一緒にゆっくり休んで、たくさん笑おう！
+            </div>
+        </header>
+
+        <!-- スケジュール -->
+        <section class="section">
+            <h2 class="section-title">🗓️ タイムテーブル</h2>
+
+            <div class="timeline">
+                <div class="timeline-day">Day 1 : 8/21 (金)</div>
+
+                <div class="timeline-item">
+                    <div class="time">15:30</div>
+                    <div class="event-card">
+                        <h3>松戸駅 集合</h3>
+                        <p>松戸駅前のタイムズレンタカーにて車を借りれたら<br>右手にスタバ、左手にお菓子を持ってLet's Go！</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">18:00</div>
+                    <div class="event-card">
+                        <h3>旅館 チェックイン</h3>
+                        <p>★『ひなたみ館』<a href=" https://www.hinatamikan.co.jp/">公式サイト</a></p>
+                    </div>
+                </div>
+
+                <div class="timeline-day">Day 2 : 8/22 (土)</div>
+                <div class="timeline-item">
+                    <div class="time">7:00</div>
+                    <div class="event-card">
+                        <h3>朝食</h3>
+                        <p>旅館にて腹ごしらえ。朝風呂も忘れずに！</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">10:00</div>
+                    <div class="event-card">
+                        <h3>チェックアウト</h3>
+                        <p>忘れ物ないか必ず確認！</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">11:00</div>
+                    <div class="event-card">
+                        <h3>温泉街 食べ歩き・お土産</h3>
+                        <p>スマートボールで遊んだり、温泉まんじゅうを食べよう。</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">13:00</div>
+                    <div class="event-card">
+                        <h3>四万湖 散策＆カヌー体験</h3>
+                        <p>四万ブルーの絶景スポットへ。約2時間半の体験楽しもう♪<br>★『カヌー体験』<a href="https://greenpeacegunma.com/">公式サイト</a></p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time">16:00~</div>
+                    <div class="event-card">
+                        <h3>道の駅</h3>
+                        <p>群馬の特産物や景色を堪能しながらぼちぼち帰宅へ！</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="time">23:00</div>
+                    <div class="event-card">
+                        <h3>松戸駅 解散</h3>
+                        <p>2日間のリフレッシュ旅fin...また行こうね♡</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 持ち物リスト -->
+        <section class="section">
+            <h2 class="section-title">🎒 持ち物と服装</h2>
+            <div class="packing-list">
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">日中の涼しい夏服（動きやすい服）</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">濡れてもいい服・水着</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">歩きやすい靴・スポーツサンダル</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">タオル類</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">日焼け対策（帽子・サングラス・日傘・日焼け止め）</span>
+                </label>
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span class="check-label">モバイルバッテリー</span>
+                </label>
+            </div>
+            <div class="packing-note">
+                💡 <b>夜の冷え込みに注意！</b><br>
+                山間部なので、日中は30℃以上でも朝晩は20℃近くまで下がります。サッと羽織れる薄手のアウターがあると安心だよ。
+            </div>
+        </section>
+
+        <!-- フッター -->
+        <footer>
+            <p>Have a great trip! 🌿</p>
+        </footer>
+
+    </div>
+</body>
+
+</html>

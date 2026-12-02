@@ -79,6 +79,7 @@ const worksData = [
     period: "1 week",
     tools: "Photoshop / Illustrator / Adobe Firefly",
     url: "img/lienature_banner.webp",
+    linkType: "banner",
     target: "エシカルブランド『Lienature』のブランドオープンにあたり、SNSフィード上でターゲット層の目を引き、キャンペーン応募やブランドサイト遷移へつなげるSNS用告知バナーを制作しました。",
     design: "ボタニカル系ブランドのSNSキャンペーンバナー（光と影を活かした商品配置・視線誘導・キャンペーン情報の帯構成）を参考に、Lienatureの世界観に合わせて再構築しました。Photoshopでは、Adobe Fireflyで生成した商品・森のビジュアルに自然光の描写やトーンカーブによる色調補正を加え、「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」のフォルダ単位で非破壊編集しやすいレイヤー構造を設計しています。",
     reference: {
@@ -145,6 +146,17 @@ const galleryData = [
     learning: "Math.random()を用いた乱数生成、イベントリスナーによるユーザー操作の検知、状態に応じた画像・テキスト切り替えの基礎を習得しました。"
   },
   {
+    title: "旅行の簡易しおり",
+    image: "img/travel_sp.webp",
+    role: "private",
+    period: "1day",
+    tools: "HTML / CSS",
+    url: "travel",
+    specUrl: "",
+    target: "",
+    learning: ""
+  },
+  {
     title: "家庭犬と職業犬",
     image: "img/dogs.webp",
     role: "Coding",
@@ -162,8 +174,9 @@ const galleryData = [
     role: "Graphic : Photoshop",
     period: "School work",
     tools: "Photoshop",
-    url: "",
+    url: "img/bbq.webp",
     specUrl: "",
+    linkType: "banner",
     target: "SNSやWeb広告を通じて季節のBBQキャンペーン情報を瞬時に認知し、詳細確認へ進みたいファミリー・若年層を想定しました。",
     design: "屋外イベントらしい開放感とシズル感を伝えるため、食材写真の明度・彩度補正を行い、キャッチコピーと特典情報がひと目で飛び込むジャンプ率を設定しました。",
     learning: "切り抜き・合成・レイヤースタイルを用いた視線誘導の作り方と、媒体サイズの中で訴求要素の優先順位を絞り込むデザイン判断を学びました。"
@@ -174,8 +187,9 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/bakery.webp",
     specUrl: "",
+    linkType: "banner",
     target: "パン好きの来場者に向けて、人気ベーカリーが集まるフェスタの開催情報とワクワク感を伝える告知ビジュアルとして制作しました。",
     design: "焼き立てパンの香ばしさが伝わる写真補正をPhotoshopで行い、Illustratorで作成した装飾パーツや見出しタイポグラフィを組み合わせて華やかに構成しました。",
     learning: "写真加工（Photoshop）とベクター装飾・文字組み（Illustrator）それぞれの強みを活かしたアプリケーション連携ワークフローを習得しました。"
@@ -186,8 +200,9 @@ const galleryData = [
     role: "Graphic : Illustrator",
     period: "School work",
     tools: "Illustrator",
-    url: "",
+    url: "img/christmas.jpg",
     specUrl: "",
+    linkType: "banner",
     target: "冬のホリデーシーズンに向けたプロモーションとして、季節の特別感と祝福ムードを印象づけたいターゲットを想定しました。",
     design: "パスとグラデーションを活用したベクターイラストと繊細なセリフ体を組み合わせ、余白を活かしながら冬の高級感と温かみを表現しました。",
     learning: "ベジェ曲線による精密なオブジェクト描画、配色バランス、タイポグラフィのカーニング調整などIllustratorの基礎造形力を養いました。"
@@ -198,8 +213,9 @@ const galleryData = [
     role: "Graphic : Photoshop",
     period: "School work",
     tools: "Photoshop",
-    url: "",
+    url: "img/lowson.webp",
     specUrl: "",
+    linkType: "banner",
     target: "コンビニエンスストアの期間限定商品・キャンペーンを店頭やSNSで即座に認知させ、購買行動へつなげるプロモーションを想定しました。",
     design: "ブランドカラーの視認性を保ちつつ、商品の魅力が直感的に伝わるよう背景処理と光彩エフェクトを調整し、限られた面積でも情報が整理されたレイアウトに仕上げました。",
     learning: "既存ブランドのトーン＆マナーを踏襲しながら訴求力を高める表現手法と、レタッチによる質感向上のテクニックを学びました。"
@@ -210,8 +226,9 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/fukuoka.webp",
     specUrl: "",
+    linkType: "banner",
     target: "自分らしい旅を楽しみたい大人世代に向けて、福岡の洗練された観光魅力と非日常感を伝えるキャンペーンビジュアルとして制作しました。",
     design: "「自由美」のコンセプトに合わせ、写真のトリミングと大胆な余白設計、縦組み・横組みを織り交ぜたタイポグラフィで雑誌の1ページのような空気感を演出しました。",
     learning: "写真の世界観を損なわないコピー配置と、余白そのものにメッセージを持たせるエディトリアル発想のレイアウトを学びました。"
@@ -222,8 +239,9 @@ const galleryData = [
     role: "Graphic : Photoshop / Illustrator",
     period: "School work",
     tools: "Photoshop / Illustrator",
-    url: "",
+    url: "img/travel.jpg",
     specUrl: "",
+    linkType: "banner",
     target: "複数のツアー候補や特典条件を比較しながら、安心して旅行プランを選びたい検討層をターゲットとしました。",
     design: "航空会社の信頼感を表すブルーを基調に、ツアー名・価格・特典・日程といった情報量の多い要素をグループ化し、迷わず比較できる階層構造へ整理しました。",
     learning: "情報量が多い広告クリエイティブにおいて、グリッド線に沿った整列と強弱のコントラストによって可読性を担保する設計力を身につけました。"
@@ -326,7 +344,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (siteLink) {
       const url = item.url?.trim();
       if (url && url !== "#") {
+        const isBanner =
+          item.linkType === "banner" ||
+          /バナー|banner/i.test(item.title || "");
+
         siteLink.href = url;
+        siteLink.textContent = isBanner
+          ? "別タブでバナーを開く ↗"
+          : "別タブでサイトを開く ↗";
         siteLink.hidden = false;
       } else {
         siteLink.removeAttribute("href");
@@ -436,6 +461,21 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           link.href = url;
           item.url = url;
+
+          const isBanner =
+            item.linkType === "banner" ||
+            /バナー|banner/i.test(item.title || "");
+
+          const labelText =
+            item.linkLabel?.trim() || (isBanner ? "BANNER" : "SITE");
+          const ariaText =
+            item.linkAriaLabel?.trim() ||
+            (isBanner ? "別タブで実際のバナーを開く" : "別タブで実際のサイトを開く");
+
+          const labelSpan = link.querySelector("span:not(.arrow)");
+          if (labelSpan) labelSpan.textContent = labelText;
+          link.setAttribute("aria-label", ariaText);
+
           link.addEventListener("click", (event) => event.stopPropagation());
         }
       }
