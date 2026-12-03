@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     crossorigin="">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,8 +26,9 @@
           },
           fontFamily: {
             en: ['Cinzel Decorative', 'Cormorant Garamond', 'serif'],
+            hand: ['Caveat', 'Cormorant Garamond', 'serif'],
             ja: ['Shippori Mincho', 'serif'],
-            sans: ['Zen Kaku Gothic New', 'sans-serif']
+            sans: ['Klee One', 'sans-serif']
           },
           boxShadow: {
             float: '0 12px 32px rgba(42,35,56,0.12)',
@@ -40,7 +41,10 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-[#DAD5E4] font-sans text-ink antialiased">
-  <div id="app-shell" class="relative mx-auto min-h-dvh w-full max-w-md overflow-hidden border-[#E6DFEC] bg-base shadow-float sm:min-h-[calc(100dvh-32px)] sm:my-4 sm:rounded-[44px] sm:border-[6px]">
+  <video id="bg-video" class="background-video" autoplay loop muted playsinline aria-hidden="true">
+    <source src="video/video_1.mp4" type="video/mp4">
+  </video>
+  <div id="app-shell" class="relative z-10 mx-auto min-h-dvh w-full max-w-md overflow-hidden border-[#E6DFEC] bg-base shadow-float sm:min-h-[calc(100dvh-32px)] sm:my-4 sm:rounded-[44px] sm:border-[6px]">
     <div class="speaker-slit hidden sm:block" aria-hidden="true"></div>
     <header class="sticky top-0 z-[1000] flex h-[68px] items-center justify-between border-b border-gold/20 bg-base/90 px-4 backdrop-blur-md">
       <button type="button" id="brand-button" class="flex items-center gap-2" aria-label="ホームへ移動">
@@ -100,6 +104,19 @@
           <label class="toggle-row"><span>天気・気温情報</span><input type="checkbox" data-setting="weather" checked></label>
           <label class="toggle-row"><span>音楽プレイヤー</span><input type="checkbox" data-setting="music" checked></label>
           <label class="toggle-row"><span>市町村制覇バッジ</span><input type="checkbox" data-setting="badge" checked></label>
+          <label class="block text-xs" for="background-theme">
+            <span class="mb-1 block">背景テーマ</span>
+            <select id="background-theme" class="w-full rounded-xl border border-gold/20 bg-white/80 px-3 py-2 text-sm">
+              <option value="starry">星屑の夜空（動く背景）</option>
+              <option value="lavender">霧のラベンダー（静止グラデーション）</option>
+              <option value="custom">カスタム動画を選択</option>
+            </select>
+          </label>
+          <label id="background-video-file-wrap" class="hidden block text-xs">
+            <span class="mb-1 block">カスタム動画（この端末で一時プレビュー）</span>
+            <input type="file" id="background-video-file" class="w-full text-xs" accept="video/mp4,video/webm">
+          </label>
+          <p id="background-status" class="text-[10px] text-muted" aria-live="polite"></p>
           <label class="block text-xs">
             <span class="mb-1 block">OpenWeatherMap APIキー</span>
             <input type="password" id="openweather-key" class="w-full rounded-xl border border-gold/20 bg-white/80 px-3 py-2 text-sm" placeholder="ブラウザ内にのみ保存" autocomplete="off">
@@ -129,12 +146,12 @@
             <div class="flex items-center justify-between px-1 pb-3">
               <div class="flex items-center gap-2">
                 <button type="button" id="calendar-prev" class="calendar-arrow" aria-label="前月">‹</button>
-                <h1 id="calendar-heading" class="font-en text-sm font-bold">2026.11</h1>
+                <h1 id="calendar-heading" class="font-hand text-lg font-bold">2026.11</h1>
                 <button type="button" id="calendar-next" class="calendar-arrow" aria-label="次月">›</button>
               </div>
               <span id="municipality-badge" class="rounded-full border border-gold/20 bg-primary/5 px-2.5 py-1 text-[9px] font-bold text-primary">0 / 1741 市町村</span>
             </div>
-            <div class="grid grid-cols-7 text-center font-en text-[9px] font-bold text-muted/70"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="grid grid-cols-7 text-center font-hand text-xs font-bold text-muted/70"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
             <div id="calendar-grid" class="mt-1 grid grid-cols-7 gap-1" aria-label="カレンダー"></div>
           </section>
 
@@ -143,7 +160,7 @@
           <section class="mt-5" aria-labelledby="timeline-heading">
             <div class="mb-3 flex items-end justify-between">
               <h2 id="timeline-heading" class="font-ja text-base font-bold">旅の記憶</h2>
-              <span class="font-en text-[10px] text-muted">Chronicle</span>
+              <span class="font-hand text-sm text-muted">Chronicle</span>
             </div>
             <div id="timeline-list" class="space-y-3"></div>
           </section>
@@ -196,6 +213,11 @@
 
         <div class="mt-4">
           <div class="flex items-center justify-between"><span class="field-label">場所をピン留め</span><button type="button" id="use-location" class="text-xs font-bold text-primary">現在地を使う</button></div>
+          <div id="place-search-form" role="search" class="mt-2 flex gap-2">
+            <input type="search" id="place-search-input" class="form-control mt-0 min-w-0 flex-1" placeholder="観光地・駅・施設名で検索" aria-label="場所を検索">
+            <button type="button" id="place-search-submit" class="rounded-xl bg-primary px-3 text-xs font-bold text-white">検索</button>
+          </div>
+          <div id="place-search-results" class="mt-2 space-y-2" aria-live="polite"></div>
           <div id="create-map" class="mt-2 h-44 overflow-hidden rounded-2xl border border-gold/20 bg-base"></div>
           <p id="location-summary" class="mt-2 text-xs text-muted" aria-live="polite"></p>
         </div>
@@ -203,7 +225,7 @@
         <div class="mt-4">
           <label for="create-memo" class="field-label">短文メモ</label>
           <textarea id="create-memo" class="form-control mt-2 min-h-20 resize-none" maxlength="200" placeholder="今日のひとこと"></textarea>
-          <div id="memo-preview" class="mt-2 rounded-2xl border border-gold/10 bg-base/70 px-4 py-3 font-ja text-sm text-muted">今日のひとこと</div>
+          <div id="memo-preview" class="memo-text mt-2 rounded-2xl border border-gold/10 bg-base/70 px-4 py-3 text-sm text-muted">今日のひとこと</div>
         </div>
         <div id="photo-preview-wrap" class="mt-3 hidden">
           <img id="photo-preview" class="max-h-48 w-full rounded-2xl object-cover" alt="記録に添付する写真">

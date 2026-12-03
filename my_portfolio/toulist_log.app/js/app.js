@@ -20,7 +20,8 @@
       music: true,
       badge: true,
       oshi: false,
-      accent: '#5B4B8A'
+      accent: '#5B4B8A',
+      backgroundTheme: 'starry'
     }),
     location: null,
     locationText: '',
@@ -167,6 +168,7 @@
   const createOverlay = byId('create-overlay');
   let createMap;
   let createMarker;
+  let customBackgroundUrl = '';
 
   function setCreateModal(open) {
     createModal.classList.toggle('is-open', open);
@@ -275,6 +277,7 @@
     byId('url-toggle').setAttribute('aria-expanded', 'false');
     byId('music-search-panel').classList.add('hidden');
     byId('music-results').textContent = '';
+    byId('place-search-results').textContent = '';
     byId('location-summary').textContent = '';
     state.location = null;
     state.locationText = '';
@@ -356,6 +359,141 @@
       (position) => fetchLocationData(position.coords.latitude, position.coords.longitude),
       () => { byId('location-summary').textContent = '現在地を取得できませんでした'; }
     );
+  });
+
+  const backgroundVideo = byId('bg-video');
+  const backgroundTheme = byId('background-theme');
+  const backgroundFile = byId('background-video-file');
+  const backgroundFileWrap = byId('background-video-file-wrap');
+  const backgroundStatus = byId('background-status');
+
+  function applyBackgroundTheme(theme) {
+    const validTheme = ['starry', 'lavender', 'custom'].includes(theme) ? theme : 'starry';
+    state.settings.backgroundTheme = validTheme;
+    backgroundTheme.value = validTheme;
+    backgroundFileWrap.classList.toggle('hidden', validTheme !== 'custom');
+    document.body.classList.toggle('is-lavender', validTheme === 'lavender');
+
+    if (validTheme === 'starry') {
+      backgroundVideo.hidden = false;
+      backgroundVideo.pause();
+      backgroundVideo.removeAttribute('src');
+      backgroundVideo.load();
+      backgroundStatus.textContent = '';
+      backgroundVideo.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        console.warn('背景動画を再生できません:', error);
+        backgroundStatus.textContent = '背景動画を再生できませんでした';
+      });
+    } else if (validTheme === 'lavender') {
+      backgroundVideo.pause();
+      backgroundVideo.hidden = true;
+      backgroundStatus.textContent = '';
+    } else if (customBackgroundUrl) {
+      backgroundVideo.hidden = false;
+      backgroundVideo.src = customBackgroundUrl;
+      backgroundVideo.load();
+      backgroundVideo.play().catch((error) => {
+        if (error.name === 'AbortError') return;
+        console.warn('カスタム動画を再生できません:', error);
+        backgroundStatus.textContent = 'カスタム動画を再生できませんでした';
+      });
+    } else {
+      backgroundVideo.pause();
+      backgroundVideo.hidden = true;
+      backgroundStatus.textContent = 'カスタム動画を選択してください（再読み込み後は再選択が必要です）';
+    }
+
+    saveJson(SETTINGS_KEY, state.settings);
+  }
+
+  backgroundTheme.value = state.settings.backgroundTheme || 'starry';
+  applyBackgroundTheme(backgroundTheme.value);
+  backgroundTheme.addEventListener('change', () => applyBackgroundTheme(backgroundTheme.value));
+  backgroundFile.addEventListener('change', () => {
+    const file = backgroundFile.files?.[0];
+    if (!file) return;
+    if (!['video/mp4', 'video/webm'].includes(file.type)) {
+      backgroundStatus.textContent = 'MP4またはWebM動画を選択してください';
+      backgroundFile.value = '';
+      return;
+    }
+    if (customBackgroundUrl) URL.revokeObjectURL(customBackgroundUrl);
+    customBackgroundUrl = URL.createObjectURL(file);
+    state.settings.backgroundTheme = 'custom';
+    backgroundTheme.value = 'custom';
+    backgroundStatus.textContent = `プレビュー中：${file.name}`;
+    applyBackgroundTheme('custom');
+  });
+  backgroundVideo.addEventListener('error', () => {
+    if (backgroundTheme.value === 'lavender' || (backgroundTheme.value === 'custom' && !customBackgroundUrl)) return;
+    console.warn('背景動画の読み込みに失敗しました');
+    backgroundStatus.textContent = '背景動画を読み込めませんでした';
+  });
+
+  async function searchPlaces() {
+    const query = byId('place-search-input').value.trim();
+    const results = byId('place-search-results');
+    results.textContent = '';
+    if (!query) {
+      results.textContent = '観光地・駅・施設名を入力してください';
+      return;
+    }
+
+    results.textContent = '場所を検索中…';
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=jp&limit=5&addressdetails=1`;
+      const response = await fetch(url, { headers: { 'Accept-Language': 'ja' } });
+      if (!response.ok) throw new Error(`Nominatim HTTP ${response.status}`);
+      const places = await response.json();
+      results.textContent = '';
+      if (!places.length) {
+        results.textContent = '場所が見つかりませんでした';
+        return;
+      }
+
+      places.forEach((place) => {
+        const candidate = document.createElement('button');
+        candidate.type = 'button';
+        candidate.className = 'w-full rounded-xl border border-gold/20 bg-white/80 p-3 text-left text-xs';
+        candidate.textContent = place.display_name || '名称未設定の場所';
+        candidate.addEventListener('click', async () => {
+          const lat = Number(place.lat);
+          const lng = Number(place.lon);
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+            results.textContent = '場所の座標を読み取れませんでした';
+            return;
+          }
+          createMap.flyTo([lat, lng], 15);
+          results.textContent = '場所の情報を取得中…';
+          await fetchLocationData(lat, lng);
+          const address = place.address || {};
+          if (!state.location.prefecture) state.location.prefecture = address.state || address.province || '';
+          if (!state.location.city) {
+            state.location.city = address.city || address.town || address.village ||
+              address.municipality || address.county || address.city_district || '';
+          }
+          state.locationText = state.location.prefecture || state.location.city ? '' : place.display_name || '';
+          byId('location-summary').textContent = [
+            [state.location.prefecture, state.location.city].filter(Boolean).join(' '),
+            state.location.line && state.location.station ? `${state.location.line} ${state.location.station}駅` : '',
+            state.location.weather ? `${state.location.weather.label} ${state.location.weather.temp}℃` : ''
+          ].filter(Boolean).join(' ／ ') || place.display_name || '地図上の地点を選択しました';
+          results.textContent = '場所を地図に設定しました';
+        });
+        results.appendChild(candidate);
+      });
+    } catch (error) {
+      console.error('場所の検索に失敗しました:', error);
+      results.textContent = '場所を検索できませんでした。時間をおいて再度お試しください';
+    }
+  }
+  byId('place-search-submit')?.addEventListener('click', searchPlaces);
+  byId('place-search-input')?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      searchPlaces();
+    }
   });
 
   function applyProfile() {
@@ -643,7 +781,7 @@
         dot.style.background = 'var(--accent-gold)';
         if (state.settings.memo) {
           const memo = document.createElement('p');
-          memo.className = 'rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
+          memo.className = 'memo-text rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
           memo.textContent = log.memo;
           memoWrap.append(dot, memo);
         } else {
@@ -653,7 +791,7 @@
           toggle.style.color = 'var(--theme-accent)';
           toggle.textContent = 'ひとことメモを開く';
           const memo = document.createElement('p');
-          memo.className = 'hidden rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
+          memo.className = 'memo-text hidden rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
           memo.textContent = log.memo;
           toggle.addEventListener('click', () => {
             memo.classList.remove('hidden');
@@ -854,7 +992,9 @@
       style: document.querySelector('input[name="travel-style"]:checked')?.value || 'solo',
       visitStatus: byId('visit-status').value,
       location: state.location ? { ...state.location } : null,
-      locationText: state.location ? [state.location.prefecture, state.location.city].filter(Boolean).join(' ') : state.locationText,
+      locationText: state.locationText || (state.location
+        ? [state.location.prefecture, state.location.city].filter(Boolean).join(' ')
+        : ''),
       weather: state.location?.weather || null,
       memo: byId('create-memo').value,
       photo: state.photo,
