@@ -79,7 +79,7 @@ const worksData = [
     role: "Planning / UI Design / Graphic / Coding",
     period: "1.5 weeks",
     tools: "Figma / Illustrator / Photoshop / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
-    url: "christmas_event/",
+    url: "../christmas_event",
     specUrl: "docs/christmas_spec.pdf",
     target: [
       "外出先や移動中にスマートフォンで、開催概要・タイムテーブル・アクセスを短時間で確認したい来場者",
@@ -139,24 +139,6 @@ const worksData = [
    ギャラリー作品データ（モーダル表示用）
    ======================================== */
 const galleryData = [
-  {
-    title: "TouList_log.app",
-    image: "img/toulist_log_app.webp",
-    role: "Coding",
-    period: "3 day",
-    tools: "HTML / CSS / JavaScript / Gemini",
-    url: "toulist_log.app",
-    // target: "週末に池袋で開催されるコーヒー＆音楽イベント向けに、出店ショップ・アクセス・雰囲気をスマホやPCから手軽に確認したい来場者を想定しました。",
-    design: [
-      // "焙煎コーヒーをイメージしたアースカラーを基調に、PCでは左固定ナビ＋右コンテンツのスプリットレイアウトを採用",
-      // "横スクロールスナップの店舗紹介や、ラジオボタン（:checked）のみで切り替えるギャラリーフィルターを実装",
-      // "WordPress化にも取り組み、CMS構築の流れも検証"
-    ],
-    learning: [
-      // "スマホ特化設計によるメディアクエリ最小化の工夫と、PC/SPそれぞれの閲覧体験に合わせたレイアウト切替",
-      // "box-shadowを活用したアイコン描画や、CSSのみで実現するインタラクティブな絞り込みの基礎"
-    ]
-  },
   {
     title: "IKEBUKURO COFFEE FESTIVAL",
     image: "img/coffee.webp",
@@ -230,6 +212,24 @@ const galleryData = [
     target: "友人が一泊二日のスケジュールと持ち物リストを事前に携帯で確認できる事を想定しました。",
     design: "今回の旅行テーマである『奥四万湖』に合わせ鮮やかなブルーカラーにし、片手で操作＋一目見て内容がわかる画面構成にしました。",
     // learning: "簡易的な私用サイトの為、基礎的なコーディングとSPにのみ対応したレイアウトにしたがシンプル"
+  },
+   {
+    title: "TouList_log.app",
+    image: "img/toulist_log_app.webp",
+    role: "Coding",
+    period: "3 day",
+    tools: "HTML / CSS / JavaScript / Gemini",
+    url: "toulist_log.app",
+    // target: "週末に池袋で開催されるコーヒー＆音楽イベント向けに、出店ショップ・アクセス・雰囲気をスマホやPCから手軽に確認したい来場者を想定しました。",
+    design: [
+      // "焙煎コーヒーをイメージしたアースカラーを基調に、PCでは左固定ナビ＋右コンテンツのスプリットレイアウトを採用",
+      // "横スクロールスナップの店舗紹介や、ラジオボタン（:checked）のみで切り替えるギャラリーフィルターを実装",
+      // "WordPress化にも取り組み、CMS構築の流れも検証"
+    ],
+    learning: [
+      // "スマホ特化設計によるメディアクエリ最小化の工夫と、PC/SPそれぞれの閲覧体験に合わせたレイアウト切替",
+      // "box-shadowを活用したアイコン描画や、CSSのみで実現するインタラクティブな絞り込みの基礎"
+    ]
   },
   {
     title: "家庭犬と職業犬",
