@@ -16,7 +16,7 @@ const worksData = [
     ],
     role: "Planning / UI Design / Graphic / Coding",
     period: "5 days",
-    tools: "Figma / VS Code / GitHub Copilot / Illustrator / HTML / CSS / JavaScript",
+    tools: "Figma / GitHub Copilot / Gemini / Illustrator / HTML / CSS / JavaScript",
     target: [
       "見る人に経歴・強み・制作姿勢を短時間で把握してもらうこと",
       "AI生成サイト特有のテンプレート感をなくし、「私自身の個性」と「実務レベルの保守性・安全性」を両立すること"
@@ -35,7 +35,7 @@ const worksData = [
   {
     title: "エシカルブランド架空ECサイト『Lienature』",
     image: "img/lienature.webp",
-    compLabel: "AI生成モックアップ（Gemini）",
+    compLabel: "Gemini生成モックアップ・グラフィック詳細(Figmaで作成）",
     subImages: [
       {
         src: "img/lienature_mu_card.webp",
@@ -43,8 +43,8 @@ const worksData = [
       }
     ],
     role: "Planning / Branding / UI Design / Coding",
-    period: "6 weeks",
-    tools: "Gemini / Figma / Photoshop / Illustrator / Adobe Firefly / HTML / CSS / JavaScript",
+    period: "2 weeks",
+    tools: " Figma / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
     url: "../lienature",
     specUrl: "docs/lienature_spec.pdf",
     target: [
@@ -78,15 +78,16 @@ const worksData = [
     ],
     role: "Planning / UI Design / Graphic / Coding",
     period: "1.5 weeks",
-    tools: "VS Code / Illustrator / Photoshop / HTML / CSS / JavaScript",
+    tools: "Figma / Illustrator / Photoshop / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
     url: "christmas_event/",
     specUrl: "docs/christmas_spec.pdf",
     target: [
       "外出先や移動中にスマートフォンで、開催概要・タイムテーブル・アクセスを短時間で確認したい来場者",
-      "PC閲覧時にもモバイル特化レイアウトが間延びせず、イベントの特別感を保てる画面構成"
+      "PC閲覧時にもモバイル特化レイアウトが間延びせず、イベントの特別感を保てる画面構成",
+      "アップルタッチアイコンを作成し、スマートフォンのホーム画面に追加しても可愛い仕様"
     ],
     design: [
-      "深紅ボルドー×アンティークゴールド×羊皮紙ホワイトでホリデーの世界観を表現",
+      "深紅ボルドー×アンティークゴールド×羊皮紙ホワイトでクリスマス×非現実の世界観を表現",
       "SP特化の1カラムを軸にしつつ、PCでは左右余白に開催概要とナビゲーションを固定配置",
       "幕開けカーテン演出・Canvasパーティクル・ラジオボタン制御による軽量なギャラリー絞り込みをVanilla JS / CSSで実装",
       "コンパス・砂時計のSVGアイコンやアップルタッチアイコンも世界観に合わせて自作"
@@ -108,8 +109,8 @@ const worksData = [
       }
     ],
     role: "Graphic Design",
-    period: "1 week",
-    tools: "Photoshop / Illustrator / Adobe Firefly",
+    period: "1 day",
+    tools: "Photoshop / Adobe Firefly",
     url: "img/lienature_banner.webp",
     linkType: "banner",
     target: [
@@ -139,12 +140,13 @@ const worksData = [
    ======================================== */
 const galleryData = [
   {
-    title: "COFFEE FESTIVALサイト",
+    title: "IKEBUKURO COFFEE FESTIVAL",
     image: "img/coffee.webp",
     role: "Coding",
-    period: "School work",
-    tools: "HTML / CSS / JavaScript",
+    period: "3 day",
+    tools: "HTML / CSS / JavaScript / Gemini",
     url: "coffee_fes",
+    specUrl: "docs/coffee_spec.pdf",
     target: "週末に池袋で開催されるコーヒー＆音楽イベント向けに、出店ショップ・アクセス・雰囲気をスマホやPCから手軽に確認したい来場者を想定しました。",
     design: [
       "焙煎コーヒーをイメージしたアースカラーを基調に、PCでは左固定ナビ＋右コンテンツのスプリットレイアウトを採用",
@@ -157,17 +159,19 @@ const galleryData = [
     ]
   },
   {
-    title: "Donutshop サイト",
+    title: "Felica Donut&Salad",
     image: "img/donutsshop.webp",
-    role: "Coding",
-    period: "School work",
-    tools: "HTML / CSS / jQuery",
+    role: "coding / Graphic",
+    period: "30h",
+    tools: "HTML / CSS / jQuery / Photoshop",
     url: "donutshop",
+    specUrl: "docs/donuts_spec.pdf",
     reference: "参考デザイン：『Racines Bread & Salad』",
     target: "オーガニックドーナツとサラダを扱う架空ショップの雰囲気・お知らせ・アクセスを事前に確認し、来店や問い合わせをしたいユーザーを想定しました。",
     design: [
       "グレージュと明朝体・筆記体を組み合わせ、ナチュラルで上質な世界観を表現",
-      "bxSlider・AOS・Lightbox2に加え、外部テキスト（news.txt）をAjaxで読み込むお知らせ欄や非同期フォームを実装"
+      "bxSlider・AOS・Lightbox2に加え、外部テキスト（news.txt）をAjaxで読み込むお知らせ欄や非同期フォームを実装",
+      "アップルタッチアイコンを作成し、スマートフォンのホーム画面に追加しても可愛い仕様"
     ],
     learning: [
       "複数のjQueryプラグインを競合なく組み合わせる実装方法",
@@ -178,18 +182,20 @@ const galleryData = [
     title: "ガチャアプリ",
     image: "img/gacha_sp.webp",
     role: "Coding / AI",
-    period: "School work",
-    tools: "HTML / CSS / JavaScript / AI",
+    period: "3 day",
+    tools: "HTML / CSS / JavaScript / Photoshop / AI",
     url: "gacha",
     target: "スマートフォンブラウザ上で、ゲーム感覚のスロット・ガチャ体験を手軽に楽しみたいユーザーを想定しました。",
-    design: "片手でも押しやすい大きめの操作ボタンと、回転から結果判定までのテンポ感を意識したUIを設計。AIも活用しながら演出バリエーションを検証しました。",
+    design: ["片手でも押しやすい大きめの操作ボタンと、回転から結果判定までのテンポ感を意識したUIを設計。AIも活用しながら演出バリエーションを検証しました。",
+    "背景、ガチャはゲームセンターのイメージを固めGeminiにて画像生成を行い、ガチャ内の画像は『ランク』『キャラクター』『背景』をPhotoshopで重ね、書き出ししました。"
+    ],
     learning: "タイマー制御・条件分岐・DOMの動的書き換えといったインタラクティブ実装と、AIを壁打ち相手にしたロジック改善の流れを学びました。"
   },
   {
     title: "サイコロアプリ",
     image: "img/saikoro_sp.webp",
     role: "Coding",
-    period: "School work",
+    period: "3 day",
     tools: "JavaScript / HTML / CSS",
     url: "saikoro",
     target: "ボードゲームや日常のちょっとした場面で、ブラウザからすぐにサイコロを振りたいユーザーを想定しました。",
@@ -199,17 +205,20 @@ const galleryData = [
   {
     title: "旅行の簡易しおり",
     image: "img/travel_sp.webp",
-    role: "private",
-    period: "1day",
-    tools: "HTML / CSS",
-    url: "travel"
+    role: "Coding",
+    period: "1h",
+    tools: "HTML / CSS / Gemini",
+    url: "travel",
+    target: "友人が一泊二日のスケジュールと持ち物リストを事前に携帯で確認できる事を想定しました。",
+    design: "今回の旅行テーマである『奥四万湖』に合わせ鮮やかなブルーカラーにし、片手で操作＋一目見て内容がわかる画面構成にしました。",
+    // learning: "簡易的な私用サイトの為、基礎的なコーディングとSPにのみ対応したレイアウトにしたがシンプル"
   },
   {
     title: "家庭犬と職業犬",
     image: "img/dogs.webp",
     role: "Coding",
-    period: "School work",
-    tools: "HTML / CSS",
+    period: "1 week",
+    tools: "HTML / CSS / JavaScript",
     url: "house_working_dog",
     target: "家庭犬と盲導犬・介助犬などの職業犬について、役割や特徴の違いをわかりやすく知りたい読者を想定しました。",
     design: "解説量が多くても読み疲れしないよう、テーマごとに比較しやすいカード構成と優しい配色を採用しました。",
@@ -218,8 +227,8 @@ const galleryData = [
   {
     title: "BBQキャンペーン",
     image: "img/bbq.webp",
-    role: "Graphic : Photoshop",
-    period: "School work",
+    role: "Graphic",
+    period: "5h",
     tools: "Photoshop",
     url: "img/bbq.webp",
     linkType: "banner",
@@ -230,8 +239,8 @@ const galleryData = [
   {
     title: "Bakery Festa",
     image: "img/bakery.webp",
-    role: "Graphic : Photoshop / Illustrator",
-    period: "School work",
+    role: "Graphic",
+    period: "4h",
     tools: "Photoshop / Illustrator",
     url: "img/bakery.webp",
     linkType: "banner",
@@ -242,8 +251,8 @@ const galleryData = [
   {
     title: "CHRISTMAS",
     image: "img/christmas.jpg",
-    role: "Graphic : Illustrator",
-    period: "School work",
+    role: "Graphic",
+    period: "8h",
     tools: "Illustrator",
     url: "img/christmas.jpg",
     linkType: "banner",
@@ -254,8 +263,8 @@ const galleryData = [
   {
     title: "LOWSON",
     image: "img/lowson.webp",
-    role: "Graphic : Photoshop",
-    period: "School work",
+    role: "Graphic",
+    period: "2h",
     tools: "Photoshop",
     url: "img/lowson.webp",
     linkType: "banner",
@@ -266,8 +275,8 @@ const galleryData = [
   {
     title: "本日、自由美。FUKUOKA",
     image: "img/fukuoka.webp",
-    role: "Graphic : Photoshop / Illustrator",
-    period: "School work",
+    role: "Graphic",
+    period: "5h",
     tools: "Photoshop / Illustrator",
     url: "img/fukuoka.webp",
     linkType: "banner",
@@ -278,14 +287,26 @@ const galleryData = [
   {
     title: "ANAで行く人気ツアー",
     image: "img/travel.jpg",
-    role: "Graphic : Photoshop / Illustrator",
-    period: "School work",
+    role: "Graphic",
+    period: "5h",
     tools: "Photoshop / Illustrator",
     url: "img/travel.jpg",
     linkType: "banner",
     target: "複数のツアー候補や特典条件を比較しながら、安心して旅行プランを選びたい検討層をターゲットとしました。",
     design: "航空会社の信頼感を表すブルーを基調に、ツアー名・価格・特典・日程といった情報量の多い要素をグループ化し、迷わず比較できる階層構造へ整理しました。",
     learning: "情報量が多い広告クリエイティブにおいて、グリッド線に沿った整列と強弱のコントラストによって可読性を担保する設計力を身につけました。"
+  },
+  {
+    title: "MORE SALE",
+    image: "img/more_sale.webp",
+    role: "Graphic",
+    period: "2h",
+    tools: "Photoshop",
+    url: "img/more_sale.webp",
+    linkType: "banner",
+    target: "上品で落ち着いたブランドの世界観を好む層へ、セール開催と最大割引率をスマートに伝えることを課題としました。",
+    design: "グレージュの背景にレッドの袋文字を組み合わせ、セールの高揚感と洗練された印象を両立しました。斜めに配置したタイポグラフィと大きな余白で視線を中央へ誘導しています。",
+    learning: "写真や装飾に頼らず、タイポグラフィの角度・線幅・余白のバランスだけで訴求力とブランドらしさを表現するミニマルな構成力を身につけました。"
   }
 ];
 
@@ -627,8 +648,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.addEventListener("click", (event) => {
     if (window.matchMedia("(max-width: 768px)").matches &&
-        event.target instanceof HTMLElement &&
-        !event.target.closest(".skill-badge")) {
+      event.target instanceof HTMLElement &&
+      !event.target.closest(".skill-badge")) {
       document.querySelectorAll(".skill-badge.is-open").forEach((badge) => {
         badge.classList.remove("is-open");
       });
