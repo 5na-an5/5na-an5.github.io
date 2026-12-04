@@ -57,48 +57,48 @@
   </div>
 
   <main>
-    <section class="form-wrapper content" id="contact">
+    <section class="form_wrapper content" id="contact">
       <h2 data-en="CONTACT">お問い合わせ</h2>
 
       <!-- 送信後のThanks画面（CSSの :target で自動切り替え） -->
-      <div id="thanks" class="thanks-box">
-        <h3 class="thanks-en">\THANK YOU/</h3>
+      <div id="thanks" class="thanks_box">
+        <h3 class="thanks_en">\THANK YOU/</h3>
         <p>
           Lienatureへご連絡いただき、誠にありがとうございます。<br>
           内容を確認のうえ、2〜3営業日以内に担当者よりご返信いたします。
         </p>
-        <a href="../" class="back-top-btn">トップページへ戻る</a>
+        <a href="../" class="back_top_btn">トップページへ戻る</a>
       </div>
 
       <!-- お問い合わせフォーム本体（Thanks表示時はCSSで自動非表示） -->
-      <form class="main-form" action="#thanks" method="get">
+      <form class="main_form" action="#thanks" method="get">
         <div class="item">
           <label for="name" class="required">氏名</label>
-          <div class="input-wrapper">
+          <div class="input_wrapper">
             <input id="name" name="name" type="text" placeholder="例：森田 花子" required>
-            <div class="error-message">入力されていません</div>
+            <div class="error_message">入力されていません</div>
           </div>
-        </div><!-- /.item -->
+        </div>
 
         <div class="item">
-          <label for="mail-address" class="required">メールアドレス</label>
-          <div class="input-wrapper">
-            <input id="mail-address" name="email" type="email" placeholder="例：info@lienature.example.com" required>
-            <div class="error-message">メールアドレスの形式が正しくありません</div>
+          <label for="mail_address" class="required">メールアドレス</label>
+          <div class="input_wrapper">
+            <input id="mail_address" name="email" type="email" placeholder="例：info@lienature.example.com" required>
+            <div class="error_message">メールアドレスの形式が正しくありません</div>
           </div>
-        </div><!-- /.item -->
+        </div>
 
         <div class="item">
           <label for="message" class="required">お問い合わせ内容</label>
-          <div class="input-wrapper">
+          <div class="input_wrapper">
             <textarea id="message" name="message" placeholder="商品やご注文に関するご質問をご記入ください" required></textarea>
-            <div class="error-message">入力されていません</div>
+            <div class="error_message">入力されていません</div>
           </div>
-        </div><!-- /.item -->
+        </div>
 
-        <button class="submit-btn" type="submit">送信する</button>
+        <button class="submit_btn" type="submit">送信する</button>
       </form>
-    </section><!-- /.form-wrapper -->
+    </section>
   </main>
 
   <footer>
@@ -108,8 +108,8 @@
         <div class="footer_inner">
           <a href="#" aria-label="Instagram"><img src="../img/icon_inst50x50.png" alt="instagram"></a>
           <a href="#" aria-label="Facebook"><img src="../img/icon_fb50x50.png" alt="facebook"></a>
-        </div><!-- /.footer_inner -->
-      </div><!-- /.footer_logo -->
+        </div>
+      </div>
 
       <nav class="l_nav" aria-label="フッターナビゲーション">
         <ul>
@@ -119,7 +119,7 @@
           <li><a href="./form.html">Contact</a></li>
         </ul>
       </nav>
-    </div><!-- /.footer_wrapper -->
+    </div>
 
     <span></span>
     <p>&copy; <span id="thisYear"></span> Lienature / Portfolio concept</p>
