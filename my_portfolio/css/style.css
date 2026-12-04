@@ -537,7 +537,8 @@ section {
   display: grid;
   /* grid-template-columns: repeat(2, minmax(0, 1fr)); */
   gap: 56px;
-  margin: 0 0 100px;
+  max-width: 1020px;
+  margin: 0 auto 100px;
   padding: 58px 0 0;
   border-top: 1px solid var(--border-color);
 }

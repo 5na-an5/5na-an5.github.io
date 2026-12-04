@@ -18,7 +18,7 @@ const worksData = [
     period: "5 days",
     tools: "Figma / GitHub Copilot / Gemini / Illustrator / HTML / CSS / JavaScript",
     target: [
-      "見る人に経歴・強み・制作姿勢を短時間で把握してもらうこと",
+      "見る人に制作者の経歴・強み・制作姿勢を短時間で把握してもらう事",
       "AI生成サイト特有のテンプレート感をなくし、「私自身の個性」と「実務レベルの保守性・安全性」を両立すること"
     ],
     design: [
@@ -43,7 +43,7 @@ const worksData = [
       }
     ],
     role: "Planning / Branding / UI Design / Coding",
-    period: "2 weeks",
+    period: "3 weeks",
     tools: " Figma / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
     url: "../lienature",
     specUrl: "docs/lienature_spec.pdf",
@@ -151,7 +151,8 @@ const galleryData = [
     design: [
       "焙煎コーヒーをイメージしたアースカラーを基調に、PCでは左固定ナビ＋右コンテンツのスプリットレイアウトを採用",
       "横スクロールスナップの店舗紹介や、ラジオボタン（:checked）のみで切り替えるギャラリーフィルターを実装",
-      "WordPress化にも取り組み、CMS構築の流れも検証"
+      "WordPress化を行いサーバーにアップし、CMS構築の流れも検証",
+      "WP化URL: https://x5nn5x.shop/coffee-festival/"
     ],
     learning: [
       "スマホ特化設計によるメディアクエリ最小化の工夫と、PC/SPそれぞれの閲覧体験に合わせたレイアウト切替",
