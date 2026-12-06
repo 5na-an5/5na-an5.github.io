@@ -1707,3 +1707,606 @@ section {
 /* --------------------------- */
 /* PDF */
 /* ---------------------------- */
+
+@page {
+  size: A4 landscape;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    background-color: #0f172a !important;
+    color: #f8f6f0 !important;
+    font-size: 9.5pt;
+    line-height: 1.72;
+    letter-spacing: 0.03em;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  /* 画面専用UIを非表示 */
+  .site-header,
+  .nav-toggle,
+  .scroll-note,
+  .gallery-more-wrap,
+  .to-top,
+  .modal,
+  .work-overlay,
+  .gallery-overlay,
+  .external-mark {
+    display: none !important;
+  }
+
+  /* スクロール表示アニメーションを強制解除 */
+  .reveal,
+  .reveal .advantage-card,
+  .reveal .work-card,
+  .reveal .gallery-item,
+  .reveal .skill-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main {
+    width: 100% !important;
+  }
+
+  section {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* セクション見出しの余白 */
+  .section-heading,
+  .works-header,
+  .skill-heading {
+    margin: 0 0 16pt !important;
+    gap: 12pt !important;
+    break-after: avoid;
+  }
+
+  .section-heading h2,
+  .works-header h2,
+  .skill-heading h2 {
+    font-size: 22pt !important;
+    color: #f8f6f0 !important;
+  }
+
+  .works-tag {
+    font-size: 8.8pt !important;
+    color: #c5a059 !important;
+  }
+
+  /* 1. HERO（1ページ目） */
+  .hero {
+    min-height: 170mm !important;
+    padding: 12mm 10mm !important;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: #162038 !important;
+    break-after: page;
+  }
+
+  .hero_inner {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 24pt !important;
+  }
+
+  .hero h1 {
+    font-size: 36pt !important;
+    margin-bottom: 14pt !important;
+    color: #f8f6f0 !important;
+  }
+
+  .hero-copy p {
+    font-size: 11.5pt !important;
+    line-height: 1.9 !important;
+    color: #e2e8f0 !important;
+    margin: 0 !important;
+  }
+
+  .hero-art {
+    height: 118mm !important;
+  }
+
+  .brush-svg {
+    width: 215px !important;
+    filter: none !important;
+  }
+
+  .brush-svg g path {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    stroke: #c5a059 !important;
+  }
+
+  .seal-badge {
+    opacity: 1 !important;
+    transform: none !important;
+    background: #BD1433 !important;
+    color: #f8f6f0 !important;
+    box-shadow: none !important;
+  }
+
+  /* 2. ABOUT ページ1：Profile + Background & Career Plan */
+  .about {
+    padding: 4pt 0 0 !important;
+  }
+
+  .content-wrap {
+    min-height: auto !important;
+    grid-template-columns: 175px 1fr !important;
+    gap: 20pt !important;
+    margin-bottom: 16pt !important;
+    padding-bottom: 14pt !important;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+    break-inside: avoid;
+  }
+
+  .about-image-frame {
+    width: 165px !important;
+    padding: 6px !important;
+    outline-offset: 4px !important;
+    background: #162038 !important;
+    box-shadow: none !important;
+  }
+
+  .about-copy .section-heading {
+    justify-content: start !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .profile-summary {
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+    margin-bottom: 6pt !important;
+    color: #e2c285 !important;
+  }
+
+  .description {
+    font-size: 8.6pt !important;
+    line-height: 1.65 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .description li {
+    margin-bottom: 4pt !important;
+  }
+
+  .background-plan {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 20pt !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-top: 6pt !important;
+    border-top: none !important;
+    break-inside: avoid;
+  }
+
+  .timeline-title {
+    font-size: 11pt !important;
+    margin-bottom: 8pt !important;
+    color: #e2c285 !important;
+  }
+
+  .timeline-list,
+  .life-plan-list {
+    padding-left: 14pt !important;
+  }
+
+  .timeline-list li,
+  .life-plan-item {
+    grid-template-columns: 58px 1fr !important;
+    gap: 8pt !important;
+    padding: 4pt 0 7pt !important;
+    break-inside: avoid;
+  }
+
+  .timeline-list p,
+  .life-plan-item p {
+    font-size: 8pt !important;
+    line-height: 1.58 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .ai-stance-box {
+    margin-top: 6pt !important;
+    padding: 8pt 10pt !important;
+    background: #162038 !important;
+    break-inside: avoid;
+  }
+
+  .ai-stance-title {
+    font-size: 8.6pt !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .ai-stance-box p {
+    font-size: 7.8pt !important;
+    line-height: 1.55 !important;
+    color: #e2e8f0 !important;
+  }
+
+  /* 3. ABOUT ページ2：Advantage & Skills（独立した1ページ） */
+  .advantage-skills {
+    padding: 4pt 0 0 !important;
+    break-before: page;
+    break-after: page;
+  }
+
+  .advantage {
+    margin-bottom: 18pt !important;
+    break-inside: avoid;
+  }
+
+  .advantage-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12pt !important;
+  }
+
+  .advantage-card {
+    min-height: auto !important;
+    padding: 14pt 12pt !important;
+    background: #162038 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .advantage-card::after {
+    font-size: 34pt !important;
+  }
+
+  .advantage-card h3 {
+    font-size: 10.5pt !important;
+    margin-bottom: 8pt !important;
+  }
+
+  .advantage-card p {
+    font-size: 8.2pt !important;
+    line-height: 1.62 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .skills {
+    break-inside: avoid;
+  }
+
+  .skill-heading {
+    margin-bottom: 12pt !important;
+  }
+
+  .skill-category {
+    margin: 10pt 0 6pt !important;
+    font-size: 9pt !important;
+    break-after: avoid;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 6pt !important;
+    break-inside: avoid;
+  }
+
+  .skill-badge {
+    min-height: 28pt !important;
+    padding: 4pt 6pt !important;
+    font-size: 8.4pt !important;
+    background: #162038 !important;
+    cursor: default !important;
+  }
+
+  .skill-badge::after {
+    display: none !important;
+  }
+
+  .skill-icon {
+    width: 12pt !important;
+    height: 12pt !important;
+  }
+
+  /* 4. WORKS カード概要 */
+  .works {
+    padding-top: 4pt !important;
+    break-before: page;
+    break-after: page;
+  }
+
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14pt 16pt !important;
+  }
+
+  .work-card {
+    padding: 10pt !important;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: #162038 !important;
+    break-inside: avoid;
+  }
+
+  .project-image {
+    aspect-ratio: 16 / 9 !important;
+    padding: 5pt !important;
+    background: #0f172a !important;
+  }
+
+  .meta-row {
+    margin-top: 8pt !important;
+    font-size: 7.2pt !important;
+  }
+
+  .card-title-row {
+    margin: 4pt 0 !important;
+  }
+
+  .card-title-row h3 {
+    font-size: 10.5pt !important;
+    color: #f8f6f0 !important;
+  }
+
+  .work-card p {
+    font-size: 8.2pt !important;
+    line-height: 1.6 !important;
+    margin-bottom: 8pt !important;
+    color: #e2e8f0 !important;
+  }
+
+  .project-tag-row {
+    padding-top: 5pt !important;
+    font-size: 7.2pt !important;
+  }
+
+  .arrow-link {
+    padding: 2pt 7pt !important;
+    font-size: 7pt !important;
+    background: rgba(197, 160, 89, 0.12) !important;
+  }
+
+  /* 5. GALLERY カード概要（全15件・5列×3行） */
+  .gallery {
+    padding-top: 4pt !important;
+    break-before: page;
+    break-after: page;
+  }
+
+  .gallery-grid,
+  .gallery-grid.is-collapsed {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 10pt !important;
+  }
+
+  .gallery-grid.is-collapsed .gallery-item:nth-child(n + 5) {
+    display: block !important;
+  }
+
+  .gallery-item {
+    padding: 6pt !important;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    background: #162038 !important;
+    break-inside: avoid;
+  }
+
+  .image-link {
+    padding: 4pt !important;
+    background: #0f172a !important;
+  }
+
+  .gallery-caption {
+    margin-top: 5pt !important;
+  }
+
+  .project-name {
+    font-size: 7.6pt !important;
+    white-space: normal !important;
+    line-height: 1.35 !important;
+    color: #f8f6f0 !important;
+  }
+
+  .project-type {
+    font-size: 6.6pt !important;
+    color: #cbd5e1 !important;
+  }
+
+  .gallery-caption .arrow-link {
+    display: none !important;
+  }
+
+  /* 6. 作品詳細セクション（WORKS 4作品 横並び詳細 / GALLERY 15作品 コンパクト一覧） */
+  .print-details {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-section-title {
+    margin: 0 0 12pt !important;
+    padding-bottom: 6pt !important;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+    color: #e2c285 !important;
+    font-family: var(--font-en), var(--font-ja), serif;
+    font-size: 13pt !important;
+    letter-spacing: 0.08em;
+    break-after: avoid;
+  }
+
+  /* WORKS詳細：1作品＝横並び（左：画像＆メタ／右：ターゲット・工夫・学んだこと3列） */
+  .print-works-detail {
+    padding-top: 4pt;
+    break-after: page;
+  }
+
+  .print-work-row {
+    display: grid !important;
+    grid-template-columns: 185px 1fr !important;
+    gap: 14pt !important;
+    padding: 10pt 12pt !important;
+    margin-bottom: 11pt !important;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: #162038 !important;
+    break-inside: avoid;
+  }
+
+  .print-work-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: #0f172a !important;
+    padding: 4pt;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    margin-bottom: 6pt;
+  }
+
+  .print-work-num {
+    font-size: 7pt;
+    color: #c5a059;
+    letter-spacing: 0.1em;
+  }
+
+  .print-work-title {
+    margin: 2pt 0 4pt !important;
+    font-size: 9.2pt !important;
+    line-height: 1.35 !important;
+    color: #f8f6f0 !important;
+  }
+
+  .print-work-specs {
+    margin: 0 !important;
+    font-size: 7pt !important;
+    line-height: 1.45 !important;
+    color: #cbd5e1 !important;
+  }
+
+  .print-work-story-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12pt !important;
+  }
+
+  .print-story-col {
+    padding-left: 9pt;
+    border-left: 1px solid rgba(197, 160, 89, 0.28);
+  }
+
+  .print-story-col h4 {
+    margin: 0 0 4pt !important;
+    font-size: 8pt !important;
+    color: #e2c285 !important;
+  }
+
+  .print-story-col ul {
+    margin: 0 !important;
+    padding-left: 1.1em !important;
+    font-size: 7.4pt !important;
+    line-height: 1.52 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .print-story-col li + li {
+    margin-top: 3pt;
+  }
+
+  .print-empty-note {
+    margin: 0;
+    font-size: 7.5pt;
+    color: #94a3b8;
+  }
+
+  /* GALLERY 15作品：コンパクト一覧（横向き3列グリッド） */
+  .print-gallery-compact {
+    padding-top: 4pt;
+  }
+
+  .print-gallery-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9pt 11pt !important;
+  }
+
+  .print-gallery-item {
+    padding: 7pt 9pt !important;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    background: #162038 !important;
+    break-inside: avoid;
+  }
+
+  .print-gallery-head {
+    display: flex !important;
+    align-items: center;
+    gap: 8pt;
+    margin-bottom: 5pt;
+    padding-bottom: 4pt;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+  }
+
+  .print-gallery-thumb {
+    width: 46pt;
+    height: 34pt;
+    object-fit: contain;
+    background: #0f172a !important;
+    padding: 2pt;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    flex: 0 0 auto;
+  }
+
+  .print-gallery-head-text {
+    min-width: 0;
+  }
+
+  .print-gallery-head-text h3 {
+    margin: 0 !important;
+    font-size: 8.2pt !important;
+    line-height: 1.3 !important;
+    color: #f8f6f0 !important;
+  }
+
+  .print-gallery-meta {
+    font-size: 6.6pt;
+    line-height: 1.35;
+    color: #c5a059;
+    margin-top: 2pt;
+  }
+
+  .print-gallery-body p {
+    margin: 3pt 0 0 !important;
+    font-size: 7pt !important;
+    line-height: 1.48 !important;
+    color: #e2e8f0 !important;
+  }
+
+  .print-gallery-body strong {
+    color: #e2c285;
+    font-weight: 600;
+  }
+
+  /* 7. フッター */
+  .site-footer {
+    width: 100% !important;
+    min-height: auto !important;
+    margin-top: 14pt !important;
+    padding-top: 8pt !important;
+    display: block !important;
+    text-align: center !important;
+    font-size: 7.5pt !important;
+    color: #cbd5e1 !important;
+  }
+}
+
+/* 通常画面では印刷用ブロックを非表示 */
+.print-details {
+  display: none;
+}

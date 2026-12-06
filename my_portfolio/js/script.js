@@ -132,6 +132,30 @@ const worksData = [
       "参考デザインから余白比率・明度差・情報優先度を分解して取り入れる分析力",
       "後から文言やサイズ変更がしやすいグループ化・調整レイヤー管理の重要性"
     ]
+  },
+  {
+    title: "clog | ファッションアーカイブアプリ",
+    image: "img/clog.webp",
+    compLabel: "UI・機能構成プレビュー",
+    role: "Planning / UI Design / Frontend & Backend Development",
+    period: "2 weeks",
+    tools: "PHP / MariaDB / Tailwind CSS / JavaScript / Git・GitHub",
+    url: "https://x5nn5x.shop/recipe/index.php",
+    linkType: "site",
+    target: [
+      "毎日の全身コーディネートやお気に入りアイテムを写真・配色・ブランドタグ付きで記録・振り返りできる個人向けファッションアーカイブWebアプリ",
+      "PCでの一覧性だけでなく、外出先でもスマホ片手でサッと登録・検索できる快適なモバイルUXの実現"
+    ],
+    design: [
+      "ルックブック（ファッション誌）のような余白とタイポグラフィ（Playfair Display × DM Sans）を採用し、写真とカラーパレットが主役になるUIを設計",
+      "気分や好みに合わせて瞬時に切り替えられる4種類のカラーテーマ（Chocolat / Sage / Noir / Bordeaux）をCSSカスタムプロパティとlocalStorageで実装",
+      "SP表示時はヘッダーのアイコン化・アコーディオン式検索フィルター・2列グリッドを採用し、スクロール負担を抑えた直感的な操作性を構築",
+      "全身コーデだけでなくお気に入りアイテム単体の記録、15種類のファッション系統・季節・ブランドサジェスト検索、日本語色名入力にも対応するカラーパレットなど実用性を追求"
+    ],
+    learning: [
+      "PHP（PDOプリペアドステートメント）とMariaDBを用いたCRUD処理・画像アップロード管理・バリデーション・.envによる認証分離など、実運用を見据えたセキュアなバックエンド設計",
+      "Tailwind CSSと独自のCSS変数設計を組み合わせ、ダークモードを含む複数テーマとレスポンシブUIを破綻なく両立させるフロントエンド実装力"
+    ]
   }
 ];
 
@@ -140,6 +164,102 @@ const worksData = [
    ======================================== */
 const galleryData = [
   {
+    title: "SUMMER SALE",
+    image: "img/summer_sale.webp",
+    role: "Graphic",
+    period: "1h",
+    tools: "Photoshop / Illustrator",
+    url: "img/summer_sale",
+    linkType: "banner",
+    target: "SNSやWeb広告を通じて夏物ファッションや雑貨のお得なセール情報をキャッチし、気軽にお買い物をしたい若年層・女性層をターゲットとしました。",
+    design: "カラフルなボタニカル柄の背景と白枠フレームで夏らしい開放感を演出し、人物写真とドロップシャドウ付きの白文字を重ねることで立体感と高い視認性を確保しました。",
+    learning: "情報量の多いイラスト背景の上でもメインコピーと「MAX50%OFF」の赤いバッジを際立たせる、レイヤー重なり・配色・コントラスト設計の技術を学びました。"
+  },
+  {
+    title: "BBQキャンペーン",
+    image: "img/bbq.webp",
+    role: "Graphic",
+    period: "5h",
+    tools: "Photoshop",
+    url: "img/bbq.webp",
+    linkType: "banner",
+    target: "SNSやWeb広告を通じて季節のBBQキャンペーン情報を素早く認知し、詳細を確認したいファミリー・若年層を想定しました。",
+    design: "屋外イベントらしい開放感とシズル感を出すため、食材写真の明度・彩度を調整し、キャッチコピーと特典情報がひと目で伝わるジャンプ率を設計しました。",
+    learning: "切り抜き・合成・レイヤースタイルを用いた視線誘導と、媒体サイズの中で訴求要素を絞る判断力を学びました。"
+  },
+  {
+    title: "Bakery Festa",
+    image: "img/bakery.webp",
+    role: "Graphic",
+    period: "4h",
+    tools: "Photoshop / Illustrator",
+    url: "img/bakery.webp",
+    linkType: "banner",
+    target: "パン好きの来場者に向けて、人気ベーカリーが集まるフェスタの開催情報とワクワク感を伝える告知ビジュアルとして制作しました。",
+    design: "焼き立てパンの香ばしさが伝わる写真補正をPhotoshopで行い、Illustratorで作成した装飾パーツや見出しタイポグラフィを組み合わせて構成しました。",
+    learning: "写真加工（Photoshop）とベクター装飾・文字組み（Illustrator）それぞれの強みを活かした連携ワークフローを習得しました。"
+  },
+  {
+    title: "CHRISTMAS",
+    image: "img/christmas.jpg",
+    role: "Graphic",
+    period: "8h",
+    tools: "Illustrator",
+    url: "img/christmas.jpg",
+    linkType: "banner",
+    target: "冬のホリデーシーズンに向けたプロモーションとして、季節の特別感と祝福ムードを印象づけたいターゲットを想定しました。",
+    design: "パスとグラデーションを活用したベクターイラストと繊細なセリフ体を組み合わせ、余白を活かしながら冬の高級感と温かみを表現しました。",
+    learning: "ベジェ曲線によるオブジェクト描画、配色バランス、カーニング調整などIllustratorの基礎造形力を養いました。"
+  },
+  {
+    title: "LOWSON",
+    image: "img/lowson.webp",
+    role: "Graphic",
+    period: "2h",
+    tools: "Photoshop",
+    url: "img/lowson.webp",
+    linkType: "banner",
+    target: "コンビニエンスストアの期間限定商品・キャンペーンを店頭やSNSで即座に認知させ、購買行動につなげるプロモーションを想定しました。",
+    design: "ブランドカラーの視認性を保ちつつ、商品の魅力が直感的に伝わるよう背景処理と光彩エフェクトを調整し、限られた面積でも情報が整理されたレイアウトに仕上げました。",
+    learning: "既存ブランドのトーン＆マナーを踏襲しながら訴求力を高める表現手法と、レタッチによる質感向上のテクニックを学びました。"
+  },
+  {
+    title: "本日、自由美。FUKUOKA",
+    image: "img/fukuoka.webp",
+    role: "Graphic",
+    period: "5h",
+    tools: "Photoshop / Illustrator",
+    url: "img/fukuoka.webp",
+    linkType: "banner",
+    target: "自分らしい旅を楽しみたい大人世代に向けて、福岡の洗練された観光魅力と非日常感を伝えるキャンペーンビジュアルとして制作しました。",
+    design: "「自由美」のコンセプトに合わせ、写真のトリミングと大胆な余白設計、縦組み・横組みを織り交ぜたタイポグラフィで雑誌の1ページのような空気感を演出しました。",
+    learning: "写真の世界観を損なわないコピー配置と、余白そのものにメッセージを持たせるエディトリアル発想のレイアウトを学びました。"
+  },
+  {
+    title: "ANAで行く人気ツアー",
+    image: "img/travel.jpg",
+    role: "Graphic",
+    period: "5h",
+    tools: "Photoshop / Illustrator",
+    url: "img/travel.jpg",
+    linkType: "banner",
+    target: "複数のツアー候補や特典条件を比較しながら、安心して旅行プランを選びたい検討層をターゲットとしました。",
+    design: "航空会社の信頼感を表すブルーを基調に、ツアー名・価格・特典・日程といった情報量の多い要素をグループ化し、迷わず比較できる階層構造へ整理しました。",
+    learning: "情報量が多い広告クリエイティブにおいて、グリッド線に沿った整列と強弱のコントラストによって可読性を担保する設計力を身につけました。"
+  },
+  {
+    title: "MORE SALE",
+    image: "img/more_sale.webp",
+    role: "Graphic",
+    period: "2h",
+    tools: "Photoshop",
+    url: "img/more_sale.webp",
+    linkType: "banner",
+    target: "上品で落ち着いたブランドの世界観を好む層へ、セール開催と最大割引率をスマートに伝えることを課題としました。",
+    design: "グレージュの背景にレッドの袋文字を組み合わせ、セールの高揚感と洗練された印象を両立しました。斜めに配置したタイポグラフィと大きな余白で視線を中央へ誘導しています。",
+    learning: "写真や装飾に頼らず、タイポグラフィの角度・線幅・余白のバランスだけで訴求力とブランドらしさを表現するミニマルな構成力を身につけました。"
+  },
+   {
     title: "IKEBUKURO COFFEE FESTIVAL",
     image: "img/coffee.webp",
     role: "Coding",
@@ -242,102 +362,6 @@ const galleryData = [
     target: "家庭犬と盲導犬・介助犬などの職業犬について、役割や特徴の違いをわかりやすく知りたい読者を想定しました。",
     design: "解説量が多くても読み疲れしないよう、テーマごとに比較しやすいカード構成と優しい配色を採用しました。",
     learning: "長文コンテンツを見出しとセクション構造に整理する力と、行間・文字組みによる可読性向上の基本を学びました。"
-  },
-  {
-    title: "SUMMER SALE",
-    image: "img/summer_sale.webp",
-    role: "Graphic",
-    period: "1h",
-    tools: "Photoshop / Illustrator",
-    url: "img/summer_sale",
-    linkType: "banner",
-    target: "SNSやWeb広告を通じて夏物ファッションや雑貨のお得なセール情報をキャッチし、気軽にお買い物をしたい若年層・女性層をターゲットとしました。",
-    design: "カラフルなボタニカル柄の背景と白枠フレームで夏らしい開放感を演出し、人物写真とドロップシャドウ付きの白文字を重ねることで立体感と高い視認性を確保しました。",
-    learning: "情報量の多いイラスト背景の上でもメインコピーと「MAX50%OFF」の赤いバッジを際立たせる、レイヤー重なり・配色・コントラスト設計の技術を学びました。"
-  },
-  {
-    title: "BBQキャンペーン",
-    image: "img/bbq.webp",
-    role: "Graphic",
-    period: "5h",
-    tools: "Photoshop",
-    url: "img/bbq.webp",
-    linkType: "banner",
-    target: "SNSやWeb広告を通じて季節のBBQキャンペーン情報を素早く認知し、詳細を確認したいファミリー・若年層を想定しました。",
-    design: "屋外イベントらしい開放感とシズル感を出すため、食材写真の明度・彩度を調整し、キャッチコピーと特典情報がひと目で伝わるジャンプ率を設計しました。",
-    learning: "切り抜き・合成・レイヤースタイルを用いた視線誘導と、媒体サイズの中で訴求要素を絞る判断力を学びました。"
-  },
-  {
-    title: "Bakery Festa",
-    image: "img/bakery.webp",
-    role: "Graphic",
-    period: "4h",
-    tools: "Photoshop / Illustrator",
-    url: "img/bakery.webp",
-    linkType: "banner",
-    target: "パン好きの来場者に向けて、人気ベーカリーが集まるフェスタの開催情報とワクワク感を伝える告知ビジュアルとして制作しました。",
-    design: "焼き立てパンの香ばしさが伝わる写真補正をPhotoshopで行い、Illustratorで作成した装飾パーツや見出しタイポグラフィを組み合わせて構成しました。",
-    learning: "写真加工（Photoshop）とベクター装飾・文字組み（Illustrator）それぞれの強みを活かした連携ワークフローを習得しました。"
-  },
-  {
-    title: "CHRISTMAS",
-    image: "img/christmas.jpg",
-    role: "Graphic",
-    period: "8h",
-    tools: "Illustrator",
-    url: "img/christmas.jpg",
-    linkType: "banner",
-    target: "冬のホリデーシーズンに向けたプロモーションとして、季節の特別感と祝福ムードを印象づけたいターゲットを想定しました。",
-    design: "パスとグラデーションを活用したベクターイラストと繊細なセリフ体を組み合わせ、余白を活かしながら冬の高級感と温かみを表現しました。",
-    learning: "ベジェ曲線によるオブジェクト描画、配色バランス、カーニング調整などIllustratorの基礎造形力を養いました。"
-  },
-  {
-    title: "LOWSON",
-    image: "img/lowson.webp",
-    role: "Graphic",
-    period: "2h",
-    tools: "Photoshop",
-    url: "img/lowson.webp",
-    linkType: "banner",
-    target: "コンビニエンスストアの期間限定商品・キャンペーンを店頭やSNSで即座に認知させ、購買行動につなげるプロモーションを想定しました。",
-    design: "ブランドカラーの視認性を保ちつつ、商品の魅力が直感的に伝わるよう背景処理と光彩エフェクトを調整し、限られた面積でも情報が整理されたレイアウトに仕上げました。",
-    learning: "既存ブランドのトーン＆マナーを踏襲しながら訴求力を高める表現手法と、レタッチによる質感向上のテクニックを学びました。"
-  },
-  {
-    title: "本日、自由美。FUKUOKA",
-    image: "img/fukuoka.webp",
-    role: "Graphic",
-    period: "5h",
-    tools: "Photoshop / Illustrator",
-    url: "img/fukuoka.webp",
-    linkType: "banner",
-    target: "自分らしい旅を楽しみたい大人世代に向けて、福岡の洗練された観光魅力と非日常感を伝えるキャンペーンビジュアルとして制作しました。",
-    design: "「自由美」のコンセプトに合わせ、写真のトリミングと大胆な余白設計、縦組み・横組みを織り交ぜたタイポグラフィで雑誌の1ページのような空気感を演出しました。",
-    learning: "写真の世界観を損なわないコピー配置と、余白そのものにメッセージを持たせるエディトリアル発想のレイアウトを学びました。"
-  },
-  {
-    title: "ANAで行く人気ツアー",
-    image: "img/travel.jpg",
-    role: "Graphic",
-    period: "5h",
-    tools: "Photoshop / Illustrator",
-    url: "img/travel.jpg",
-    linkType: "banner",
-    target: "複数のツアー候補や特典条件を比較しながら、安心して旅行プランを選びたい検討層をターゲットとしました。",
-    design: "航空会社の信頼感を表すブルーを基調に、ツアー名・価格・特典・日程といった情報量の多い要素をグループ化し、迷わず比較できる階層構造へ整理しました。",
-    learning: "情報量が多い広告クリエイティブにおいて、グリッド線に沿った整列と強弱のコントラストによって可読性を担保する設計力を身につけました。"
-  },
-  {
-    title: "MORE SALE",
-    image: "img/more_sale.webp",
-    role: "Graphic",
-    period: "2h",
-    tools: "Photoshop",
-    url: "img/more_sale.webp",
-    linkType: "banner",
-    target: "上品で落ち着いたブランドの世界観を好む層へ、セール開催と最大割引率をスマートに伝えることを課題としました。",
-    design: "グレージュの背景にレッドの袋文字を組み合わせ、セールの高揚感と洗練された印象を両立しました。斜めに配置したタイポグラフィと大きな余白で視線を中央へ誘導しています。",
-    learning: "写真や装飾に頼らず、タイポグラフィの角度・線幅・余白のバランスだけで訴求力とブランドらしさを表現するミニマルな構成力を身につけました。"
   }
 ];
 
@@ -691,4 +715,173 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(".to-top")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
+  /* PDF印刷時：WORKS（4作品）詳細横並び＆GALLERY（15作品）コンパクト一覧の自動生成 */
+  const printDetailsEl = document.querySelector("#printDetails");
+
+  const toPlainLines = (val) => {
+    if (!val) return [];
+    if (Array.isArray(val)) return val.filter(Boolean).map(String);
+    return String(val)
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  };
+
+  const buildPrintDetails = () => {
+    if (!printDetailsEl || typeof worksData === "undefined" || typeof galleryData === "undefined") return;
+
+    printDetailsEl.replaceChildren();
+
+    /* --- WORKS 4作品：詳細横並び（1作品＝横長1行で左に画像+基本情報、右にターゲット・工夫・学んだこと3列） --- */
+    const worksSec = document.createElement("div");
+    worksSec.className = "print-block print-works-detail";
+
+    const worksHeading = document.createElement("h2");
+    worksHeading.className = "print-section-title";
+    worksHeading.textContent = "WORKS DETAIL — 制作詳細（4作品）";
+    worksSec.appendChild(worksHeading);
+
+    worksData.forEach((item, idx) => {
+      const row = document.createElement("article");
+      row.className = "print-work-row";
+
+      // 左カラム：サムネイル＋基本メタ情報
+      const metaCol = document.createElement("div");
+      metaCol.className = "print-work-meta";
+
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.title;
+      img.className = "print-work-thumb";
+      metaCol.appendChild(img);
+
+      const num = document.createElement("div");
+      num.className = "print-work-num";
+      num.textContent = `0${idx + 1} / WORK`;
+      metaCol.appendChild(num);
+
+      const title = document.createElement("h3");
+      title.className = "print-work-title";
+      title.textContent = item.title;
+      metaCol.appendChild(title);
+
+      const specList = document.createElement("p");
+      specList.className = "print-work-specs";
+      specList.textContent = `${item.role || ""} ｜ ${item.period || ""} ｜ ${item.tools || ""}`;
+      metaCol.appendChild(specList);
+
+      row.appendChild(metaCol);
+
+      // 右3カラム横並び：ターゲット・工夫・学んだこと
+      const storyGrid = document.createElement("div");
+      storyGrid.className = "print-work-story-grid";
+
+      const cols = [
+        { label: "ターゲット・課題", lines: toPlainLines(item.target) },
+        { label: "デザインの意図・工夫", lines: toPlainLines(item.design) },
+        { label: "制作を通して学んだこと", lines: toPlainLines(item.learning) }
+      ];
+
+      cols.forEach((c) => {
+        const box = document.createElement("div");
+        box.className = "print-story-col";
+
+        const h4 = document.createElement("h4");
+        h4.textContent = c.label;
+        box.appendChild(h4);
+
+        if (c.lines.length) {
+          const ul = document.createElement("ul");
+          c.lines.forEach((line) => {
+            const li = document.createElement("li");
+            li.textContent = line;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        } else {
+          const p = document.createElement("p");
+          p.className = "print-empty-note";
+          p.textContent = "—";
+          box.appendChild(p);
+        }
+
+        storyGrid.appendChild(box);
+      });
+
+      row.appendChild(storyGrid);
+      worksSec.appendChild(row);
+    });
+
+    printDetailsEl.appendChild(worksSec);
+
+    /* --- GALLERY 15作品：コンパクト一覧 --- */
+    const gallerySec = document.createElement("div");
+    gallerySec.className = "print-block print-gallery-compact";
+
+    const galleryHeading = document.createElement("h2");
+    galleryHeading.className = "print-section-title";
+    galleryHeading.textContent = "GALLERY COMPACT LIST — ギャラリー詳細一覧（15作品）";
+    gallerySec.appendChild(galleryHeading);
+
+    const listWrap = document.createElement("div");
+    listWrap.className = "print-gallery-list";
+
+    galleryData.forEach((g, idx) => {
+      const card = document.createElement("article");
+      card.className = "print-gallery-item";
+
+      const head = document.createElement("div");
+      head.className = "print-gallery-head";
+
+      const thumb = document.createElement("img");
+      thumb.src = g.image;
+      thumb.alt = g.title;
+      thumb.className = "print-gallery-thumb";
+      head.appendChild(thumb);
+
+      const headText = document.createElement("div");
+      headText.className = "print-gallery-head-text";
+
+      const gTitle = document.createElement("h3");
+      gTitle.textContent = `${String(idx + 1).padStart(2, "0")}. ${g.title}`;
+      headText.appendChild(gTitle);
+
+      const gMeta = document.createElement("div");
+      gMeta.className = "print-gallery-meta";
+      gMeta.textContent = `${g.role || ""} (${g.period || ""}) / ${g.tools || ""}`;
+      headText.appendChild(gMeta);
+
+      head.appendChild(headText);
+      card.appendChild(head);
+
+      const body = document.createElement("div");
+      body.className = "print-gallery-body";
+
+      const tLines = toPlainLines(g.target);
+      const dLines = toPlainLines(g.design);
+      const lLines = toPlainLines(g.learning);
+
+      const addLine = (label, arr) => {
+        if (!arr.length) return;
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = `${label}：`;
+        p.append(strong, document.createTextNode(arr.join(" / ")));
+        body.appendChild(p);
+      };
+
+      addLine("ターゲット", tLines);
+      addLine("工夫", dLines);
+      addLine("学び", lLines);
+
+      card.appendChild(body);
+      listWrap.appendChild(card);
+    });
+
+    gallerySec.appendChild(listWrap);
+    printDetailsEl.appendChild(gallerySec);
+  };
+
+ window.addEventListener("beforeprint", buildPrintDetails);
 });

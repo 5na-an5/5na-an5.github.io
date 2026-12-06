@@ -1,0 +1,29 @@
+1 
+MariaDB（マリアデービー）とは、オープンソースのリレーショナルデータベース管理システム（RDBMS）です
+
+主な特徴
+・ MySQLからの派生: 2009年にOracle社によるMySQLの買収を受け、MySQLの元開発者たちが中心となって作ったデータベースです。
+・高い互換性: 基本的な操作やSQL文、データファイルなどはMySQLと互換性があり、MySQLからの移行が比較的簡単に行えます。
+・独自の機能・性能向上: レプリケーションの並列処理、クラスター構成への対応、セキュリティ機能の強化など、MySQLにはない独自の機能が追加されています。
+・無償で利用可能: GNU General Public License（GPL）のもとで提供されており、商用・非商用問わず無料で利用できます。
+
+2
+    <?php
+    $now = date('U');
+    $days = strtotime('2027-01-01');  // strtotime() の引数に変数を渡す
+    $time = floor(($days - $now) (60*60*24)); // floor:切り捨て
+    echo '来年のお正月まで残り'.$time.'秒です';
+    ?>
+
+3
+料理名：<input type="text" name="" required placeholder="">  //required:入力必須の項目として指定
+
+4
+料理の画像：<input type="file" name="recipe_image" accept="image/*" > //cept="image/*:画像以外をアップロードしない
+
+5
+$howto = nl2br(htmlspecialchars($_POST['howto'], ENT_QUOTES)); // nl2br:入力された内容は入力時の改行も画面上に反映されるようになる
+
+6データベースの扱い
+テーブル登録時
+└タイプ：『VARCHAR』は箱が可変する＝中に入る文字が長くても短くても適応できるから名前やメアド登録に適している・『TEXT』は最初からある程度長文が入ることが決まっているものに対して使用する
