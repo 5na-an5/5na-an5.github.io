@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY PORTFOLIO - PDF Export (A4 Landscape)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    @charset "utf-8";
+
+    /* ========================================
+       A4横向き（297mm × 210mm）専用デザインシステム
+       ======================================== */
+    :root {
+      --font-en: "Cormorant Garamond", "Times New Roman", serif;
+      --font-ja: "Shippori Mincho", serif;
+      --bg-color: #0f172a;
+      --bg-surface: #162038;
+      --text-color: #f8f6f0;
+      --text-muted: #cbd5e1;
+      --text-soft: rgba(248, 246, 240, 0.78);
+      --primary-color: #c5a059;
+      --secondary-color: #e2c285;
+      --accent-red: #BD1433;
+      --border-color: rgba(197, 160, 89, 0.3);
+      --border-strong: rgba(197, 160, 89, 0.7);
+      --paper-light: rgba(248, 246, 240, 0.03);
+      --watermark-gold: rgba(197, 160, 89, 0.12);
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #070b14;
+      color: var(--text-color);
+      font-family: var(--font-ja);
+      line-height: 1.65;
+      letter-spacing: 0.03em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--secondary-color);
+      text-decoration: none;
+    }
+
+    /* 画面プレビュー時の操作ガイドバー（印刷・PDF書き出し時は非表示） */
+    .print-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background: #090e1a;
+      border-bottom: 1px solid var(--primary-color);
+      font-size: 13px;
+      color: var(--text-color);
+    }
+
+    .print-toolbar strong {
+      color: var(--secondary-color);
+    }
+
+    .print-btn {
+      padding: 8px 20px;
+      border: 1px solid var(--primary-color);
+      background: var(--primary-color);
+      color: var(--bg-color);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* A4横 1ページ分のシート枠 */
+    .pdf-page {
+      width: 297mm;
+      height: 210mm;
+      margin: 16px auto;
+      padding: 13mm 16mm;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.06), transparent 45%),
+        linear-gradient(180deg, #131d33 0%, #0f172a 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .pdf-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* 四隅の繊細なゴールドフレーム線 */
+    .pdf-page::before {
+      content: "";
+      position: absolute;
+      inset: 7mm;
+      border: 1px solid rgba(197, 160, 89, 0.22);
+      pointer-events: none;
+    }
+
+    @media print {
+
+      html,
+      body {
+        background: var(--bg-color);
+      }
+
+      .print-toolbar {
+        display: none !important;
+      }
+
+      .pdf-page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* 共通ページヘッダー・フッター */
+    .page-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 10px;
+    }
+
+    .page-header-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .page-header-title h2 {
+      margin: 0;
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-color);
+      line-height: 1;
+    }
+
+    .page-header-title span {
+      color: var(--primary-color);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .page-header-meta {
+      font-family: var(--font-en);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--primary-color);
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 5px;
+      border-top: 1px solid rgba(197, 160, 89, 0.18);
+      font-family: var(--font-en);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    /* ========================================
+       PAGE 1: COVER（表紙）
+       ======================================== */
+    .cover-page {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 24px;
+      padding: 0 12mm;
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary-color);
+      font-family: var(--font-en);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      margin-bottom: 14px;
+    }
+
+    .cover-kicker .line {
+      width: 44px;
+      height: 1px;
+      background: var(--primary-color);
+    }
+
+    .cover-copy h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-en);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.14em;
+    }
+
+    .cover-copy p {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 2;
+      color: var(--text-muted);
+    }
+
+    .cover-creator {
+      display: inline-block;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-en);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: var(--secondary-color);
+    }
+
+    .cover-art {
+      position: relative;
+      height: 135mm;
+      display: grid;
+      place-items: center;
+    }
+
+    .cover-art::before,
+    .cover-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--border-color);
+      width: 106mm;
+      height: 106mm;
+      transform: rotate(45deg);
+    }
+
+    .cover-art::after {
+      width: 88mm;
+      height: 88mm;
+    }
+
+    .brush-svg {
+      width: 68mm;
+      height: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brush-svg g path {
+      fill: none;
+      stroke: var(--primary-color);
+      stroke-width: 28;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .seal-badge {
+      position: absolute;
+      right: 12mm;
+      bottom: 10mm;
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-red);
+      color: var(--text-color);
+      font-size: 17px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* ========================================
+       PAGE 2: ABOUT ME & TIMELINE & QR
+       ======================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .about-left-col,
+    .about-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      background: var(--paper-light);
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 88px;
+      height: 112px;
+      padding: 4px;
+      border: 1px solid var(--primary-color);
+      background: var(--bg-surface);
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-info h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-en);
+      font-size: 18px;
+      color: var(--secondary-color);
+      letter-spacing: 0.08em;
+    }
+
+    .profile-info ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 9.8px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .profile-info li+li {
+      margin-top: 3px;
+    }
+
+    .timeline-box {
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      background: var(--paper-light);
+      flex: 1;
+    }
+
+    .sub-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-en);
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary-color);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+      padding-bottom: 3px;
+    }
+
+    .timeline-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 12px;
+      border-left: 1px solid var(--primary-color);
+    }
+
+    .timeline-list li {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 8px;
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .timeline-list li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-list li::before {
+      content: "";
+      position: absolute;
+      left: -15.5px;
+      top: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-color);
+    }
+
+    .timeline-list span {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--secondary-color);
+      font-weight: 600;
+    }
+
+    .timeline-list p {
+      margin: 0;
+      font-size: 9.4px;
+      line-height: 1.52;
+      color: var(--text-muted);
+    }
+
+    .career-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .career-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 10px;
+      padding: 7px 10px;
+      border-left: 2px solid var(--primary-color);
+      background: rgba(22, 32, 56, 0.55);
+    }
+
+    .career-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 22px;
+      border: 1px solid var(--primary-color);
+      color: var(--secondary-color);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .career-item p {
+      margin: 0;
+      font-size: 9.2px;
+      line-height: 1.52;
+      color: var(--text-muted);
+    }
+
+    /* Webサイト版誘導 QRコードボックス */
+    .qr-guide-box {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      background: rgba(22, 32, 56, 0.85);
+    }
+
+    .qr-code-frame {
+      width: 68px;
+      height: 68px;
+      padding: 4px;
+      background: #ffffff;
+      border: 1px solid var(--primary-color);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-code-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-guide-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .qr-guide-kicker {
+      font-family: var(--font-en);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--primary-color);
+      text-transform: uppercase;
+    }
+
+    .qr-guide-title {
+      margin: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-color);
+      line-height: 1.4;
+    }
+
+    .qr-guide-desc {
+      margin: 0;
+      font-size: 9px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .qr-guide-url {
+      font-family: var(--font-en);
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      color: var(--secondary-color);
+      word-break: break-all;
+    }
+
+    /* ========================================
+       PAGE 3: ADVANTAGE & SKILLS
+       ======================================== */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .adv-card {
+      position: relative;
+      padding: 10px 12px;
+      border: 1px solid var(--border-color);
+      background: var(--paper-light);
+      overflow: hidden;
+    }
+
+    .adv-card::after {
+      content: attr(data-number);
+      position: absolute;
+      top: -4px;
+      right: 8px;
+      font-family: var(--font-en);
+      font-size: 46px;
+      line-height: 1;
+      color: var(--watermark-gold);
+    }
+
+    .adv-card h3 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--primary-color);
+    }
+
+    .adv-card p {
+      margin: 0;
+      font-size: 9.2px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .skills-grid-pdf {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px 10px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .skill-item-pdf {
+      padding: 6px 9px;
+      border: 1px solid var(--border-color);
+      background: rgba(22, 32, 56, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .skill-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .skill-item-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--secondary-color);
+    }
+
+    .skill-item-name img {
+      width: 13px;
+      height: 13px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .skill-cat-tag {
+      font-family: var(--font-en);
+      font-size: 8px;
+      padding: 1px 5px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      color: var(--primary-color);
+    }
+
+    .skill-item-desc {
+      margin: 0;
+      font-size: 8.6px;
+      line-height: 1.42;
+      color: var(--text-muted);
+    }
+
+    /* ========================================
+       PAGE 4〜9: SELECTED WORKS（1作品＝A4横1ページ）
+       ======================================== */
+    .work-page-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .work-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .work-main-img {
+      height: 66mm;
+      padding: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+    }
+
+    .work-main-img img {
+      max-height: 60mm;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .work-sub-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .work-sub-card {
+      padding: 5px;
+      border: 1px solid var(--border-color);
+      background: rgba(10, 15, 28, 0.65);
+      text-align: center;
+    }
+
+    .work-sub-card img {
+      height: 33mm;
+      width: auto;
+      margin: 0 auto 3px;
+      object-fit: contain;
+    }
+
+    .work-sub-card p {
+      margin: 0;
+      font-size: 8px;
+      line-height: 1.35;
+      color: var(--text-muted);
+    }
+
+    .work-specs-box {
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      background: var(--paper-light);
+      margin-top: auto;
+    }
+
+    .work-specs-dl {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 3px 8px;
+      margin: 0;
+      font-size: 8.8px;
+      line-height: 1.45;
+    }
+
+    .work-specs-dl dt {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .work-specs-dl dd {
+      margin: 0;
+      color: var(--text-color);
+      word-break: break-all;
+    }
+
+    .work-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+      min-height: 0;
+    }
+
+    .work-title-bar {
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .work-num {
+      font-family: var(--font-en);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--primary-color);
+    }
+
+    .work-title-bar h3 {
+      margin: 2px 0 0;
+      font-size: 16.5px;
+      line-height: 1.35;
+      color: var(--text-color);
+    }
+
+    .story-block {
+      padding: 7px 10px;
+      border: 1px solid rgba(197, 160, 89, 0.22);
+      background: rgba(22, 32, 56, 0.52);
+    }
+
+    .story-block h4 {
+      margin: 0 0 4px;
+      padding-left: 8px;
+      border-left: 2.5px solid var(--primary-color);
+      font-size: 10.5px;
+      color: var(--secondary-color);
+      line-height: 1.3;
+    }
+
+    .story-block ul {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 8.7px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .story-block li+li {
+      margin-top: 3px;
+    }
+
+    .story-block p {
+      margin: 0;
+      font-size: 8.7px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    .work-ref-note {
+      margin: 0;
+      font-size: 8px;
+      line-height: 1.4;
+      color: var(--text-soft);
+    }
+
+    /* ========================================
+       PAGE 10: GALLERY（全15作品一覧）
+       ======================================== */
+    .gallery-pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px 10px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .gal-pdf-card {
+      padding: 6px;
+      border: 1px solid var(--border-color);
+      background: rgba(22, 32, 56, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gal-pdf-thumb {
+      height: 25mm;
+      background: var(--bg-color);
+      border: 1px solid rgba(197, 160, 89, 0.18);
+      display: grid;
+      place-items: center;
+      padding: 3px;
+    }
+
+    .gal-pdf-thumb img {
+      max-height: 22mm;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .gal-pdf-title {
+      margin: 0;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gal-pdf-meta {
+      font-family: var(--font-en);
+      font-size: 7.8px;
+      color: var(--primary-color);
+    }
+
+    .gal-pdf-desc {
+      margin: 0;
+      font-size: 7.6px;
+      line-height: 1.38;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 画面上部の操作ガイド（PDF保存時には自動で非表示になります） -->
+  <div class="print-toolbar">
+    <div>
+      <strong>【PDF書き出し手順】</strong> 右のボタンを押す（または Ctrl+P / Cmd+P）→
+      送信先「PDFに保存」・レイアウト「<strong>横</strong>」・余白「<strong>なし</strong>」・オプション「<strong>背景のグラフィック</strong>」にチェックを入れて保存してください。
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">PDFとして保存 / 印刷</button>
+  </div>
+
+  <!-- =========================================================
+       PAGE 1: COVER（表紙）
+       ========================================================= -->
+  <section class="pdf-page cover-page">
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <div class="cover-kicker"><span class="line"></span> DESIGN &amp; CRAFT</div>
+        <h1>MY PORTFOLIO</h1>
+        <p>
+          想いをすくい、<br />
+          余白に宿す。<br />
+          静かに、深く、伝わるデザイン。
+        </p>
+        <span class="cover-creator">NAO SUZUKI &nbsp;|&nbsp; WEB &amp; GRAPHIC PORTFOLIO 2026</span>
+      </div>
+
+      <div class="cover-art" aria-hidden="true">
+        <svg class="brush-svg" viewBox="0 0 246.93 273.02" role="img" aria-label="筆文字「想」">
+          <defs>
+            <clipPath id="souClipPdf">
+              <path
+                d="M198.35,50.68c2.43-5.55.6-10.64-1.66-14.8-2.27-4.19-5.73-8.53-11.93-8.13-1.91.12-3.66-1.04-5.31-2.4-3.15-2.58-6.73-2.84-11.24-2.35-2.79.3-4.29.36-7.21,1.43-8.02,2.92-15.82,11.94-22.88,16.18-2.35,1.41.19,4.29,3.05,4.21,2.6-.07,5.77-.03,7.56-1.91,6.2-6.52,13.17-5.43,20.74-3.33,3.63,1.01,4.89,2.68,4.87,6.22-.03,6.82-.08,13.63.63,20.46,1.04,10.08,1.96,20.22,2.02,30.35.05,8.59-1.39,17.17-1.8,25.78-.36,7.75-1.91,10.11-9.52,9.11-5.83-.76-8.66,2.26-11.56,5.85-3.01,3.73-6.75,6.03-11.52,7.39,1.09-5.29,4.08-8.87,7.28-12.56,4.97-5.73,11.3-9.61,17.48-14.35.99-7.62-.77-9.43-7.58-7.84-2.88.67-7.76,1.11-9.55-.43-1.91-1.67,2.61-5.48,3.37-7.21,3.16-7.2,7.52-13.63,12.7-19.51,2.73-3.1,3.59-5.09-.85-8.09-6.42-4.32-12.71-1.22-17.8.55-3.98,1.39-5.86.73-6.23.68-.52-.08-1.03-.2-1.53-.34-.04,0-.08-.01-.12-.01-1.47-.09-3.63-.45-6.49,1.05-.31.17-.62.37-.86.62-.22.4-.7,1.42-.87,1.4-.01.03.03.11.01.14-.77,2.12-1.62.02-3.47-.6-1.1-.36-2.23-.69-3.38-.86-1.51-.23-5.09.22-3.7,1.6,1.55,1.55,1.95,1.92,2.68,2.55,2.67,2.33,3.22,3.25,2.79,6.05-.32,2.14-.62,4.27-.97,6.4-1.28,7.76-6.25,14.27-7.43,22.08-.65,4.26-.88,8.6-.13,13,.94,5.56,1.72,9.48,2.31,11.39,1.36,4.35,2.89,8.2,5.88,11.25,2.76,2.81,2.28,4.74-.23,7.07-1.58,1.46-3.17,2.78-5.04,3.95-4.94,3.12-2.94,4.36,2.82,1.68,4.84-2.26,9.21-6.83,15.46-3.56,3.26,1.7,6.22.48,9.3-1.31,4.22-2.45,7.84-5.45,11.08-9.05,3.53-3.93,7.33-7.63,10.88-11.55,2.15-2.38,3.6-1.37,4.32.92.98,3.1,2.03,6.19.59,9.66-1.76,4.27,2.84,13.83,7.09,15.4,1.78.65,3.22.62,4.81-1.16,4.84-5.42,8.33-11.26,8.74-18.75.36-6.46,1.39-12.89,1.67-19.35.39-9.46,1.23-18.9,1.54-28.33.32-9.95-1.04-19.93-1.23-29.91C197.82,61.83,196.06,55.93,198.35,50.68ZM141.34,126.53c-.59.74-.97,2.06-2.14,1.72-1.02-.3-1.07-1.54-1.25-2.53-1.53-8.45-.04-16.71,1.81-24.89.87-3.86,2.58-7.52,2.98-11.52.09-.97.03-2.25,1.2-2.47,1.44-.27,1.77,1.2,2.41,2.12,1.14,1.65-.65,12.83-1.39,14.38-2.19,4.63-1,2.3-2.05,5.32-.31.88-.39,1.83-.24,2.76C143.54,117.01,145,121.98,141.34,126.53ZM99.13,79.22c4.78-.39,9.37-1.88,14.06-2.69,4.19-.73,8.37-1.68,12.62-2.36.02-.01.04-.03.06-.03.24-.04.5-.08.76-.12.54-.14,1.05-.41,1.54-.65.6-.29,1.7.39,2.3.08.09-.11.18-.21.28-.31.25-.24.56-.44.83-.67.47-.41.45-1.84.88-2.29.48-.51.95-1.07,1.21-1.69,0-.27-.02-.55-.04-.78-.04-.43-.15-.82-.3-1.19-.21-.36-.38-.69-.53-.98-.46-.71-1.02-1.37-1.48-2.11-.08-.11-.07-.24-.02-.34-1.45-1.89-10.57-25.56-30.56-14.06-4.53,2.61-8.94.67-9.7-2.57-2.19-9.34-2.95-11.57-5.89-24.09-.05-.24-2.08-5.34-2.34-5.52-4.45-3.17-7.68-4.36-12.78-6.67-1.06-.48-2.27-1.43-3.25-.69-1.61,1.22,1.88,6.28,2.59,7.2,3.85,5.01,4.41,5.32,5.02,12.03,1.03,11.35-1.11,22.23-.1,33.34.2,2.15-1.27,3.23-3.06,4.08-6.37,3.02-12.42,6.67-18.67,9.92-13.64,7.11-27.57,12.88-42.83,15.15-2.76.41-2.79,1.3-1,3.01.95.91,1.75,2.13,2.88,2.67q10.5,5.05,22,7.14c7.02,1.29,13.51,0,19.79-3.05,1.46-.71,2.84-1.02,4.09.34.75.81,1.08,1.85.41,2.73-4.04,5.27-7.28,11.73-12.5,15.36-5.3,3.68-9.6,7.96-13.76,12.61-9.23,10.34-3.29,22.42-.69,24.73,1.8,1.59,2.15,4.53,4.7,5.63,1.18.51,2.21.39,3.3-.29,5.72-3.63,12.59-4.4,18.58-7.39,2.23-1.1,4.23-.22,5,1.82,2.76,7.24,5.66,14.49,7.63,21.96,1.17,4.41,3.93,6.14,7.53,6.32,7.86.41,16.2-8.16,16.12-16.12-.02-2.92.31-5.48,2.26-7.9,1.98-2.46,2.97-5.77.65-8.3-4.71-5.15-3.94-11.4-4.31-17.44-.19-2.96-.44-6.19,1.63-8.65,15.56-18.52,19.37-33.27,18.4-34.15-1.07-.97-1.35,1.12-2.31,1.63-.55.29-.88.97-1.33,1.46-4.23,4.66-8.44,9.33-12.7,13.96-.78.83-1.75,1.76-3.04,1.26-1.09-.42-1.08-1.57-1.1-2.58-.15-7.83-.15-15.63,1.55-23.35C94.22,81.38,95.96,79.47,99.13,79.22ZM72.32,121.67c-.01,2.94.85,6.73-3.17,7.36-4.42.69-4.62-1.69-4.62-5.73.42-6.1,1.05-10.86,3.51-15.31.81-1.47,1.77-3.29,3.54-2.86,1.46.35.75,2.33.77,3.57C72.41,113.02,72.34,117.35,72.32,121.67ZM115,217.31c-8.16-9.22-17.13-16.94-27.24-23.45,4.72-2.44,10.19-2.66,14.88-1.05,8.02,2.75,15.77,6.1,23.12,10.87,13.7,8.88,24.77,20.87,38.1,30.07,2.58,1.78,5.31,3.36,8.04,4.91,6.55,3.73,12.27,1.38,18.64-1.46,9.47-4.23,8.74-11.94,8.39-19.67-.27-5.78-.6-11.63-2.5-17.22-.2-.57-1.83-3.02-1.52-3.35.8-.84,3.97,1.9,4.59,2.34,6.68,4.82,7.72,13.01,10.87,20.88.79,1.99,1.41,3.42,3.08,5.94,1.82,2.75,3.48,3.67,4.99,5.95,4.15,6.25.88,10.69-1.07,15.08-.8,1.81-2.23,3.88-3.42,5.44-6.65,8.71-8.55,10.48-14.45,13.83-27.39,15.57-34.77.95-54.94-16.47C133.43,240.34,124.4,228.92,115,217.31ZM60.32,205.79c6.44-2.79,23.86-12.5,13.79-.99-4.33,4.94-5.5,12.54-6.87,18.25-4.93,20.63-12.53,40.18-14.13,42.71-1.45,2.28-2.26,4.69-6.49,4.35-4.36-.36-8.62-1.74-10.57-3.28-3.78-3.01-3.07-2.9-6.01-6.96-2.51-3.46-4.23-16.38-.71-19.62C32.17,237.62,52.74,211.99,60.32,205.79ZM235.42,196.03c-5.42,2.4-10.27-1.54-14.24-3.45-3.99-1.94-7.36-5.02-10.7-8.04-5.73-5.17-12.09-8.48-17.36-1.19-3.69,5.1-8.8,8.83-11.18,15.36-2.59,7.15-9.85,7.26-17.03,2.57-1.64-1.08-2.02-1.35-4.48-2.81-4.44-2.63-6.44-7.58-6.81-12.85-.3-4.2.69-4.25,3.84-3.02,2.62,1.02,5.51,1.5,7.93,2.84,9.03,5,15.75.09,22.59-4.8,3.35-2.41,5.81-5.94,9.76-7.59,2.49-1.05,4.79-1.68,7.64-.94,7.04,1.83,14.41,1.87,21.42,4.19,5.9,1.95,10.19,6.1,14.93,9.64,2.11,1.58.36,6.6-2.68,8.11C237.73,194.7,237.21,195.44,235.42,196.03Z" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#souClipPdf)">
+            <path
+              d="M12.5,94.6c3.54,1.05,7.16,2.11,10.84,1.86,2.75-.18,5.39-1.09,8-1.99,14.72-5.08,29.61-10.24,42.75-18.61,4.8-3.06,10.16-5.14,15.47-7.19,9.48-3.67,18.98-7.33,28.7-10.29" />
+            <path
+              d="M70.24,12.5c5.06,4.88,6.92,12.09,8.56,18.92q1.94,8.07,3.89,16.14c.37,1.55.74,3.1,1.01,4.67.73,4.21.73,8.51.72,12.79q-.03,17.85-.07,35.7c0,3.33-.01,6.67-.36,9.99-.68,6.59-2.68,12.96-3.78,19.5-.97,5.82-1.22,11.73-1.47,17.63q-.59,13.96-1.18,27.92c-.64-7.25-3.18-14.33-7.29-20.33" />
+            <path
+              d="M67.8,92.25c-3.46,20.24-16.65,37.27-29.4,53.38-.86,1.09-1.77,2.3-1.74,3.69,3.18,1.78,6.63,3.07,10.2,3.81,3.36.69,6.6-1.4,9.4-3.39q6.02-4.29,12.05-8.58,10.58-7.53,21.16-15.06c3.95-2.81,7.96-5.68,10.95-9.49,2.8-3.57,4.61-7.9,5.19-12.4" />
+            <path d="M125.8,82.25c3.24,13.88,4.91,28.14,4.97,42.39.04,8.84-.47,18.08,3.3,26.07q0-6.23-.02-12.47" />
+            <path
+              d="M141.16,41.96l18.17-7.86c4.93-2.14,9.98-4.3,15.33-4.62.71-.04,1.5-.03,2.05.44.14.13.26.29.38.44,3.21,4.12,6.47,8.36,8.11,13.32,1.48,4.5,1.54,9.33,1.56,14.07q.23,40.76-.68,81.51c-.12,5.75-.27,11.54-1.57,17.14q0-2.92.02-5.84" />
+            <path
+              d="M138.27,83.75c7.44.23,14.92-.67,22.1-2.66,0,3.04-2.45,5.42-4.5,7.66-5.99,6.57-9.81,15.08-10.74,23.91,6.02.62,12.22-.81,17.35-3.99-1.44,3.96-4.81,6.84-7.92,9.7-8.22,7.56-15.47,16.18-21.51,25.58-1.82,2.83-3.55,5.8-4.3,9.08,9.03-4.08,18.52-7.12,28.24-9.06,2.06-.41,4.15-.78,6.09-1.61,2.26-.97,4.23-2.54,6.51-3.48q-20.65,13.76-41.3,27.51" />
+            <path d="M69.78,203.14c-8.86,5.39-16.48,13-21.22,22.23-4.99,9.72-6.64,20.77-8.21,31.59" />
+            <path
+              d="M99.64,196.44c1.41,8.01,8.43,13.62,14.95,18.47,7.11,5.27,14.23,10.55,21.75,15.21,1.96,1.21,3.94,2.38,5.99,3.44,12.75,6.56,27.35,8.34,41.61,9.89,4.16.46,8.39.9,12.49.12,1.16-.22,2.29-.53,3.42-.84q6.6-1.82,13.19-3.64c1.25-.35,2.54-.71,3.54-1.54,1.71-1.43,2.15-3.97,1.65-6.15s-1.77-4.08-3.01-5.93q-7-10.42-14-20.84" />
+            <path
+              d="M153.52,188.39l4.21,3.07c4.26,3.11,8.64,6.28,13.71,7.73s11.06.87,14.83-2.82c4.23-4.13,4.94-11.26,9.85-14.56,4.24-2.84,9.88-1.7,14.83-.43q11.76,3.03,23.48,6.25" />
+          </g>
+        </svg>
+        <span class="seal-badge">渚</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 2: ABOUT ME / BACKGROUND / CAREER PLAN / QR CODE
+       ========================================================= -->
+  <section class="pdf-page">
+    <div class="page-header">
+      <div class="page-header-title">
+        <h2>About Me</h2>
+        <span>Profile / Background / Career Plan</span>
+      </div>
+      <div class="page-header-meta">NAO SUZUKI PORTFOLIO</div>
+    </div>
+
+    <div class="about-layout">
+      <!-- 左カラム：プロフィール＆経歴 -->
+      <div class="about-left-col">
+        <div class="profile-card">
+          <div class="profile-photo">
+            <img src="img/profile.jpg" alt="Nao Suzuki Profile" />
+          </div>
+          <div class="profile-info">
+            <h3>Nao Suzuki</h3>
+            <ul>
+              <li><strong>趣味：</strong>旅行・セルフネイル・読書</li>
+              <li><strong>座右の銘：</strong>情けは人の為ならず / 三方よし</li>
+              <li>
+                <strong>一言：</strong>「誠実さと信念だけが人間を価値あるものにする。」日常生活では言葉の奥にある思いや小さな変化に気づく気配りを大切にしています。業務においてもじっくりお話を聞いて状況を整理し、使う人にとっても一番心地よい形に落とし込むことを心がけ、企業のみならずより良い社会の為になる人材を目指したいです。
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-box">
+          <h3 class="sub-heading">Background</h3>
+          <ul class="timeline-list">
+            <li><span>2020</span>
+              <p>四年制大学に入学（国際学部/国際学科・国際関係論ゼミ所属）。在学中は振袖専門店のスタイリストや技能実習生の日本語支援ボランティアに従事し、相手の不安に寄り添う提案力を培う。</p>
+            </li>
+            <li><span>2024</span>
+              <p>大学卒業・不動産IT企業へ入社</p>
+            </li>
+            <li><span>2026/2</span>
+              <p>不動産IT企業を退職</p>
+            </li>
+            <li><span>2026/6</span>
+              <p>以前から持っていた「デザインやものづくりへの想い」を実現するため、職業訓練校『フェリカテクニカルアカデミー』へ入校</p>
+            </li>
+            <li><span>2026/現在</span>
+              <p>半年間にわたり、グラフィックからフロントエンド・バックエンド実装までの知識を一貫して習得できるよう日々勉強に励む。加えてポートフォリオの作成と、2027年より新しい環境での就業を目指し就職活動中。</p>
+            </li>
+            <li><span>2026/12</span>
+              <p>職業訓練校修了予定</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 右カラム：キャリアプラン ＋ Webサイト版QRコード -->
+      <div class="about-right-col">
+        <div class="timeline-box">
+          <h3 class="sub-heading">Career Plan</h3>
+          <div class="career-list">
+            <div class="career-item">
+              <span class="career-badge">短期</span>
+              <p>
+                実務未経験からのスタートだからこそ、まずはデザインとコーディングの基礎を徹底的に固め、現場で信頼される1人前のクリエイターになることが最優先の目標です。<br>現在の課題である「美しい余白の比率・文字組みのバランス」や「基本レイアウトからの応用・独自性」を磨くため、大小問わずグラフィックとWebサイト制作のアウトプットを日々重ねます。同時に、これまで培ったスキルも活かし、単なる作業にとどまらない「相手の本質的な課題を解決する制作」を実践していきたい。
+              </p>
+            </div>
+            <div class="career-item">
+              <span class="career-badge">中期</span>
+              <p>
+                確かな制作スキルを土台に、顧客視点の分析力と情報設計力を掛け合わせ、上流の企画・ディレクションやマーケティングまで一貫して考えられる人材へと成長します。<br>デザインとビジネスの両面から「成果につながる提案」を行い、クライアントやチームの期待を超える価値を創出できることが目標。
+              </p>
+            </div>
+            <div class="career-item">
+              <span class="career-badge">長期</span>
+              <p>
+                デザインとクリエイティブの力で、社会問題やSDGsをはじめとする国際的な課題解決の糸口を見出し、世の中にポジティブな変化を生み出せる人材を目指します。<br>「課題解決のためのものづくり」を自ら担い、人の心を動かし、人や社会の役に立っている実感を得ながら貢献し続けたいと考えています。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Webサイト版誘導QRコードボックス -->
+        <aside class="qr-guide-box" aria-label="Webサイト版ポートフォリオのご案内">
+          <div class="qr-code-frame">
+            <img src="img/adobe-express-qr-code.svg" alt="Webサイト版ポートフォリオへアクセスするQRコード" />
+          </div>
+          <div class="qr-guide-text">
+            <span class="qr-guide-kicker">ONLINE PORTFOLIO ↗</span>
+            <p class="qr-guide-title">▼Webサイト版ポートフォリオはこちら</p>
+            <a class="qr-guide-url" href="https://5na-an5.github.io/my_portfolio/" target="_blank"
+              rel="noopener noreferrer">
+              https://5na-an5.github.io/my_portfolio/
+            </a>
+            <p class="qr-guide-desc">
+              QRコードの読み取り、または下記URLより実際のWebサイト版（アニメーション演出・各制作物の実サイトリンク・要件定義書PDF等）をご覧いただけます。
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span>01 / ABOUT ME</span>
+      <span>&copy; 2026 Nao's Portfolio</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: ADVANTAGE & SKILLS / TOOLS
+       ========================================================= -->
+  <section class="pdf-page">
+    <div class="page-header">
+      <div class="page-header-title">
+        <h2>Advantage &amp; Skills</h2>
+        <span>私の強み・使用可能及び使用経験のあるスキル＆ツール</span>
+      </div>
+      <div class="page-header-meta">NAO SUZUKI PORTFOLIO</div>
+    </div>
+
+    <div class="adv-grid">
+      <article class="adv-card" data-number="01">
+        <h3>顧客理解と分析力</h3>
+        <p>
+          『言葉の奥にある「本当のニーズ」を汲み取る力』<br>単にご要望を聞くだけでなく、その背景にある課題やユーザーの感情まで丁寧に分析します。「なぜそれが必要なのか」を深掘りし、数値やデータをもとに本質的な解決策を導き出します。
+        </p>
+      </article>
+      <article class="adv-card" data-number="02">
+        <h3>情報設計力</h3>
+        <p>
+          『想いや課題を整理し、伝わる形に再構築する力』<br>複雑な情報や伝わりにくい要素を整理整頓し、使う人が迷わない視線誘導・画面構成へ落とし込みます。前職では社内ナレッジ記事の作成やメンバーインタビューの企画・編集も担い、情報を構造化して届ける力を培いました。
+        </p>
+      </article>
+      <article class="adv-card" data-number="03">
+        <h3>ホスピタリティ精神</h3>
+        <p>
+          『細やかな気配りで、人と制作に寄り添う姿勢』<br>学生時代のアルバイトやボランティアから一貫して、『相手の不安を解消し、期待を超えるサポートをすること』を大切にしています。周囲から助かっていると言ってもらえることが、私の最大の原動力です。
+        </p>
+      </article>
+    </div>
+
+    <div class="skills-grid-pdf" id="skillsPdfContainer"></div>
+
+    <div class="page-footer">
+      <span>02 / ADVANTAGE &amp; SKILLS</span>
+      <span>&copy; 2026 Nao's Portfolio</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAGE 4〜9: SELECTED WORKS（JSで1作品＝1ページ自動生成）
+       ========================================================= -->
+  <div id="worksPagesContainer"></div>
+
+  <!-- =========================================================
+       PAGE 10: WORKS GALLERY（全15作品一覧）
+       ========================================================= -->
+  <section class="pdf-page">
+    <div class="page-header">
+      <div class="page-header-title">
+        <h2>Works Gallery</h2>
+        <span>その他作品一覧（バナー・サイト・アプリ 全15作品）</span>
+      </div>
+      <div class="page-header-meta">NAO SUZUKI PORTFOLIO</div>
+    </div>
+
+    <div class="gallery-pdf-grid" id="galleryPdfContainer"></div>
+
+    <div class="page-footer">
+      <span>04 / WORKS GALLERY (15 ITEMS)</span>
+      <span>&copy; 2026 Nao's Portfolio</span>
+    </div>
+  </section>
+
+  <script>
+    /* ========================================
+       スキルデータ（index.html より自動抽出）
+       ======================================== */
+    const skillsData = [
+      { category: "Web開発", name: "HTML", icon: "img/icon_html.svg", level: "セマンティックなマークアップとアクセシビリティ（aria属性やキーボード操作）を意識し、保守性の高い構造を実装できます。" },
+      { category: "Web開発", name: "CSS(Sass)", icon: "img/icon_sass.svg", level: "CSS変数による設計やGrid・Flexbox・レスポンシブ対応を用い、再利用性と余白設計に優れたスタイルを構築できます。" },
+      { category: "Web開発", name: "Javascript", icon: "img/icon_js.svg", level: "DOM操作・非同期風フィルタリング・localStorage状態管理・モーダル制御など、UI/UXを高める対話機能をVanilla JSで実装できます。" },
+      { category: "Web開発", name: "jQuery", icon: "img/icon_jquery.svg", level: "既存サイトにおけるアニメーション実装やフォーム制御・UIパーツのカスタマイズに対応できます。" },
+      { category: "Web開発", name: "PHP", icon: "img/icon_php.svg", level: "フォームバリデーションやエスケープ処理の基礎知識を持ち、セキュリティリスクを考慮した安全な設計判断ができます。" },
+      { category: "Web開発", name: "WordPress", icon: "img/icon_wordpress.svg", level: "オリジナルテーマ構築やカスタム投稿（CPT）・カスタムフィールド（ACF）を用いた運用しやすいCMS設計の基礎知識があります。" },
+      { category: "Web開発", name: "Git/Github", icon: "img/icon_github.svg", level: "ブランチ運用・コミット履歴の管理を基本とし、ソースコードのバージョン管理や成果物の公開ができます。" },
+      { category: "Web開発", name: "Figma", icon: "img/icon_figma.svg", level: "ワイヤーフレームとデザインカンプの作成、レスポンシブ画面の設計、AI機能を活用した方向性検証ができます。" },
+      { category: "AI Tools", name: "Gemini", icon: "img/icon_gemini.svg", level: "要件定義の壁打ち、情報構造の整理、初期モックアップ生成による完成イメージの可視化に活用しています。" },
+      { category: "AI Tools", name: "Chat GPT", icon: "img/icon_chatgpt.svg", level: "ターゲット分析の深掘り、コピーライティングの推敲、コードレビュー観点の整理に活用しています。" },
+      { category: "AI Tools", name: "Github Copilot", icon: "img/icon_copilot.svg", level: "仕様書をもとにしたコーディング補助やリファクタリングに活用し、品質レビューと組み合わせて開発効率を高めています。" },
+      { category: "AI Tools", name: "Adobe Firefly", icon: "img/icon_firefly.svg", level: "コンセプトに沿ったビジュアル探索や商品・背景素材の生成に活用し、Photoshopでのレタッチと組み合わせています。" },
+      { category: "Graphic", name: "Photoshop", icon: "img/icon_ps.svg", level: "写真の色調補正・切り抜き合成・非破壊のレイヤーグループ管理を行い、SNSバナーやモックアップを制作できます。" },
+      { category: "Graphic", name: "Illustrator", icon: "img/icon_ai.svg", level: "ロゴ・アイコン・インフォグラフィック制作や、手書き筆文字のベクター化・SVGアニメーション用パス分割ができます。" },
+      { category: "Business", name: "Microsoft office", icon: "img/icon_mos.svg", level: "Word / Excel / PowerPointのマイクロソフトオフィス認定資格365&2019を保有。要件定義書・データ集計・提案資料作成などビジネス実務に即応できます。" },
+      { category: "Business", name: "slack", icon: "img/icon_slack.svg", level: "チャンネル運用やメンション・共有ルールを意識した円滑なチームコミュニケーションができます。" },
+      { category: "Business", name: "Notion", icon: "img/icon_notion.svg", level: "要件定義・議事録・タスク管理・ナレッジベースを構造化して整理・共有できます。" },
+      { category: "Business", name: "Codepen", icon: "img/icon_codepen.svg", level: "HTML/CSS/JavaScriptのUIパーツやアニメーションの試作・動作検証・コレクション公開ができます。" }
+    ];
+
+    /* ========================================
+       主要作品データ（script.js と完全同一）
+       ======================================== */
+    const worksData = [
+      {
+        title: "MY PORTFOLIO｜側",
+        image: "img/portfolio.webp",
+        subImages: [
+          { src: "img/portfolio_figma_comp_card.webp", caption: "Figma AIデザインカンプと作成過程・指示設計まとめ" },
+          { src: "img/portfolio_hero_art_card.webp", caption: "手書き書道「想」Illustratorレイヤー構造とSVG実装" }
+        ],
+        role: "Planning / UI Design / Graphic / Coding",
+        period: "5 days",
+        tools: "Figma / GitHub Copilot / Gemini / Illustrator / HTML / CSS / JavaScript",
+        url: "https://5na-an5.github.io/my_portfolio/",
+        target: [
+          "見る人に制作者の経歴・強み・制作姿勢を短時間で把握してもらうこと",
+          "AI（バイブコーディング）を活用しつつもテンプレート感を排し、『私自身のアイデンティティ』と『読む人にとっての可読性・保守性』を両立すること"
+        ],
+        design: [
+          "【アイデンティティを軸にした和モダン世界観】中高で習得した毛筆（指導可能な段位）や約4年間の振袖スタイリスト経験、日本文化・ダークトーンへの愛着から『ダークネイビー×ゴールド×和紙』の和モダンコンセプトを設計。色数を絞り和紙テクスチャを透過させることで、ファーストビューの書道『想』（Illustratorでベクター化・パス分割し筆順通り描画するSVGアニメーション）が最も映える画面を構成",
+          "【情報設計とカンプ作成】他の訓練校卒業生や公開ポートフォリオを研究し、情報過多で可読性が落ちないよう全体を4セクションに整理・詳細はモーダルで展開する構造を採用。セクション内の配置まで自ら定義した上でFigma AIに落とし込みデザインの叩き台を作成",
+          "【AI指示設計と反復ブラッシュアップ】Geminiと壁打ちして要件や設計ルールを言語化した『指示書（.md）』を作成し、Figmaカンプと合わせてGitHub Copilotへ投入。実装後もレスポンシブ・SP余白調整や不要コード削減の指示書を繰り返し作成して精度を高め、細部は自らの手で直接修正"
+        ],
+        learning: [
+          "【上流設計の重要性とAI活用の順序】AIを使うことで短期間でも緻密な表現が可能になる一方、自分の中で世界観・構成・要件定義の土台を固めてから指示を出さなければ意図通りにならずクレジットも浪費してしまうため、『設計→言語化（指示書）→生成』の順序立てが不可欠であると実感",
+          "【保守性を見据えたコード精査力】AIは見た目を素早く形にする反面、不要なラッパー要素や過剰なクラス名を生成しがちで後の手直しが困難になるため、生成コードを随時チェックして冗長な記述を削ぎ落とし、修正しやすい構造へブラッシュアップし続ける重要性を習得"
+        ]
+      },
+      {
+        title: "エシカルブランド架空ECサイト『Lienature』",
+        image: "img/lienature.webp",
+        subImages: [
+          { src: "img/lienature_mu_card.webp", caption: "企画のきっかけとGemini生成初期モックアップ設計（トーン＆マナー・構成）" }
+        ],
+        role: "Planning / Branding / UI Design / Coding",
+        period: "3 weeks",
+        tools: "Figma / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
+        url: "https://5na-an5.github.io/my_portfolio/lienature/",
+        target: [
+          "大学時代のサステナブル研究を着想源に、20代後半〜40代のウェルネス関心層（「自己犠牲のないサステナビリティ」に共感する層）へ向けたライフスタイルブランドを企画",
+          "ECサイトの本質である「購買意欲を損なわない導線と可読性」を最優先し、理念への共感から商品比較・購入完了まで迷わず進める体験の実現"
+        ],
+        design: [
+          "自然由来の柔らかい配色（ベージュ・ブラウン・グリーン）やブランド世界観を自ら設計した上でGeminiと壁打ちしてモックアップを作成し、見本カンプとしてゼロから実装",
+          "職業訓練校の半年間で学んだ技術（レスポンシブ、fixedヘッダー、Grid / Flexbox / subgrid、アコーディオン、CSSによるカテゴリ絞り込み、スニペット活用の購入・問い合わせ完了画面）を総動員",
+          "不明点だったカートドロワーは調べつつlocalStorageで全ページ同期を実装し、複雑化したJSの重複・競合はAIレビューを活用して整理・改善しながらXSS対策（textContent制御）も徹底"
+        ],
+        learning: [
+          "頭の中のイメージを形にする難しさと向き合い、購入画面の左右配置やヘッダー・カード配色をユーザー視点で何度も作り直してUIの精度を高める粘り強さ",
+          "コードのミスや命令の衝突を乗り越え、AIによるコードレビューを適切に取り入れながら不要な記述を削ぎ落とし、保守性・安全性の高い設計へ整える力",
+          "ゼロからのEC構築を通して痛感した「設計スピードと緻密さの重要性」を糧に、今後は多様なECサイトのレイアウト・配色・購買動線を分析しデザイン知識をさらに深めていく課題意識"
+        ]
+      },
+      {
+        title: "clog | ファッションアーカイブアプリ",
+        image: "img/clog.webp",
+        role: "Planning / Concept / UI Design / Frontend & Backend / Server Deploy",
+        period: "4 days",
+        tools: "PHP / MariaDB / Tailwind CSS / JavaScript / XREA / WinSCP / Gemini・GitHub Copilot",
+        url: "https://x5nn5x.shop/recipe/index.php",
+        target: [
+          "「毎日のコーディネートやお気に入りアイテムを写真と配色で手軽に記録・振り返りできるアプリが欲しい」という自身の原体験から企画した個人向けファッションアーカイブWebアプリ",
+          "デザイン実装にはバイブコーディング（AI活用）を取り入れつつ、企画・ネーミング・世界観・機能要件・画面構成のすべてを自ら設計し、レンタルサーバー（XREA）へ実際に公開・運用検証すること"
+        ],
+        design: [
+          "【コンセプト・独自世界観の設計】Pinterestや海外ファッション誌のような余白とタイポグラフィ（Playfair Display × DM Sans）を軸に、服（Cloth）の記録（Log）を意味するアプリ名『clog』を考案",
+          "【4種の気分別カラーテーマ】可愛い系2種（Chocolat / Sage）と綺麗め・モード系2種（Noir / Bordeaux）を自ら配色設計し、CSSカスタムプロパティで瞬時に着せ替えられるUIを実装",
+          "【PC・SP両対応の快適UX】PCでの一覧性に加え、SP表示時はヘッダーのアイコン化・アコーディオン検索・2列グリッドを採用し、外出先でも片手で直感的に登録・検索できるレスポンシブ設計を構築",
+          "【実用機能の作り込み】全身コーデとアイテム単体の記録、15系統・季節・ブランドサジェスト検索、日本語色名入力や未指定にも対応したカラーパレットなど、日常使いに寄り添う機能を盛り込み"
+        ],
+        learning: [
+          "【AIを乗りこなす上流設計力】バイブコーディングに丸投げするのではなく、機能・配色・PC/SPレイアウトの要件を自ら言語化し、指示書（.md）をもとにGitHub Copilotへ的確に指示を出すことで、意図通りのUIを4日間で形にするディレクション力を習得",
+          "【サーバー公開とセキュリティ意識】既存のPHP＋MariaDBベースを応用し、XREAのサーバー契約・DB構築・WinSCPを用いた本番デプロイまで一貫経験。不正アクセスや情報漏洩リスクを考慮し、.envによる認証分離と期間限定公開など実運用を見据えたセキュリティ管理を徹底"
+        ]
+      },
+      {
+        title: "clog｜アプリリリース告知SNSバナー＆ブランドロゴ",
+        image: "img/clog_banner.webp",
+        subImages: [
+          { src: "img/clog_graphic.webp", caption: "ハンガーモチーフのロゴ＆ファビコンデザイン（Illustrator）" },
+          { src: "img/clog_layer.webp", caption: "グループ階層・クリッピングマスク活用レイヤー管理" }
+        ],
+        role: "Branding / Graphic Design",
+        period: "2 hours",
+        tools: "Illustrator / Photoshop / Figma",
+        target: [
+          "自作Webアプリ『clog』の正式リリースに向けたSNS告知バナー（Instagram / X 向け正方形フォーマット）およびブランドロゴ・ファビコン",
+          "グラフィック未経験から基礎を学ぶ中で、外部の既存素材に頼らず一からビジュアルを構築し、アプリの世界観と機能性をターゲットへ直感的に伝えること"
+        ],
+        design: [
+          "【基本レイアウトパターンの応用】「左に視線誘導コピー・右にUIビジュアル」の王道2分割構図をベースに、左要素は左揃えラインに統一して余白の強弱で情報の優先度を整理",
+          "【初めてのロゴ＆ファビコン作図】アプリ名『clog（Cloth＋Log）』に掛け、セリフ体の「l」の先端をペンツールでハンガーのフック曲線へアレンジ。可読性とブランドらしい洗練さを両立したオリジナルロゴ（SVG）とファビコンをIllustratorで一から作成",
+          "【素材ゼロからのUIモックアップ合成】フリー素材を使わず、自作アプリの実際のUI画面をシェイプ枠へクリッピングマスクで合成。さらに4種のテーマカラーを表す丸ドットを添えて世界観を一貫表現",
+          "【保守性を意識したデータ整理】Photoshop上で役割ごとにフォルダを階層化し、後から文言や画面を差し替えやすい構造に整理"
+        ],
+        learning: [
+          "【基礎構造の重要性と手を動かす実践力】基本図形とパス造形（Illustrator）やシェイプ＋クリッピングマスク（Photoshop）を組み合わせ、素材がない状態からでも構造を組み立てて形にするグラフィック制作の基礎を習得",
+          "【余白と文字組みの難しさと今後の課題】頭の中で描いたイメージを「繊細な余白比率や文字組みのバランス」として再現する難しさを実感。今後は王道バナーレイアウトを見本として数多く制作・検証し、基礎スキルを着実にアップデートし続ける必要性を学びました"
+        ]
+      },
+      {
+        title: "Christmas Holiday Event｜SP特化イベントLP",
+        image: "img/christmas_event.webp",
+        subImages: [
+          { src: "img/christmas_assets.webp", caption: "自作アセット一覧（アイコン・コンパス・砂時計）" },
+          { src: "img/christmas_layers.webp", caption: "アセットごとのパーツ分割・レイヤー構造" }
+        ],
+        role: "Planning / UI Design / Graphic / Coding",
+        period: "1.5 weeks",
+        tools: "Figma / Illustrator / Photoshop / Gemini / Adobe Firefly / HTML / CSS / JavaScript / CodePen",
+        url: "https://5na-an5.github.io/my_portfolio/christmas_event/",
+        target: [
+          "Web業界のトレンド先取りを意識し、これから始まるシーズナルイベントを想定して企画・設計した架空イベントLP",
+          "外出先や移動中にスマートフォンで、開催概要・タイムテーブル・アクセスを片手で短時間に確認したい来場者",
+          "PC閲覧時にもモバイル特化レイアウトが間延びせず、イベントの特別感を保てる画面構成"
+        ],
+        design: [
+          "複数のクリスマスマーケットサイトから着想を得た世界観をベースに、深紅ボルドー×アンティークゴールド×羊皮紙ホワイトで非現実的なクリスマス空間を設計",
+          "SP特化ギャラリーサイト『SANKOU!』を参考に、SPの1カラム構成を崩さずPC閲覧時は左右余白にタイトル・開催概要とナビゲーションを固定配置",
+          "CodePenで見つけたコードをベースにGeminiと対話を重ねて理想のキラキラマウスストーカーへ改良し、再利用できるよう自身のCodePenにも公開・保存",
+          "幕開けカーテン演出・降雪パーティクル・ラジオボタン制御の軽量ギャラリー絞り込みを実装したほか、既製の絵文字による世界観の崩れを防ぐため、コンパス・砂時計・アップルタッチアイコンをすべて一から自作"
+        ],
+        learning: [
+          "限られた画面幅での情報優先度設計と、装飾・配色・アニメーション全体の統一感を破綻させないバランス調整（AIレビューを活用した客観的なブラッシュアップ）",
+          "既存コードの構造を読み解き、自分の表現したい動き（速度に応じた軌跡や発光）へカスタマイズして資産化する実装プロセス",
+          "既製アイコンや絵文字に頼らず、Illustrator・Photoshopで自作したグラフィックをWeb向けに最適化・レイヤー管理する一貫制作の重要性"
+        ]
+      },
+      {
+        title: "Lienature SNS用バナー",
+        image: "img/lienature_banner.webp",
+        subImages: [
+          { src: "img/lienature_banner_layer.webp", caption: "グループ整理・調整レイヤー（トーンカーブ）・マスクを活用したレイヤー構造" }
+        ],
+        role: "Graphic Design",
+        period: "1 day",
+        tools: "Photoshop / Adobe Firefly / Gemini",
+        reference: "※参考デザイン：バナーライブラリー「BOTANIST SANTAL」のレイアウト構成（2分割構図・右下円形バッジのジャンプ率）を参考に制作。",
+        target: [
+          "『Lienature』のブランドオープンに向けたSNS告知バナー",
+          "半年間の学習成果を出し切るため、SNSフィード上でターゲットの目を惹き、キャンペーン応募やブランドサイト遷移につなげること"
+        ],
+        design: [
+          "バナーライブラリーから選定した参考デザインの模写を通して構図や情報設計を学び、不明点はAIに操作手順を確認しながらLienatureの柔らかいアースカラーと世界観へ独自アレンジ",
+          "サイト構築用に生成した商品画像を切り出し、「ブランド名の明記」「パッケージ形状の維持」「左側のテキスト配置スペースの確保」を条件にGeminiでプロンプトを設計しAdobe Fireflyで背景統合・生成",
+          "AI生成素材特有の「陰影や遠近感の乏しさ（平面的な印象）」を補うため、Photoshopのトーンカーブや光表現で立体感を演出し、「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」をグループ分けした非破壊レイヤー構造で管理"
+        ],
+        learning: [
+          "知識が少ない中でも模写と実践を通して向き合った「美しい余白のバランス」や「応募期間バッジを目立たせる配色・視認性設計」の難しさと重要性",
+          "実写ではないAI生成素材にPhotoshopで奥行きや説得力を持たせる表現技術と、後から文言やサイズ修正がしやすいグループ化・調整レイヤー管理の実務的価値"
+        ]
+      }
+    ];
+
+    /* ========================================
+       その他ギャラリー作品データ（15件）
+       ======================================== */
+    const galleryData = [
+      { title: "SUMMER SALE", image: "img/summer_sale.webp", type: "School work", period: "1h", tools: "Photoshop / Illustrator", desc: "ボタニカル柄背景と白枠フレームで夏らしい開放感を演出し、ドロップシャドウ付き白文字と赤いバッジで高い視認性を確保。" },
+      { title: "BBQキャンペーン", image: "img/bbq.webp", type: "School work", period: "5h", tools: "Photoshop", desc: "食材写真の明度・彩度を調整してシズル感を高め、切り抜き・合成・レイヤースタイルを用いた視線誘導とジャンプ率を設計。" },
+      { title: "Bakery Festa", image: "img/bakery.webp", type: "School work", period: "4h", tools: "Photoshop / Illustrator", desc: "焼き立てパンの写真補正（Photoshop）とベクター装飾・見出しタイポグラフィ（Illustrator）を連携させて構成。" },
+      { title: "CHRISTMAS", image: "img/christmas.jpg", type: "School work", period: "8h", tools: "Illustrator", desc: "ベジェ曲線によるパス描画とグラデーション、繊細なセリフ体を組み合わせ、余白を活かしながら冬の高級感と温かみを表現。" },
+      { title: "LOWSON", image: "img/lowson.webp", type: "School work", period: "2h", tools: "Photoshop", desc: "既存ブランドのトーン＆マナーを踏襲しつつ、背景処理と光彩エフェクトのレタッチで商品の魅力と質感を向上。" },
+      { title: "本日、自由美。FUKUOKA", image: "img/fukuoka.webp", type: "School work", period: "5h", tools: "Photoshop / Illustrator", desc: "写真のトリミングと大胆な余白設計、縦組み・横組みを織り交ぜたエディトリアル発想のタイポグラフィで空気感を演出。" },
+      { title: "ANAで行く人気ツアー", image: "img/travel.jpg", type: "School work", period: "5h", tools: "Photoshop / Illustrator", desc: "ツアー名・価格・特典・日程など情報量の多い要素をグリッド線に沿ってグループ化し、迷わず比較できる階層構造へ整理。" },
+      { title: "MORE SALE", image: "img/more_sale.webp", type: "School work", period: "2h", tools: "Photoshop", desc: "グレージュ背景にレッドの袋文字を組み合わせ、斜め配置のタイポグラフィと大きな余白のみで洗練された印象を表現。" },
+      { title: "IKEBUKURO COFFEE FESTIVAL", image: "img/coffee.webp", type: "School work", period: "3 days", tools: "HTML / CSS / JS / WordPress", desc: "PC左固定ナビのスプリットレイアウト、横スクロールスナップ店舗紹介、:checked絞り込み実装およびWordPress化を検証。" },
+      { title: "Felica Donut&Salad", image: "img/donutsshop.webp", type: "School work", period: "30h", tools: "HTML / CSS / jQuery / Photoshop", desc: "bxSlider・AOS・Lightbox2に加え、Ajaxによる外部テキスト（news.txt）読み込みや非同期フォーム、タッチアイコンを実装。" },
+      { title: "家庭犬と職業犬", image: "img/dogs.webp", type: "School work", period: "1 week", tools: "HTML / CSS / JavaScript", desc: "解説量の多い長文コンテンツを見出しとセクション構造に整理し、比較しやすいカード構成と行間設計で可読性を向上。" },
+      { title: "ガチャアプリ", image: "img/gacha_sp.webp", type: "School work", period: "3 days", tools: "HTML / CSS / JS / Photoshop / AI", desc: "片手操作しやすいUIと回転〜結果判定のテンポ感を意識し、タイマー制御・条件分岐とAI生成＋Photoshop合成素材を実装。" },
+      { title: "サイコロアプリ", image: "img/saikoro_sp.webp", type: "School work", period: "3 days", tools: "JavaScript / HTML / CSS", desc: "Math.random()による乱数生成とイベント検知を用い、ワンクリックで直感的に操作・出目切替ができるシンプルUIを構築。" },
+      { title: "旅行の簡易しおり", image: "img/travel_sp.webp", type: "Original Work", period: "1h", tools: "HTML / CSS / Gemini", desc: "旅行テーマ『奥四万湖』に合わせた鮮やかなブルー配色で、1泊2日の行程と持ち物をスマホから片手で確認できるしおりサイト。" },
+      { title: "TouList_log.app", image: "img/toulist_log_app.webp", type: "Original Work", period: "3 days", tools: "HTML / CSS / JS / Gemini", desc: "日常の記録・リスト管理をテーマに設計・実装を進めているオリジナルWebアプリケーション。" }
+    ];
+
+    /* 1. Skills レンダリング */
+    const skillsContainer = document.getElementById("skillsPdfContainer");
+    skillsData.forEach((s) => {
+      const div = document.createElement("div");
+      div.className = "skill-item-pdf";
+      div.innerHTML = `
+        <div class="skill-item-head">
+          <span class="skill-item-name"><img src="${s.icon}" alt="">${s.name}</span>
+          <span class="skill-cat-tag">${s.category}</span>
+        </div>
+        <p class="skill-item-desc">${s.level}</p>
+      `;
+      skillsContainer.appendChild(div);
+    });
+
+    /* 2. Selected Works（1作品＝1ページ）レンダリング */
+    const worksContainer = document.getElementById("worksPagesContainer");
+    worksData.forEach((w, idx) => {
+      const numStr = String(idx + 1).padStart(2, "0");
+      const subHtml = Array.isArray(w.subImages) && w.subImages.length
+        ? `<div class="work-sub-row">${w.subImages.map(sub => `
+            <div class="work-sub-card">
+              <img src="${sub.src}" alt="${sub.caption}">
+              <p>${sub.caption}</p>
+            </div>`).join("")}</div>`
+        : "";
+
+      const urlRow = w.url ? `<dt>URL</dt><dd><a href="${w.url}" target="_blank">${w.url}</a></dd>` : "";
+      const refHtml = w.reference ? `<p class="work-ref-note">${w.reference}</p>` : "";
+
+      const sec = document.createElement("section");
+      sec.className = "pdf-page";
+      sec.innerHTML = `
+        <div class="page-header">
+          <div class="page-header-title">
+            <h2>Selected Works</h2>
+            <span>オリジナル制作作品詳細 (${numStr} / 06)</span>
+          </div>
+          <div class="page-header-meta">NAO SUZUKI PORTFOLIO</div>
+        </div>
+
+        <div class="work-page-grid">
+          <div class="work-left">
+            <div class="work-main-img">
+              <img src="${w.image}" alt="${w.title}">
+            </div>
+            ${subHtml}
+            <div class="work-specs-box">
+              <dl class="work-specs-dl">
+                <dt>担当領域</dt><dd>${w.role}</dd>
+                <dt>制作期間</dt><dd>${w.period}</dd>
+                <dt>使用ツール</dt><dd>${w.tools}</dd>
+                ${urlRow}
+              </dl>
+            </div>
+          </div>
+
+          <div class="work-right">
+            <div class="work-title-bar">
+              <span class="work-num">${numStr} / SELECTED WORK</span>
+              <h3>${w.title}</h3>
+            </div>
+
+            <div class="story-block">
+              <h4>ターゲット・課題</h4>
+              <ul>${w.target.map(t => `<li>${t}</li>`).join("")}</ul>
+            </div>
+
+            <div class="story-block">
+              <h4>デザインの意図・工夫</h4>
+              <ul>${w.design.map(d => `<li>${d}</li>`).join("")}</ul>
+            </div>
+
+            <div class="story-block">
+              <h4>制作を通して学んだこと</h4>
+              <ul>${w.learning.map(l => `<li>${l}</li>`).join("")}</ul>
+            </div>
+
+            ${refHtml}
+          </div>
+        </div>
+
+        <div class="page-footer">
+          <span>03 / SELECTED WORKS - ${numStr}</span>
+          <span>&copy; 2026 Nao's Portfolio</span>
+        </div>
+      `;
+      worksContainer.appendChild(sec);
+    });
+
+    /* 3. Gallery 15作品レンダリング */
+    const galleryContainer = document.getElementById("galleryPdfContainer");
+    galleryData.forEach((g) => {
+      const card = document.createElement("article");
+      card.className = "gal-pdf-card";
+      card.innerHTML = `
+        <div class="gal-pdf-thumb">
+          <img src="${g.image}" alt="${g.title}">
+        </div>
+        <h3 class="gal-pdf-title">${g.title}</h3>
+        <div class="gal-pdf-meta">${g.type} ｜ ${g.period} ｜ ${g.tools}</div>
+        <p class="gal-pdf-desc">${g.desc}</p>
+      `;
+      galleryContainer.appendChild(card);
+    });
+  </script>
+</body>
+
+</html>
