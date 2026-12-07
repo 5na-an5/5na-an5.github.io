@@ -287,6 +287,7 @@ section {
   line-height: 1.9;
   letter-spacing: 0.05em;
 }
+
 /* 
 .creator-name {
   display: inline-block;
@@ -337,6 +338,7 @@ section {
     opacity: 0.7;
     transform: scale(1.04) translateY(-6px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -359,15 +361,41 @@ section {
 }
 
 /* 前の画が終わる少し前に次の画を重ねて滑らかに繋ぐ */
-.brush-svg.is-ready .stroke-1 { animation: drawBrush 0.38s 0.20s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-2 { animation: drawBrush 0.48s 0.48s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-3 { animation: drawBrush 0.45s 0.85s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-4 { animation: drawBrush 0.30s 1.22s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-5 { animation: drawBrush 0.50s 1.44s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-6 { animation: drawBrush 0.58s 1.84s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-7 { animation: drawBrush 0.28s 2.32s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-8 { animation: drawBrush 0.55s 2.52s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
-.brush-svg.is-ready .stroke-9 { animation: drawBrush 0.40s 2.98s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
+.brush-svg.is-ready .stroke-1 {
+  animation: drawBrush 0.38s 0.20s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-2 {
+  animation: drawBrush 0.48s 0.48s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-3 {
+  animation: drawBrush 0.45s 0.85s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-4 {
+  animation: drawBrush 0.30s 1.22s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-5 {
+  animation: drawBrush 0.50s 1.44s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-6 {
+  animation: drawBrush 0.58s 1.84s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-7 {
+  animation: drawBrush 0.28s 2.32s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-8 {
+  animation: drawBrush 0.55s 2.52s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.brush-svg.is-ready .stroke-9 {
+  animation: drawBrush 0.40s 2.98s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
 
 @keyframes drawBrush {
   to {
@@ -395,7 +423,7 @@ section {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   opacity: 0;
   transform: scale(1.25);
- animation: sealStamp 0.35s 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: sealStamp 0.35s 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes sealStamp {
@@ -428,9 +456,18 @@ section {
 }
 
 @keyframes scrollLine {
-  0% { transform: scaleY(0); }
-  45% { transform: scaleY(1); }
-  100% { transform: scaleY(0); transform-origin: bottom; }
+  0% {
+    transform: scaleY(0);
+  }
+
+  45% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
 }
 
 /* ========================================
@@ -1208,7 +1245,7 @@ section {
   line-height: 1.85;
 }
 
-.modal-bullet-list li + li {
+.modal-bullet-list li+li {
   margin-top: 6px;
 }
 
@@ -1273,23 +1310,43 @@ section {
 
 .modal-story {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  padding: 28px 32px;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 32px 36px;
+}
+
+.modal-story article + article {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
 }
 
 .modal-story h4 {
-  margin: 0 0 10px;
-  color: var(--primary-color);
+  margin: 0 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--primary-color);
+  color: var(--secondary-color);
   font-family: var(--font-ja);
-  font-size: 0.92rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
 }
 
-.modal-story p {
+.modal-story p,
+.modal-story .modal-bullet-list {
+  max-width: 74ch;
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.78rem;
-  line-height: 1.9;
+  font-size: 0.88rem;
+  line-height: 2.0;
+}
+
+.modal-story .modal-bullet-list {
+  padding-left: 1.25em;
+}
+
+.modal-story .modal-bullet-list li + li {
+  margin-top: 10px;
 }
 
 .modal-comp {
@@ -1430,11 +1487,19 @@ section {
 
 .reveal.is-visible .advantage-card:nth-child(2),
 .reveal.is-visible .work-card:nth-child(2),
-.reveal.is-visible .gallery-item:nth-child(2) { transition-delay: 0.08s; }
+.reveal.is-visible .gallery-item:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
 .reveal.is-visible .advantage-card:nth-child(3),
 .reveal.is-visible .work-card:nth-child(3),
-.reveal.is-visible .gallery-item:nth-child(3) { transition-delay: 0.16s; }
-.reveal.is-visible .gallery-item:nth-child(4) { transition-delay: 0.24s; }
+.reveal.is-visible .gallery-item:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.reveal.is-visible .gallery-item:nth-child(4) {
+  transition-delay: 0.24s;
+}
 
 /* ========================================
    レスポンシブ
@@ -1547,7 +1612,7 @@ section {
     height: 260px;
   }
 
-.brush-svg {
+  .brush-svg {
     width: min(56%, 210px);
   }
 
@@ -1656,11 +1721,25 @@ section {
     padding: 24px 18px;
   }
 
-  .modal-story {
-    grid-template-columns: 1fr;
+ .modal-story {
+    gap: 20px;
     padding: 24px 18px;
   }
 
+  .modal-story article + article {
+    padding-top: 20px;
+  }
+
+  .modal-story h4 {
+    font-size: 0.96rem;
+  }
+
+  .modal-story p,
+  .modal-story .modal-bullet-list {
+    font-size: 0.82rem;
+    line-height: 1.9;
+  }
+  
   .modal-comp {
     padding: 0 18px 24px;
   }
@@ -1675,7 +1754,7 @@ section {
     grid-row: 2;
   }
 
- .site-footer {
+  .site-footer {
     min-height: auto;
     padding: 32px 0 36px;
     grid-template-columns: 1fr auto;
@@ -2216,7 +2295,7 @@ section {
     color: #e2e8f0 !important;
   }
 
-  .print-story-col li + li {
+  .print-story-col li+li {
     margin-top: 3pt;
   }
 
