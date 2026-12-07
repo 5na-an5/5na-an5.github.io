@@ -155,41 +155,41 @@ const worksData = [
       "パーツ単位のレイヤー整理と、端末ごとの背景固定挙動の検証"
     ]
   },
-  {
-    title: "Lienature SNS用バナー",
-    image: "img/lienature_banner.webp",
-    compLabel: "Photoshop レイヤー構造詳細",
-    subImages: [
-      {
-        src: "img/lienature_banner_layer.webp",
-        caption: "グループ整理・調整レイヤー（トーンカーブ）・マスクを活用したレイヤー構造"
-      }
-    ],
-    role: "Graphic Design",
-    period: "1 day",
-    tools: "Photoshop / Adobe Firefly",
-    url: "img/lienature_banner.webp",
-    linkType: "banner",
-    target: [
-      "『Lienature』のブランドオープンに向けたSNS告知バナー",
-      "SNSフィード上でターゲットの目を惹き、キャンペーン応募やブランドサイト遷移につなげること"
-    ],
-    design: [
-      "参考デザインの2分割構図やバッジのジャンプ率を分析し、Lienatureの世界観へ再構築",
-      "Adobe Fireflyで生成した素材に自然光表現とトーンカーブ補正を加え、視線誘導を設計",
-      "「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」をグループ分けし、非破壊で修正しやすいレイヤー構造に整理"
-    ],
-    reference: {
-      before: "参考デザイン：バナーライブラリー「",
-      linkText: "BOTANIST SANTAL",
-      url: "https://design-library.jp/26850",
-      after: "」のレイアウト構成（上部ビジュアルと下部キャンペーン帯の2分割構図・右下円形バッジのジャンプ率）を参考に制作しました。"
-    },
-    learning: [
-      "参考デザインから余白比率・明度差・情報優先度を分解して取り入れる分析力",
-      "後から文言やサイズ変更がしやすいグループ化・調整レイヤー管理の重要性"
-    ]
-  }
+ {
+  title: "Lienature SNS用バナー",
+  image: "img/lienature_banner.webp",
+  compLabel: "Photoshop レイヤー構造詳細",
+  subImages: [
+    {
+      src: "img/lienature_banner_layer.webp",
+      caption: "グループ整理・調整レイヤー（トーンカーブ）・マスクを活用したレイヤー構造"
+    }
+  ],
+  role: "Graphic Design",
+  period: "1 day",
+  tools: "Photoshop / Adobe Firefly / Gemini",
+  url: "img/lienature_banner.webp",
+  linkType: "banner",
+  target: [
+    "『Lienature』のブランドオープンに向けたSNS告知バナー",
+    "半年間の学習成果を出し切るため、SNSフィード上でターゲットの目を惹き、キャンペーン応募やブランドサイト遷移につなげること"
+  ],
+  design: [
+    "バナーライブラリーから選定した参考デザインの模写を通して構図や情報設計を学び、不明点はAIに操作手順を確認しながらLienatureの柔らかいアースカラーと世界観へ独自アレンジ",
+    "サイト構築用に生成した商品画像を切り出し、「ブランド名の明記」「パッケージ形状の維持」「左側のテキスト配置スペースの確保」を条件にGeminiでプロンプトを設計しAdobe Fireflyで背景統合・生成",
+    "AI生成素材特有の「陰影や遠近感の乏しさ（平面的な印象）」を補うため、Photoshopのトーンカーブや光表現で立体感を演出し、「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」をグループ分けした非破壊レイヤー構造で管理"
+  ],
+  reference: {
+    before: "参考デザイン：バナーライブラリー「",
+    linkText: "BOTANIST SANTAL",
+    url: "https://design-library.jp/26850",
+    after: "」のレイアウト構成（上部ビジュアルと下部キャンペーン帯の2分割構図・右下円形バッジのジャンプ率）を参考に制作しました。"
+  },
+  learning: [
+    "知識が少ない中でも模写と実践を通して向き合った「美しい余白のバランス」や「応募期間バッジを目立たせる配色・視認性設計」の難しさと重要性",
+    "実写ではないAI生成素材にPhotoshopで奥行きや説得力を持たせる表現技術と、後から文言やサイズ修正がしやすいグループ化・調整レイヤー管理の実務的価値"
+  ]
+}
 ];
 
 /* ========================================
