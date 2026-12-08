@@ -21,13 +21,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 2. 多言語切替
     //#lang-jaのURLを日本語ページに変更
-    document.getElementById('lang-ja').href = '日本語ページのURL';
+    document.getElementById('lang-ja').href = 'https://5na-an5.github.io/my_portfolio/travel_vlog/';
 
     // #lang-enのURLを英語ページに変更
-    document.getElementById('lang-en').href = '英語ページのURL';
+    document.getElementById('lang-en').href = 'https://translate.google.com/translate?sl=ja&tl=en-GB&u=https://5na-an5.github.io/my_portfolio/travel_vlog/';
 
-    // #lang-zhのURLを中国語ページに変更
-    document.getElementById('lang-zh').href = '中国語ページのURL';
+    // #lang-zhのURLをスペイン語ページに変更
+    document.getElementById('lang-es').href = 'https://translate.google.com/translate?sl=ja&tl=es-MX&u=https://5na-an5.github.io/my_portfolio/travel_vlog/';
 
     // 3. GSAP アニメーション
     if (typeof gsap !== "undefined") {
