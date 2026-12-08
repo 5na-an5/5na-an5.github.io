@@ -1,6 +1,6 @@
 
 const worksData = [
-  {
+ {
     title: "MY PORTFOLIO｜側",
     image: "img/portfolio.webp",
     compLabel: "AI設計カンプ・自作グラフィック詳細(Figmaで作成）",
@@ -18,50 +18,49 @@ const worksData = [
     period: "5 days",
     tools: "Figma / GitHub Copilot / Gemini / Illustrator / HTML / CSS / JavaScript",
     target: [
-      "見る人に制作者の経歴・強み・制作姿勢を短時間で把握してもらう事",
-      "AI生成サイト特有のテンプレート感をなくし、「私自身の個性」と「実務レベルの保守性・安全性」を両立すること"
+      "見る人に制作者の経歴・強み・制作姿勢を短時間で把握してもらうこと",
+      "AI（バイブコーディング）を活用しつつもテンプレート感を排し、『私自身のアイデンティティ』と『読む人にとっての可読性・保守性』を両立すること"
     ],
     design: [
-      "Figma AIで「ネイビー×ゴールド×和紙」の世界観を探るカンプを作成し、余白・構造・設計ルールを整理した上でGitHub Copilotと連携して構築",
-      "ファーストビューの書道「想」は手書き文字をIllustratorでベクター化・パス分割し、筆順通りに描画されるSVGアニメーションとして実装",
-      "AIによるスピード感と、手仕事・設計ルールによる一貫性を両立"
+      "【アイデンティティを軸にした和モダン世界観】中高で習得した毛筆（指導可能な段位）や約4年間の振袖スタイリスト経験、日本文化・ダークトーンへの愛着から『ダークネイビー×ゴールド×和紙』の和モダンコンセプトを設計。色数を絞り和紙テクスチャを透過させることで、ファーストビューの書道『想』（Illustratorでベクター化・パス分割し筆順通り描画するSVGアニメーション）が最も映える画面を構成",
+      "【情報設計とカンプ作成】他の訓練校卒業生や公開ポートフォリオを研究し、情報過多で可読性が落ちないよう全体を4セクションに整理・詳細はモーダルで展開する構造を採用。セクション内の配置（Aboutでの左右分割と同一section内での経歴・強み展開など）まで自ら定義した上でFigma AIに落とし込み、デザインの叩き台（カンプ）を作成",
+      "【AI指示設計と反復ブラッシュアップ】Geminiと壁打ちして要件や設計ルールを言語化した『指示書（.md）』を作成し、Figmaカンプと合わせてGitHub Copilotへ投入。実装後もレスポンシブ・SP余白調整や不要コード削減の指示書を繰り返し作成して精度を高め、細部は自らの手で直接修正"
     ],
     learning: [
-      "AIに任せきりにせず、要件やデザイン意図を言語化して指示するディレクション力の重要性",
-      "生成コードのアクセシビリティ・保守性・安全性を自らレビューする習慣",
-      "アナログ書道を軽量なSVGアニメーションへ落とし込む制作ワークフロー"
+      "【上流設計の重要性とAI活用の順序】AIを使うことで短期間でも緻密な表現が可能になる一方、自分の中で世界観・構成・要件定義の土台を固めてから指示を出さなければ意図通りにならずクレジットも浪費してしまうため、『設計→言語化（指示書）→生成』の順序立てが不可欠であると実感",
+      "【保守性を見据えたコード精査力】AIは見た目を素早く形にする反面、不要なラッパー要素や過剰なクラス名を生成しがちで後の手直しが困難になるため、生成コードを随時チェックして冗長な記述を削ぎ落とし、修正しやすい構造へブラッシュアップし続ける重要性を習得"
     ]
   },
-  {
-    title: "エシカルブランド架空ECサイト『Lienature』",
-    image: "img/lienature.webp",
-    compLabel: "Gemini生成モックアップ・グラフィック詳細(Figmaで作成）",
-    subImages: [
-      {
-        src: "img/lienature_mu_card.webp",
-        caption: "企画のきっかけとGeminiで生成した初期モックアップ設計（トーン＆マナー・セクション構成の叩き台）"
-      }
-    ],
-    role: "Planning / Branding / UI Design / Coding",
-    period: "3 weeks",
-    tools: " Figma / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
-    url: "../lienature",
-    specUrl: "docs/lienature_spec.pdf",
-    target: [
-      "20代後半〜40代のウェルネス関心層（「自己犠牲のないサステナビリティ」に共感する層）",
-      "理念への共感だけでなく、商品スペック・サイズ別価格・ストーリーを比較しながら迷わず購入導線へ進めるEC体験の実現"
-    ],
-    design: [
-      "Geminiで初期モックアップを生成し、トーン＆マナーとセクション構成を早期に可視化",
-      "セマンティックHTMLとCSS Grid / subgridによる余白設計、Vanilla JSとlocalStorageを用いたカート状態同期・サイズ別価格連動・カテゴリ絞り込みを実装",
-      "バックエンド脆弱性を排したフロントエンド完結型構成とXSS対策（textContent制御）を採用"
-    ],
-    learning: [
-      "AIモックアップで方向性を素早く共有しつつ、UI挙動や状態管理を自分の手で組み上げるバランス",
-      "要件定義から画面設計・フロントエンド実装まで一貫して組み立てる力",
-      "公開ポートフォリオにおける安全性・保守性を意識した設計判断"
-    ]
-  }, 
+ {
+  title: "エシカルブランド架空ECサイト『Lienature』",
+  image: "img/lienature.webp",
+  compLabel: "Gemini生成モックアップ・グラフィック詳細（Figmaで作成）",
+  subImages: [
+    {
+      src: "img/lienature_mu_card.webp",
+      caption: "企画のきっかけとGeminiで生成した初期モックアップ設計（トーン＆マナー・セクション構成の叩き台）"
+    }
+  ],
+  role: "Planning / Branding / UI Design / Coding",
+  period: "3 weeks",
+  tools: "Figma / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
+  url: "../lienature",
+  specUrl: "docs/lienature_spec.pdf",
+  target: [
+    "大学時代のサステナブル研究を着想源に、20代後半〜40代のウェルネス関心層（「自己犠牲のないサステナビリティ」に共感する層）へ向けたライフスタイルブランドを企画",
+    "ECサイトの本質である「購買意欲を損なわない導線と可読性」を最優先し、理念への共感から商品比較・購入完了まで迷わず進める体験の実現"
+  ],
+  design: [
+    "自然由来の柔らかい配色（ベージュ・ブラウン・グリーン）やブランド世界観を自ら設計した上でGeminiと壁打ちしてモックアップを作成し、見本カンプとしてゼロから実装",
+    "職業訓練校の半年間で学んだ技術（レスポンシブ、fixedヘッダー、Grid / Flexbox / subgrid、アコーディオン、CSSによるカテゴリ絞り込み、スニペット活用の購入・問い合わせ完了画面）を総動員",
+    "不明点だったカートドロワーは調べつつlocalStorageで全ページ同期を実装し、複雑化したJSの重複・競合はAIレビューを活用して整理・改善しながらXSS対策（textContent制御）も徹底"
+  ],
+  learning: [
+    "頭の中のイメージを形にする難しさと向き合い、購入画面の左右配置やヘッダー・カード配色をユーザー視点で何度も作り直してUIの精度を高める粘り強さ",
+    "コードのミスや命令の衝突を乗り越え、AIによるコードレビューを適切に取り入れながら不要な記述を削ぎ落とし、保守性・安全性の高い設計へ整える力",
+    "ゼロからのEC構築を通して痛感した「設計スピードと緻密さの重要性」を糧に、今後は多様なECサイトのレイアウト・配色・購買動線を分析しデザイン知識をさらに深めていく課題意識"
+  ]
+},
   {
     title: "clog | ファッションアーカイブアプリ",
     image: "img/clog.webp",
@@ -89,15 +88,15 @@ const worksData = [
 {
     title: "clog｜アプリリリース告知SNSバナー＆ブランドロゴ",
     image: "img/clog_banner.webp",
-    compLabel: "レイヤー構造・ロゴ＆ファビコン設計詳細",
+    compLabel: "レイヤー構造・ロゴ＆ファビコン設計詳細(Figmaで作成)",
     subImages: [
       {
         src: "img/clog_graphic.webp",
-        caption: "SNS告知バナーに使用したロゴ・clogアプリ専用のファビコン"
+        caption: "「Cloth × Log」を象徴するハンガーモチーフのロゴ＆ファビコンデザイン（Illustrator）"
       },
       {
         src: "img/clog_layer.webp",
-        caption: "SNS告知バナー・『clog logo』・『clog favicon』のレイヤー構造とデータ管理"
+        caption: "役割ごとのグループ階層・クリッピングマスクを活用したレイヤー構造＆データ管理（Photoshop / Illustrator）"
       }
     ],
     role: "Branding / Graphic Design",
@@ -120,7 +119,7 @@ const worksData = [
       "【余白と文字組みの難しさと今後の課題】頭の中で描いたイメージを「繊細な余白比率や文字組みのバランス」として再現する難しさを実感。今後は「Webデザインでよく見るバナーレイアウトのパターン」を見本として数多く制作・検証し、自身のアイデアと掛け合わせて基礎スキルを着実にアップデートし続ける必要性を学びました"
     ]
   },
-  {
+{
     title: "Christmas Holiday Event｜SP特化イベントLP",
     image: "img/christmas_event.webp",
     compLabel: "グラフィック詳細（Figmaで作成）",
@@ -136,61 +135,61 @@ const worksData = [
     ],
     role: "Planning / UI Design / Graphic / Coding",
     period: "1.5 weeks",
-    tools: "Figma / Illustrator / Photoshop / Gemini / Adobe Firefly / HTML / CSS / JavaScript",
+    tools: "Figma / Illustrator / Photoshop / Gemini / Adobe Firefly / HTML / CSS / JavaScript / CodePen",
     url: "../christmas_event",
     specUrl: "docs/christmas_spec.pdf",
     target: [
-      "外出先や移動中にスマートフォンで、開催概要・タイムテーブル・アクセスを短時間で確認したい来場者",
-      "PC閲覧時にもモバイル特化レイアウトが間延びせず、イベントの特別感を保てる画面構成",
-      "アップルタッチアイコンを作成し、スマートフォンのホーム画面に追加しても可愛い仕様"
+      "Web業界のトレンド先取りを意識し、これから始まるシーズナルイベントを想定して企画・設計した架空イベントLP",
+      "外出先や移動中にスマートフォンで、開催概要・タイムテーブル・アクセスを片手で短時間に確認したい来場者",
+      "PC閲覧時にもモバイル特化レイアウトが間延びせず、イベントの特別感を保てる画面構成"
     ],
     design: [
-      "深紅ボルドー×アンティークゴールド×羊皮紙ホワイトでクリスマス×非現実の世界観を表現",
-      "SP特化の1カラムを軸にしつつ、PCでは左右余白に開催概要とナビゲーションを固定配置",
-      "幕開けカーテン演出・Canvasパーティクル・ラジオボタン制御による軽量なギャラリー絞り込みをVanilla JS / CSSで実装",
-      "コンパス・砂時計のSVGアイコンやアップルタッチアイコンも世界観に合わせて自作"
+      "複数のクリスマスマーケットサイトから着想を得た世界観をベースに、深紅ボルドー×アンティークゴールド×羊皮紙ホワイトで非現実的なクリスマス空間を設計",
+      "SP特化ギャラリーサイト『SANKOU!』を参考に、SPの1カラム構成を崩さずPC閲覧時は左右余白にタイトル・開催概要とナビゲーションを固定配置",
+      "CodePenで見つけたコードをベースにGeminiと対話を重ねて理想のキラキラマウスストーカーへ改良し、再利用できるよう自身のCodePenにも公開・保存",
+      "幕開けカーテン演出・降雪パーティクル・ラジオボタン制御の軽量ギャラリー絞り込みを実装したほか、既製の絵文字（📍や⌛）による世界観の崩れを防ぐため、コンパス・砂時計・アップルタッチアイコンをすべて一から自作"
     ],
     learning: [
-      "モバイルファーストの限られた画面幅での情報優先度設計と、タイムライン・横スクロールUIの使い分け",
-      "Illustrator・Photoshopで作成したグラフィックをWeb向けに最適化するアウトライン・サイズ調整",
-      "パーツ単位のレイヤー整理と、端末ごとの背景固定挙動の検証"
+      "限られた画面幅での情報優先度設計と、装飾・配色・アニメーション全体の統一感を破綻させないバランス調整（AIレビューを活用した客観的なブラッシュアップ）",
+      "既存コードの構造を読み解き、自分の表現したい動き（速度に応じた軌跡や発光）へカスタマイズして資産化する実装プロセス",
+      "既製アイコンや絵文字に頼らず、Illustrator・Photoshopで自作したグラフィックをWeb向けに最適化・レイヤー管理する一貫制作の重要性"
     ]
   },
-  {
-    title: "Lienature SNS用バナー",
-    image: "img/lienature_banner.webp",
-    compLabel: "Photoshop レイヤー構造詳細",
-    subImages: [
-      {
-        src: "img/lienature_banner_layer.webp",
-        caption: "グループ整理・調整レイヤー（トーンカーブ）・マスクを活用したレイヤー構造"
-      }
-    ],
-    role: "Graphic Design",
-    period: "1 day",
-    tools: "Photoshop / Adobe Firefly",
-    url: "img/lienature_banner.webp",
-    linkType: "banner",
-    target: [
-      "『Lienature』のブランドオープンに向けたSNS告知バナー",
-      "SNSフィード上でターゲットの目を惹き、キャンペーン応募やブランドサイト遷移につなげること"
-    ],
-    design: [
-      "参考デザインの2分割構図やバッジのジャンプ率を分析し、Lienatureの世界観へ再構築",
-      "Adobe Fireflyで生成した素材に自然光表現とトーンカーブ補正を加え、視線誘導を設計",
-      "「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」をグループ分けし、非破壊で修正しやすいレイヤー構造に整理"
-    ],
-    reference: {
-      before: "参考デザイン：バナーライブラリー「",
-      linkText: "BOTANIST SANTAL",
-      url: "https://design-library.jp/26850",
-      after: "」のレイアウト構成（上部ビジュアルと下部キャンペーン帯の2分割構図・右下円形バッジのジャンプ率）を参考に制作しました。"
-    },
-    learning: [
-      "参考デザインから余白比率・明度差・情報優先度を分解して取り入れる分析力",
-      "後から文言やサイズ変更がしやすいグループ化・調整レイヤー管理の重要性"
-    ]
-  }
+ {
+  title: "Lienature SNS用バナー",
+  image: "img/lienature_banner.webp",
+  compLabel: "Photoshop レイヤー構造詳細",
+  subImages: [
+    {
+      src: "img/lienature_banner_layer.webp",
+      caption: "グループ整理・調整レイヤー（トーンカーブ）・マスクを活用したレイヤー構造"
+    }
+  ],
+  role: "Graphic Design",
+  period: "1 day",
+  tools: "Photoshop / Adobe Firefly / Gemini",
+  url: "img/lienature_banner.webp",
+  linkType: "banner",
+  target: [
+    "『Lienature』のブランドオープンに向けたSNS告知バナー",
+    "半年間の学習成果を出し切るため、SNSフィード上でターゲットの目を惹き、キャンペーン応募やブランドサイト遷移につなげること"
+  ],
+  design: [
+    "バナーライブラリーから選定した参考デザインの模写を通して構図や情報設計を学び、不明点はAIに操作手順を確認しながらLienatureの柔らかいアースカラーと世界観へ独自アレンジ",
+    "サイト構築用に生成した商品画像を切り出し、「ブランド名の明記」「パッケージ形状の維持」「左側のテキスト配置スペースの確保」を条件にGeminiでプロンプトを設計しAdobe Fireflyで背景統合・生成",
+    "AI生成素材特有の「陰影や遠近感の乏しさ（平面的な印象）」を補うため、Photoshopのトーンカーブや光表現で立体感を演出し、「バッジ」「キャンペーン情報」「キャッチコピー」「ロゴ」をグループ分けした非破壊レイヤー構造で管理"
+  ],
+  reference: {
+    before: "参考デザイン：バナーライブラリー「",
+    linkText: "BOTANIST SANTAL",
+    url: "https://design-library.jp/26850",
+    after: "」のレイアウト構成（上部ビジュアルと下部キャンペーン帯の2分割構図・右下円形バッジのジャンプ率）を参考に制作しました。"
+  },
+  learning: [
+    "知識が少ない中でも模写と実践を通して向き合った「美しい余白のバランス」や「応募期間バッジを目立たせる配色・視認性設計」の難しさと重要性",
+    "実写ではないAI生成素材にPhotoshopで奥行きや説得力を持たせる表現技術と、後から文言やサイズ修正がしやすいグループ化・調整レイヤー管理の実務的価値"
+  ]
+}
 ];
 
 /* ========================================
@@ -749,173 +748,4 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector(".to-top")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
-  /* PDF印刷時：WORKS（4作品）詳細横並び＆GALLERY（15作品）コンパクト一覧の自動生成 */
-  const printDetailsEl = document.querySelector("#printDetails");
-
-  const toPlainLines = (val) => {
-    if (!val) return [];
-    if (Array.isArray(val)) return val.filter(Boolean).map(String);
-    return String(val)
-      .split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
-  };
-
-  const buildPrintDetails = () => {
-    if (!printDetailsEl || typeof worksData === "undefined" || typeof galleryData === "undefined") return;
-
-    printDetailsEl.replaceChildren();
-
-    /* --- WORKS 4作品：詳細横並び（1作品＝横長1行で左に画像+基本情報、右にターゲット・工夫・学んだこと3列） --- */
-    const worksSec = document.createElement("div");
-    worksSec.className = "print-block print-works-detail";
-
-    const worksHeading = document.createElement("h2");
-    worksHeading.className = "print-section-title";
-    worksHeading.textContent = "WORKS DETAIL — 制作詳細（4作品）";
-    worksSec.appendChild(worksHeading);
-
-    worksData.forEach((item, idx) => {
-      const row = document.createElement("article");
-      row.className = "print-work-row";
-
-      // 左カラム：サムネイル＋基本メタ情報
-      const metaCol = document.createElement("div");
-      metaCol.className = "print-work-meta";
-
-      const img = document.createElement("img");
-      img.src = item.image;
-      img.alt = item.title;
-      img.className = "print-work-thumb";
-      metaCol.appendChild(img);
-
-      const num = document.createElement("div");
-      num.className = "print-work-num";
-      num.textContent = `0${idx + 1} / WORK`;
-      metaCol.appendChild(num);
-
-      const title = document.createElement("h3");
-      title.className = "print-work-title";
-      title.textContent = item.title;
-      metaCol.appendChild(title);
-
-      const specList = document.createElement("p");
-      specList.className = "print-work-specs";
-      specList.textContent = `${item.role || ""} ｜ ${item.period || ""} ｜ ${item.tools || ""}`;
-      metaCol.appendChild(specList);
-
-      row.appendChild(metaCol);
-
-      // 右3カラム横並び：ターゲット・工夫・学んだこと
-      const storyGrid = document.createElement("div");
-      storyGrid.className = "print-work-story-grid";
-
-      const cols = [
-        { label: "ターゲット・課題", lines: toPlainLines(item.target) },
-        { label: "デザインの意図・工夫", lines: toPlainLines(item.design) },
-        { label: "制作を通して学んだこと", lines: toPlainLines(item.learning) }
-      ];
-
-      cols.forEach((c) => {
-        const box = document.createElement("div");
-        box.className = "print-story-col";
-
-        const h4 = document.createElement("h4");
-        h4.textContent = c.label;
-        box.appendChild(h4);
-
-        if (c.lines.length) {
-          const ul = document.createElement("ul");
-          c.lines.forEach((line) => {
-            const li = document.createElement("li");
-            li.textContent = line;
-            ul.appendChild(li);
-          });
-          box.appendChild(ul);
-        } else {
-          const p = document.createElement("p");
-          p.className = "print-empty-note";
-          p.textContent = "—";
-          box.appendChild(p);
-        }
-
-        storyGrid.appendChild(box);
-      });
-
-      row.appendChild(storyGrid);
-      worksSec.appendChild(row);
-    });
-
-    printDetailsEl.appendChild(worksSec);
-
-    /* --- GALLERY 15作品：コンパクト一覧 --- */
-    const gallerySec = document.createElement("div");
-    gallerySec.className = "print-block print-gallery-compact";
-
-    const galleryHeading = document.createElement("h2");
-    galleryHeading.className = "print-section-title";
-    galleryHeading.textContent = "GALLERY COMPACT LIST — ギャラリー詳細一覧（15作品）";
-    gallerySec.appendChild(galleryHeading);
-
-    const listWrap = document.createElement("div");
-    listWrap.className = "print-gallery-list";
-
-    galleryData.forEach((g, idx) => {
-      const card = document.createElement("article");
-      card.className = "print-gallery-item";
-
-      const head = document.createElement("div");
-      head.className = "print-gallery-head";
-
-      const thumb = document.createElement("img");
-      thumb.src = g.image;
-      thumb.alt = g.title;
-      thumb.className = "print-gallery-thumb";
-      head.appendChild(thumb);
-
-      const headText = document.createElement("div");
-      headText.className = "print-gallery-head-text";
-
-      const gTitle = document.createElement("h3");
-      gTitle.textContent = `${String(idx + 1).padStart(2, "0")}. ${g.title}`;
-      headText.appendChild(gTitle);
-
-      const gMeta = document.createElement("div");
-      gMeta.className = "print-gallery-meta";
-      gMeta.textContent = `${g.role || ""} (${g.period || ""}) / ${g.tools || ""}`;
-      headText.appendChild(gMeta);
-
-      head.appendChild(headText);
-      card.appendChild(head);
-
-      const body = document.createElement("div");
-      body.className = "print-gallery-body";
-
-      const tLines = toPlainLines(g.target);
-      const dLines = toPlainLines(g.design);
-      const lLines = toPlainLines(g.learning);
-
-      const addLine = (label, arr) => {
-        if (!arr.length) return;
-        const p = document.createElement("p");
-        const strong = document.createElement("strong");
-        strong.textContent = `${label}：`;
-        p.append(strong, document.createTextNode(arr.join(" / ")));
-        body.appendChild(p);
-      };
-
-      addLine("ターゲット", tLines);
-      addLine("工夫", dLines);
-      addLine("学び", lLines);
-
-      card.appendChild(body);
-      listWrap.appendChild(card);
-    });
-
-    gallerySec.appendChild(listWrap);
-    printDetailsEl.appendChild(gallerySec);
-  };
-
- window.addEventListener("beforeprint", buildPrintDetails);
 });
