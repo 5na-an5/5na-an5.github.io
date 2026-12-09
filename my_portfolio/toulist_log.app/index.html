@@ -48,6 +48,13 @@
     <div class="speaker-slit hidden sm:block" aria-hidden="true"></div>
     <header class="sticky top-0 z-[1000] flex h-[68px] items-center justify-between border-b border-gold/20 bg-base/90 px-4 backdrop-blur-md">
       <button type="button" id="brand-button" class="flex items-center gap-2" aria-label="ホームへ移動">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs><radialGradient id="brandPearl" cx=".35" cy=".25"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#ece6f5"/><stop offset="1" stop-color="#c9bfdc"/></radialGradient></defs>
+          <path d="M31 7A16 16 0 1 0 41 33 15 15 0 0 1 31 7Z" fill="url(#brandPearl)" stroke="#C5A059" stroke-width="2"/>
+          <path d="M36 11v6M33 14h6M17 8v4M15 10h4" stroke="#C5A059" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M24 27s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" fill="#fff" stroke="#5B4B8A" stroke-width="1.8"/>
+          <circle cx="24" cy="15" r="2.5" fill="#C5A059"/>
+        </svg>
         <span class="font-en text-[19px] font-bold tracking-wide">Toulist Log</span>
         <span id="mode-badge" class="rounded-full border border-gold/40 bg-white/50 px-2 py-1 text-[9px] font-bold text-primary">Solo Mode</span>
       </button>
@@ -62,6 +69,10 @@
         <h2 class="font-ja text-lg font-bold">幻想の手帳</h2>
         <button type="button" id="close-drawer" class="grid h-9 w-9 place-items-center rounded-full border border-gold/30 bg-white/60 text-xl" aria-label="メニューを閉じる">&times;</button>
       </div>
+
+      <button type="button" id="google-login" class="mb-4 flex w-full items-center justify-center gap-2 rounded-2xl border border-gold/30 bg-white/80 px-4 py-3 text-sm font-bold text-primary">
+        <span aria-hidden="true">G</span><span id="google-login-label">Googleでログイン</span>
+      </button>
 
       <section class="rounded-2xl border border-gold/20 bg-white/70 p-4" aria-labelledby="profile-heading">
         <h3 id="profile-heading" class="mb-3 font-ja text-xs text-muted">プロフィール</h3>
@@ -78,9 +89,10 @@
       </section>
 
       <nav class="mt-5 space-y-1" aria-label="ビュー切り替え">
-        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="home"><span class="mr-2 text-gold">I.</span>カレンダー＆タイムライン</button>
-        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="map"><span class="mr-2 text-gold">II.</span>経県・経市マップ</button>
-        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="soundtrack"><span class="mr-2 text-gold">III.</span>旅のサウンドトラック</button>
+        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="home" data-drawer-home-mode="calendar"><span class="mr-2 text-gold">1️⃣</span>カレンダー</button>
+        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="home" data-drawer-home-mode="map"><span class="mr-2 text-gold">2️⃣</span>地図（経県値マップ）</button>
+        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="soundtrack"><span class="mr-2 text-gold">3️⃣</span>音楽（旅のサウンドトラック）</button>
+        <button type="button" class="drawer-nav w-full rounded-xl px-3 py-3 text-left text-sm font-medium hover:bg-[#ECE6F5]" data-view="archive"><span class="mr-2 text-gold">4️⃣</span>アーカイブ（全記録一覧）</button>
       </nav>
       <section class="mt-5 border-t border-gold/20 pt-5" aria-labelledby="mode-heading">
         <div class="flex items-center justify-between">
@@ -96,14 +108,16 @@
       </section>
 
       <section class="mt-5 border-t border-gold/20 pt-5" aria-labelledby="settings-heading">
-        <h3 id="settings-heading" class="mb-3 font-ja text-sm font-bold">表示設定</h3>
+        <h3 id="settings-heading" class="mb-3 font-ja text-sm font-bold">アプリ機能のオン／オフ設定</h3>
         <div id="feature-settings" class="space-y-3 text-sm">
           <label class="toggle-row"><span>月の満ち欠け</span><input type="checkbox" data-setting="moon" checked></label>
-          <label class="toggle-row"><span>短文メモの常時表示</span><input type="checkbox" data-setting="memo" checked></label>
+          <label class="toggle-row"><span>吹き出しレポ表示</span><input type="checkbox" data-setting="memo" checked></label>
           <label class="toggle-row"><span>最寄り駅・路線情報</span><input type="checkbox" data-setting="station" checked></label>
           <label class="toggle-row"><span>天気・気温情報</span><input type="checkbox" data-setting="weather" checked></label>
           <label class="toggle-row"><span>音楽プレイヤー</span><input type="checkbox" data-setting="music" checked></label>
-          <label class="toggle-row"><span>市町村制覇バッジ</span><input type="checkbox" data-setting="badge" checked></label>
+          <label class="toggle-row"><span>経県値バッジ</span><input type="checkbox" data-setting="badge" checked></label>
+          <label class="toggle-row"><span>推し活モード</span><input type="checkbox" data-setting="oshi" checked></label>
+          <label class="toggle-row"><span>背景動画</span><input type="checkbox" data-setting="backgroundVideo" checked></label>
           <label class="block text-xs" for="background-theme">
             <span class="mb-1 block">背景テーマ</span>
             <select id="background-theme" class="w-full rounded-xl border border-gold/20 bg-white/80 px-3 py-2 text-sm">
@@ -137,11 +151,16 @@
             <select id="filter-season" class="filter-control" aria-label="季節"><option value="">季節</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select>
             <select id="filter-weather" class="filter-control" aria-label="天気"><option value="">天気</option><option value="sun">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option><option value="snow">雪</option></select>
             <select id="filter-month" class="filter-control" aria-label="月"><option value="">月</option><option value="1">1月</option><option value="2">2月</option><option value="3">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select>
-            <select id="filter-style" class="filter-control" aria-label="旅スタイル"><option value="">旅スタイル</option><option value="solo">1人旅</option><option value="oshi">推し活旅</option><option value="friends">女子会・友旅</option><option value="family">家族旅</option></select>
+            <select id="filter-style" class="filter-control" aria-label="旅スタイル"><option value="">旅スタイル</option><option value="solo">1人旅</option><option value="oshi">推し活旅</option><option value="girls">女子会</option><option value="friends">友旅</option><option value="family">家族旅</option></select>
           </div>
         </div>
 
         <div class="p-4">
+          <div class="home-view-segment mb-3" role="tablist" aria-label="トップ画面表示切り替え">
+            <button type="button" id="home-calendar-tab" class="is-active" role="tab" aria-selected="true" data-home-mode="calendar">📅 カレンダー</button>
+            <button type="button" id="home-map-tab" role="tab" aria-selected="false" data-home-mode="map">🗺️ 地図（経県マップ）</button>
+          </div>
+          <div id="home-calendar-panel">
           <section class="rounded-[24px] border border-gold/20 bg-card p-3 shadow-float" aria-labelledby="calendar-heading">
             <div class="flex items-center justify-between px-1 pb-3">
               <div class="flex items-center gap-2">
@@ -155,7 +174,7 @@
             <div id="calendar-grid" class="mt-1 grid grid-cols-7 gap-1" aria-label="カレンダー"></div>
           </section>
 
-          <button type="button" id="open-create" class="mt-4 w-full rounded-2xl border border-gold/30 bg-primary px-4 py-3.5 text-sm font-bold text-white shadow-float" aria-controls="modal-create" aria-expanded="false">＋ 新しい旅の記憶を刻む</button>
+          <button type="button" id="open-create" class="mt-4 w-full rounded-2xl border border-gold/30 bg-primary px-4 py-3.5 text-sm font-bold text-white shadow-float" aria-controls="modal-create" aria-expanded="false">＋ 新しい旅の思い出を記録</button>
 
           <section class="mt-5" aria-labelledby="timeline-heading">
             <div class="mb-3 flex items-end justify-between">
@@ -164,6 +183,19 @@
             </div>
             <div id="timeline-list" class="space-y-3"></div>
           </section>
+          </div>
+          <div id="home-map-panel" class="hidden">
+            <section class="map-shell" aria-label="経県値マップ">
+              <div id="home-map" class="h-[420px] rounded-[24px]"></div>
+            </section>
+            <section class="kkn-panel mt-3" aria-labelledby="kkn-heading">
+              <div class="flex items-end justify-between gap-3">
+                <h2 id="kkn-heading" class="font-ja text-sm font-bold">経県値</h2>
+                <p id="kkn-score" class="text-sm font-bold text-primary">現在の経県値：0点 / 235点</p>
+              </div>
+              <div id="kkn-prefecture-list" class="mt-3 grid grid-cols-3 gap-2"></div>
+            </section>
+          </div>
         </div>
       </section>
 
@@ -176,12 +208,17 @@
         <h1 class="font-ja text-lg font-bold">旅のサウンドトラック</h1>
         <div id="soundtrack-list" class="mt-4 space-y-3"></div>
       </section>
+
+      <section id="view-archive" class="view-panel hidden px-4 py-5" aria-label="旅レポアーカイブ">
+        <h1 class="font-ja text-lg font-bold">旅レポアーカイブ</h1>
+        <div id="archive-list" class="mt-4 space-y-3"></div>
+      </section>
     </main>
 
     <nav class="bottom-nav" aria-label="メインメニュー">
-      <button type="button" class="bottom-nav-item" data-view="map" aria-label="地図"><span class="font-en text-sm">II.</span><span>Map</span></button>
+      <button type="button" class="bottom-nav-item" data-view="archive" aria-label="アーカイブ"><span class="font-en text-sm">I.</span><span>Archive</span></button>
       <button type="button" id="phone-home-button" class="phone-home-button" aria-label="ホームへ戻る"><span class="home-button-mark" aria-hidden="true"></span></button>
-      <button type="button" class="bottom-nav-item" data-view="soundtrack" aria-label="サントラ"><span class="font-en text-sm">III</span><span>Music</span></button>
+      <button type="button" class="bottom-nav-item" data-view="soundtrack" aria-label="サントラ"><span class="font-en text-sm">II.</span><span>Music</span></button>
     </nav>
 
     <div id="create-overlay" class="pointer-events-none absolute inset-0 z-[1100] bg-ink/30 opacity-0 transition-opacity" aria-hidden="true"></div>
@@ -202,13 +239,21 @@
           <div class="mt-2 grid grid-cols-3 gap-2" id="style-options">
             <label class="choice-chip"><input type="radio" name="travel-style" value="solo" checked><span>1人旅</span></label>
             <label class="choice-chip"><input type="radio" name="travel-style" value="oshi"><span>推し活旅</span></label>
-            <label class="choice-chip"><input type="radio" name="travel-style" value="friends"><span>女子会・友旅</span></label>
+            <label class="choice-chip"><input type="radio" name="travel-style" value="girls"><span>女子会</span></label>
+            <label class="choice-chip"><input type="radio" name="travel-style" value="friends"><span>友旅</span></label>
             <label class="choice-chip"><input type="radio" name="travel-style" value="family"><span>家族旅</span></label>
           </div>
         </fieldset>
 
         <label class="field-label mt-4">滞在ステータス
-          <select id="visit-status" class="form-control"><option>通過</option><option>散策・日帰り</option><option>宿泊</option><option>また行きたい街</option></select>
+          <select id="visit-status" class="form-control">
+            <option value="residence" data-score="5">居住（5点）</option>
+            <option value="stay" data-score="4">宿泊（4点）</option>
+            <option value="visit" data-score="3" selected>訪問・散策（3点）</option>
+            <option value="touch" data-score="2">接地・駅降り立ち（2点）</option>
+            <option value="pass" data-score="1">通過（1点）</option>
+            <option value="none" data-score="0">未踏（0点）</option>
+          </select>
         </label>
 
         <div class="mt-4">
@@ -225,14 +270,26 @@
         <div class="mt-4">
           <label for="create-memo" class="field-label">短文メモ</label>
           <textarea id="create-memo" class="form-control mt-2 min-h-20 resize-none" maxlength="200" placeholder="今日のひとこと"></textarea>
-          <div id="memo-preview" class="memo-text mt-2 rounded-2xl border border-gold/10 bg-base/70 px-4 py-3 text-sm text-muted">今日のひとこと</div>
+          <div id="memo-preview" class="speech-bubble memo-text mt-2 text-sm text-muted">今日のひとこと</div>
         </div>
         <div id="photo-preview-wrap" class="mt-3 hidden">
           <img id="photo-preview" class="max-h-48 w-full rounded-2xl object-cover" alt="記録に添付する写真">
         </div>
 
-        <div class="mt-4 grid grid-cols-3 gap-2">
-          <label class="compact-action">写真1枚<input type="file" id="photo-input" class="sr-only" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <label class="compact-action">📷 カメラで撮影<input type="file" id="camera-input" class="sr-only" accept="image/jpeg,image/png,image/webp" capture="environment"></label>
+          <label class="compact-action">🖼️ アルバムから選択<input type="file" id="photo-input" class="sr-only" accept="image/jpeg,image/png,image/webp"></label>
+        </div>
+        <fieldset class="mt-4">
+          <legend class="field-label">天気（手動選択・修正）</legend>
+          <div id="weather-options" class="mt-2 grid grid-cols-4 gap-2">
+            <button type="button" class="weather-chip" data-weather="sun" aria-label="晴れ">☀️<span>晴れ</span></button>
+            <button type="button" class="weather-chip" data-weather="cloud" aria-label="曇り">☁️<span>曇り</span></button>
+            <button type="button" class="weather-chip" data-weather="rain" aria-label="雨">☔<span>雨</span></button>
+            <button type="button" class="weather-chip" data-weather="snow" aria-label="雪">⛄<span>雪</span></button>
+          </div>
+        </fieldset>
+        <div class="mt-4 grid grid-cols-2 gap-2">
           <button type="button" id="open-music-search" class="compact-action">音楽検索</button>
           <button type="button" id="url-toggle" class="compact-action" aria-expanded="false">URL</button>
         </div>

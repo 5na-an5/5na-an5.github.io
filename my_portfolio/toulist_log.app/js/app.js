@@ -20,6 +20,7 @@
       music: true,
       badge: true,
       oshi: false,
+      backgroundVideo: true,
       accent: '#5B4B8A',
       backgroundTheme: 'starry'
     }),
@@ -28,6 +29,7 @@
     music: null,
     listenPeriod: '',
     photo: '',
+    manualWeather: '',
     editingId: null
   };
 
@@ -129,7 +131,12 @@
       if (state.travelDates.has(date)) {
         const stamp = document.createElement('span');
         stamp.className = 'day-stamp';
-        stamp.innerHTML = icon('stampOshi');
+        const log = state.logs.find((entry) => entry.date === date);
+        const stampIcon = log?.style === 'solo' ? 'stampSolo'
+          : log?.style === 'oshi' ? 'stampOshi'
+          : log?.style === 'family' ? 'stampFamily'
+          : 'stampFriends';
+        stamp.innerHTML = icon(stampIcon);
         button.appendChild(stamp);
       }
 
@@ -200,10 +207,36 @@
     document.querySelectorAll('.bottom-nav-item').forEach((button) => {
       button.classList.toggle('active', button.dataset.view === viewName);
     });
+    if (viewName === 'archive') renderArchive();
+    if (viewName === 'soundtrack') renderSoundtrack();
     setDrawer(false);
   }
   document.querySelectorAll('[data-view]').forEach((button) => {
     button.addEventListener('click', () => showView(button.dataset.view));
+  });
+
+  function setHomeMode(mode) {
+    const mapMode = mode === 'map';
+    byId('home-calendar-panel').classList.toggle('hidden', mapMode);
+    byId('home-map-panel').classList.toggle('hidden', !mapMode);
+    document.querySelectorAll('[data-home-mode]').forEach((button) => {
+      const active = button.dataset.homeMode === mode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', String(active));
+    });
+    if (mapMode) {
+      initHomeMap();
+      renderKkn();
+    }
+  }
+  document.querySelectorAll('[data-home-mode]').forEach((button) => {
+    button.addEventListener('click', () => setHomeMode(button.dataset.homeMode));
+  });
+  document.querySelectorAll('[data-drawer-home-mode]').forEach((button) => {
+    button.addEventListener('click', () => {
+      showView('home');
+      setHomeMode(button.dataset.drawerHomeMode);
+    });
   });
 
   byId('reset-records')?.addEventListener('click', () => {
@@ -284,7 +317,10 @@
     state.photo = '';
     state.music = null;
     state.listenPeriod = '';
+    state.manualWeather = '';
     state.editingId = null;
+    byId('memo-preview').textContent = '今日のひとこと';
+    document.querySelectorAll('.weather-chip').forEach((chip) => chip.classList.remove('is-selected'));
     document.querySelectorAll('.music-period-chip').forEach((chip) => chip.classList.remove('is-selected'));
     renderSelectedMusic();
     showPhotoPreview('');
@@ -369,6 +405,13 @@
 
   function applyBackgroundTheme(theme) {
     const validTheme = ['starry', 'lavender', 'custom'].includes(theme) ? theme : 'starry';
+    if (state.settings.backgroundVideo === false) {
+      backgroundVideo.pause();
+      backgroundVideo.hidden = true;
+      document.body.classList.toggle('is-lavender', true);
+      saveJson(SETTINGS_KEY, state.settings);
+      return;
+    }
     state.settings.backgroundTheme = validTheme;
     backgroundTheme.value = validTheme;
     backgroundFileWrap.classList.toggle('hidden', validTheme !== 'custom');
@@ -442,6 +485,41 @@
 
     results.textContent = '場所を検索中…';
     try {
+      if (window.google?.maps) {
+        const geocoder = new google.maps.Geocoder();
+        const geo = await new Promise((resolve) => {
+          geocoder.geocode({ address: `${query} 日本`, region: 'JP', language: 'ja' }, (response, geocoderStatus) => {
+            resolve(geocoderStatus === 'OK' ? response : []);
+          });
+        });
+        if (geo.length) {
+          results.textContent = '';
+          geo.slice(0, 5).forEach((item) => {
+            const candidate = document.createElement('button');
+            candidate.type = 'button';
+            candidate.className = 'w-full rounded-xl border border-gold/20 bg-white/80 p-3 text-left text-xs';
+            candidate.textContent = item.formatted_address || query;
+            candidate.addEventListener('click', () => {
+              const location = item.geometry.location;
+              const lat = location.lat();
+              const lng = location.lng();
+              createMap.flyTo([lat, lng], 15);
+              fetchLocationData(lat, lng).then(() => {
+                const components = {};
+                item.address_components?.forEach((component) => {
+                  if (component.types.includes('administrative_area_level_1')) components.prefecture = component.long_name;
+                  if (component.types.includes('locality') || component.types.includes('sublocality')) components.city = component.long_name;
+                });
+                state.location.prefecture = components.prefecture || state.location.prefecture || '';
+                state.location.city = components.city || state.location.city || '';
+                byId('location-summary').textContent = [components.prefecture, components.city].filter(Boolean).join(' ') || item.formatted_address;
+              });
+            });
+            results.appendChild(candidate);
+          });
+          return;
+        }
+      }
       const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=jp&limit=5&addressdetails=1`;
       const response = await fetch(url, { headers: { 'Accept-Language': 'ja' } });
       if (!response.ok) throw new Error(`Nominatim HTTP ${response.status}`);
@@ -499,6 +577,7 @@
   function applyProfile() {
     const profile = readJson(PROFILE_KEY, { nickname: '旅人', avatar: '' });
     byId('nickname').value = profile.nickname || '旅人';
+    byId('google-login-label').textContent = profile.demoGoogle ? 'デモログイン中（解除）' : 'Googleでログイン';
     ['profile-avatar', 'drawer-avatar'].forEach((id) => {
       const element = byId(id);
       if (profile.avatar) {
@@ -517,6 +596,24 @@
     const profile = readJson(PROFILE_KEY, {});
     profile.nickname = event.target.value.trim().slice(0, 20) || '旅人';
     saveJson(PROFILE_KEY, profile);
+    applyProfile();
+  });
+
+  byId('google-login')?.addEventListener('click', () => {
+    const profile = readJson(PROFILE_KEY, {});
+    if (!profile.demoGoogle) {
+      profile.demoGoogle = true;
+      profile.googleName = '旅人（デモGoogle）';
+      profile.nickname = profile.nickname === '旅人' ? profile.googleName : profile.nickname;
+      saveJson(PROFILE_KEY, profile);
+      byId('google-login-label').textContent = 'デモログイン中（解除）';
+    } else {
+      profile.demoGoogle = false;
+      delete profile.googleName;
+      saveJson(PROFILE_KEY, profile);
+      byId('google-login-label').textContent = 'Googleでログイン';
+    }
+    byId('nickname').value = profile.nickname || '旅人';
     applyProfile();
   });
 
@@ -571,6 +668,11 @@
       if (input.dataset.setting === 'moon') renderCalendar();
       if (input.dataset.setting === 'badge') renderMunicipalityBadge();
       if (input.dataset.setting === 'music') byId('music-search-panel')?.classList.toggle('hidden', !input.checked);
+      if (input.dataset.setting === 'oshi') {
+        byId('oshi-mode').checked = input.checked;
+        byId('mode-badge').textContent = input.checked ? 'Oshi Mode' : 'Solo Mode';
+      }
+      if (input.dataset.setting === 'backgroundVideo') applyBackgroundTheme(backgroundTheme.value);
     });
   });
 
@@ -589,17 +691,22 @@
 
   function updateVisitStatuses(style, selectedStatus) {
     const select = byId('visit-status');
-    const statuses = style === 'oshi'
-      ? ['通過', '遠征予定', 'ライブ参戦', '聖地・推し街']
-      : ['通過', '散策・日帰り', '宿泊', 'また行きたい街'];
+    const statuses = [
+      ['residence', '居住（5点）'],
+      ['stay', '宿泊（4点）'],
+      ['visit', '訪問・散策（3点）'],
+      ['touch', '接地・駅降り立ち（2点）'],
+      ['pass', '通過（1点）'],
+      ['none', '未踏（0点）']
+    ];
     select.textContent = '';
-    statuses.forEach((status) => {
+    statuses.forEach(([value, label]) => {
       const option = document.createElement('option');
-      option.value = status;
-      option.textContent = status;
+      option.value = value;
+      option.textContent = label;
       select.appendChild(option);
     });
-    select.value = statuses.includes(selectedStatus) ? selectedStatus : statuses[0];
+    select.value = statuses.some(([value]) => value === selectedStatus) ? selectedStatus : 'visit';
   }
 
   function editRecord(id) {
@@ -609,7 +716,7 @@
     state.editingId = log.id;
     byId('create-heading').textContent = '旅の記憶を編集';
     byId('create-form').querySelector('[type="submit"]').textContent = '変更を保存';
-    const style = ['solo', 'oshi', 'friends', 'family'].includes(log.style) ? log.style : 'solo';
+    const style = ['solo', 'oshi', 'girls', 'friends', 'family'].includes(log.style) ? log.style : 'solo';
     document.querySelectorAll('input[name="travel-style"]').forEach((input) => {
       input.checked = input.value === style;
     });
@@ -632,6 +739,10 @@
     }
     state.photo = log.photo || '';
     showPhotoPreview(state.photo);
+    state.manualWeather = log.weather?.type || '';
+    document.querySelectorAll('.weather-chip').forEach((chip) => {
+      chip.classList.toggle('is-selected', chip.dataset.weather === state.manualWeather);
+    });
     state.music = log.music ? { ...log.music } : null;
     const knownPeriods = ['朝・出発', '昼・移動中', '夕方・黄昏', '夜・余韻'];
     state.listenPeriod = log.music?.listenPeriod || knownPeriods.find((period) => log.music?.listenedTime?.endsWith(period)) || '';
@@ -703,6 +814,34 @@
       link.textContent = label;
       links.appendChild(link);
     });
+    if (music.previewUrl) {
+      try {
+        const previewUrl = new URL(music.previewUrl);
+        if (previewUrl.protocol === 'https:') {
+          const preview = document.createElement('button');
+          preview.type = 'button';
+          preview.className = 'rounded-full border border-gold/30 bg-white/80 px-3 py-1 text-[10px] font-bold text-primary';
+          preview.textContent = '▶ 30秒試聴';
+          let audio = null;
+          preview.addEventListener('click', () => {
+            if (!audio) {
+              audio = new Audio(previewUrl.href);
+              audio.addEventListener('ended', () => { preview.textContent = '▶ 30秒試聴'; });
+            }
+            if (audio.paused) {
+              audio.play().then(() => { preview.textContent = '❚❚ 停止'; }).catch(() => {});
+              setTimeout(() => { if (!audio.paused) { audio.pause(); preview.textContent = '▶ 30秒試聴'; } }, 30000);
+            } else {
+              audio.pause();
+              preview.textContent = '▶ 30秒試聴';
+            }
+          });
+          links.appendChild(preview);
+        }
+      } catch {
+        // Ignore invalid preview URLs.
+      }
+    }
     if (links.childElementCount) details.appendChild(links);
     wrapper.appendChild(details);
     return wrapper;
@@ -735,6 +874,8 @@
     filtered.slice().reverse().forEach((log) => {
       const card = document.createElement('article');
       card.className = 'timeline-card p-4';
+      if (log.style === 'oshi') card.classList.add('oshi-special-frame');
+      if (log.style === 'solo') card.classList.add('solo-special-frame');
 
       const topRow = document.createElement('div');
       topRow.className = 'flex items-start justify-between gap-2';
@@ -781,7 +922,7 @@
         dot.style.background = 'var(--accent-gold)';
         if (state.settings.memo) {
           const memo = document.createElement('p');
-          memo.className = 'memo-text rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
+          memo.className = 'memo-text speech-bubble text-sm leading-6';
           memo.textContent = log.memo;
           memoWrap.append(dot, memo);
         } else {
@@ -791,7 +932,7 @@
           toggle.style.color = 'var(--theme-accent)';
           toggle.textContent = 'ひとことメモを開く';
           const memo = document.createElement('p');
-          memo.className = 'memo-text hidden rounded-2xl border border-gold/10 bg-base/80 px-4 py-3 text-sm leading-6';
+          memo.className = 'memo-text speech-bubble hidden text-sm leading-6';
           memo.textContent = log.memo;
           toggle.addEventListener('click', () => {
             memo.classList.remove('hidden');
@@ -847,6 +988,40 @@
     });
   }
 
+  function renderArchive() {
+    const list = byId('archive-list');
+    if (!list) return;
+    list.textContent = '';
+    if (!state.logs.length) {
+      list.innerHTML = '<div class="empty-card p-6 text-center text-sm text-muted">旅レポはまだありません</div>';
+      return;
+    }
+    const seasons = { spring: '春の旅', summer: '夏の旅', autumn: '秋の旅', winter: '冬の旅' };
+    Object.entries(seasons).forEach(([key, title]) => {
+      const logs = state.logs.filter((log) => log.season === key).slice().reverse();
+      if (!logs.length) return;
+      const section = document.createElement('section');
+      section.className = 'space-y-2';
+      const heading = document.createElement('h2');
+      heading.className = 'font-ja text-sm font-bold';
+      heading.textContent = title;
+      section.appendChild(heading);
+      logs.forEach((log) => {
+        const card = document.createElement('article');
+        card.className = 'timeline-card speech-bubble p-4';
+        card.innerHTML = `<p class="text-xs text-muted">${escapeMapHtml(log.date)}</p><h3 class="mt-1 text-sm font-bold">${escapeMapHtml(locationName(log))}</h3>`;
+        if (log.memo) {
+          const memo = document.createElement('p');
+          memo.className = 'mt-2 text-sm';
+          memo.textContent = log.memo;
+          card.appendChild(memo);
+        }
+        section.appendChild(card);
+      });
+      list.appendChild(section);
+    });
+  }
+
   function renderMap() {
     const content = byId('map-content');
     content.textContent = '';
@@ -879,6 +1054,133 @@
     });
   }
 
+  const prefectures = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+  let homeMapGoogle = null;
+  let homeMapLeaflet = null;
+  let homeMapMode = '';
+
+  function statusScore(status) {
+    const normalized = {
+      residence: 5, stay: 4, visit: 3, touch: 2, pass: 1, none: 0,
+      '居住': 5, '宿泊': 4, '散策・日帰り': 3, '訪問・散策': 3,
+      '接地・駅降り立ち': 2, '通過': 1, '遠征予定': 1, 'ライブ参戦': 3,
+      '聖地・推し街': 4, 'また行きたい街': 3, '未踏': 0
+    }[status];
+    return normalized ?? 0;
+  }
+
+  function prefectureStatus(prefecture) {
+    let highest = 'none';
+    state.logs.forEach((log) => {
+      if (log.location?.prefecture !== prefecture) return;
+      const status = log.visitStatus || 'visit';
+      if (statusScore(status) > statusScore(highest)) {
+        highest = status === 'residence' || status.includes('居住') ? 'residence'
+          : status === 'stay' ? 'stay'
+          : status.includes('宿泊') || status === '聖地・推し街' ? 'stay'
+          : status === 'visit' ? 'visit'
+          : status.includes('散策') || status.includes('訪問') || status.includes('ライブ') || status.includes('また行きたい') ? 'visit'
+          : status === 'touch' ? 'touch'
+          : status.includes('接地') || status.includes('駅') ? 'touch'
+          : status === 'pass' ? 'pass'
+          : status.includes('通過') || status.includes('遠征') ? 'pass'
+          : 'none';
+      }
+    });
+    return highest;
+  }
+
+  function renderKkn() {
+    if (!byId('kkn-prefecture-list')) return;
+    const list = byId('kkn-prefecture-list');
+    list.textContent = '';
+    let total = 0;
+    prefectures.forEach((prefecture) => {
+      const status = prefectureStatus(prefecture);
+      total += statusScore(status);
+      const badge = document.createElement('div');
+      badge.className = 'kkn-badge';
+      badge.dataset.status = status;
+      badge.textContent = `${prefecture}／${statusScore(status)}点`;
+      list.appendChild(badge);
+    });
+    byId('kkn-score').textContent = `現在の経県値：${total}点 / 235点`;
+  }
+
+  function escapeMapHtml(value) {
+    const element = document.createElement('div');
+    element.textContent = String(value || '');
+    return element.innerHTML;
+  }
+
+  function popupContent(log) {
+    const photo = log.photo ? `<img src="${log.photo}" alt="" style="width:100%;max-height:120px;object-fit:cover;border-radius:10px;margin-bottom:6px">` : '';
+    const memo = log.memo ? `<div style="border-radius:12px;padding:8px;background:#f4f1f8;font-size:12px">${escapeMapHtml(log.memo)}</div>` : '';
+    const music = log.music ? `<div style="font-size:11px;margin-top:6px">♫ ${escapeMapHtml(log.music.trackName)} ／ ${escapeMapHtml(log.music.artistName)}</div>` : '';
+    return `<strong style="font-size:13px">${escapeMapHtml(locationName(log))}</strong>${photo}${memo}${music}`;
+  }
+
+  function initHomeMap() {
+    if (homeMapMode === 'google' || homeMapMode === 'leaflet') {
+      if (homeMapGoogle) google.maps.event.trigger(homeMapGoogle, 'resize');
+      if (homeMapLeaflet) homeMapLeaflet.invalidateSize();
+      return;
+    }
+    const container = byId('home-map');
+    if (!container) return;
+    const fallback = () => {
+      homeMapMode = 'leaflet';
+      homeMapLeaflet = window.L.map(container).setView([36.2048, 138.2529], 5);
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(homeMapLeaflet);
+      state.logs.forEach((log) => {
+        if (log.location?.lat == null || log.location?.lng == null) return;
+        window.L.marker([log.location.lat, log.location.lng], {
+          icon: window.L.divIcon({ className: 'custom-travel-pin', html: '<span>📍★</span>', iconSize: [54, 38], iconAnchor: [27, 38] })
+        }).addTo(homeMapLeaflet).bindPopup(popupContent(log));
+      });
+    };
+    if (!window.google?.maps) {
+      const script = document.createElement('script');
+      script.src = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyAA-SslR9Zg91AfWRYDwaIGWfHCgoeTM10&libraries=places&language=ja';
+      script.async = true;
+      script.onload = () => initGoogleHomeMap(container, fallback);
+      script.onerror = fallback;
+      document.head.appendChild(script);
+    } else {
+      initGoogleHomeMap(container, fallback);
+    }
+  }
+
+  function initGoogleHomeMap(container, fallback) {
+    try {
+      homeMapGoogle = new google.maps.Map(container, {
+        center: { lat: 36.2048, lng: 138.2529 },
+        zoom: 5,
+        mapTypeControl: false,
+        streetViewControl: false
+      });
+      homeMapMode = 'google';
+      state.logs.forEach((log) => {
+        if (log.location?.lat == null || log.location?.lng == null) return;
+        const marker = new google.maps.Marker({
+          position: { lat: log.location.lat, lng: log.location.lng },
+          map: homeMapGoogle,
+          icon: {
+            url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="54" height="38"><text x="27" y="30" text-anchor="middle" font-size="28">📍★</text></svg>'),
+            scaledSize: new google.maps.Size(54, 38)
+          }
+        });
+        const info = new google.maps.InfoWindow({ content: popupContent(log) });
+        marker.addListener('click', () => info.open({ map: homeMapGoogle, anchor: marker }));
+      });
+    } catch (error) {
+      console.warn('Google Mapsを初期化できません。Leafletへ切り替えます:', error);
+      fallback();
+    }
+  }
+
   ['filter-season', 'filter-weather', 'filter-month', 'filter-style'].forEach((id) => {
     byId(id).addEventListener('change', renderTimeline);
   });
@@ -895,6 +1197,33 @@
       showPhotoPreview(photo);
     })
       .catch((error) => console.error('写真のリサイズに失敗しました:', error));
+  });
+  byId('camera-input')?.addEventListener('change', (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    resizeImage(file, 800).then((photo) => {
+      state.photo = photo;
+      showPhotoPreview(photo);
+    }).catch((error) => console.error('カメラ画像の処理に失敗しました:', error));
+  });
+
+  byId('create-memo')?.addEventListener('input', (event) => {
+    const memo = event.target.value;
+    byId('memo-preview').textContent = memo || '今日のひとこと';
+    if (/(ライブ|遠征|聖地|グッズ|アクスタ|推し)/.test(memo)) {
+      const radio = document.querySelector('input[name="travel-style"][value="oshi"]');
+      if (radio) radio.checked = true;
+    } else if (/(ひとり|ソロ|一人)/.test(memo)) {
+      const radio = document.querySelector('input[name="travel-style"][value="solo"]');
+      if (radio) radio.checked = true;
+    }
+  });
+
+  document.querySelectorAll('.weather-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      state.manualWeather = chip.dataset.weather;
+      document.querySelectorAll('.weather-chip').forEach((item) => item.classList.toggle('is-selected', item === chip));
+    });
   });
 
   byId('url-toggle')?.addEventListener('click', (event) => {
@@ -984,6 +1313,10 @@
       music.listenPeriod = state.listenPeriod;
       music.listenedTime = formatListenedTime(date, state.listenPeriod);
     }
+    const weatherLabel = { sun: '晴れ', cloud: '曇り', rain: '雨', snow: '雪' };
+    const weather = state.manualWeather
+      ? { type: state.manualWeather, label: weatherLabel[state.manualWeather], temp: state.location?.weather?.temp ?? null }
+      : state.location?.weather || null;
     const record = {
       id: state.editingId || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
       date,
@@ -995,7 +1328,7 @@
       locationText: state.locationText || (state.location
         ? [state.location.prefecture, state.location.city].filter(Boolean).join(' ')
         : ''),
-      weather: state.location?.weather || null,
+      weather,
       memo: byId('create-memo').value,
       photo: state.photo,
       url: /^https?:\/\//i.test(rawUrl) ? rawUrl : '',
